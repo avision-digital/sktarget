@@ -1,4 +1,4 @@
-// Admin panel SK Target: uređivanje sadržaja sajta (bosanski), slike, galerija, pregled i objava.
+// Admin panel SK Target: uređivanje sadržaja sajta na tri jezika, slike, galerija, pregled i objava.
 import { SCHEMA, CONTENT_LANGS, validateContent, describePath, ValidationError, collectFiles, newsSlugs, slugify } from './lib/schema.mjs';
 import { renderPage, renderArticle, newsEntries, sarajevoToUtc } from './lib/render.mjs';
 
@@ -7,6 +7,7 @@ const state = {
   content: null,
   sha: '',
   mode: '',
+  lang: 'bs',
   section: 'settings',
   dirty: false,
   rev: 0, // broj izmjena, da izmjena napravljena tokom čuvanja ne bude izgubljena
@@ -72,6 +73,7 @@ const icon = (name, cls = 'ico') => h('span', { class: cls, 'aria-hidden': 'true
 
 const STAT_ICON_SRC = { trophy: '/assets/img/ui/trophy.webp', laurel: '/assets/img/ui/laurel.webp', medal: '/assets/img/ui/medal.webp', target: '/assets/img/ui/target2.webp' };
 const fileUrl = (p) => (p ? state.previews.get(p) || `/${p}` : '');
+const langLabel = (code) => (CONTENT_LANGS.find((l) => l.code === code) || {}).label || code;
 
 /* ---------- API ---------- */
 let reloginPromise = null;
@@ -123,7 +125,7 @@ function setStatus() {
   el.className = `status status--${cls}`;
   if (save) save.disabled = !state.dirty || state.saving || state.busy > 0;
 }
-function markDirty() { state.dirty = true; state.rev++; setStatus(); }
+function markDirty() { state.dirty = true; state.rev++; setStatus(); refreshBadges(); }
 window.addEventListener('beforeunload', (e) => { if (state.dirty || state.busy) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ---------- Prijava ---------- */
@@ -214,9 +216,15 @@ async function load() {
 
 /* ---------- Glavni izgled ---------- */
 function renderApp() {
+  const langs = h('div', { class: 'seg', role: 'group', 'aria-label': 'Jezik sadržaja' },
+    CONTENT_LANGS.map((l) => h('button', {
+      type: 'button', class: 'seg__btn', 'aria-pressed': String(state.lang === l.code), text: l.label,
+      onclick: () => { state.lang = l.code; renderApp(); },
+    })));
   const top = h('header', { class: 'top' },
     h('a', { class: 'top__brand', href: '/', target: '_blank', rel: 'noopener', title: 'Otvori sajt' },
       h('img', { src: '/assets/img/ui/logo-white.webp', alt: 'SK Target', width: '600', height: '216' }), h('span', { text: 'Admin' })),
+    h('div', { class: 'top__lang' }, h('span', { class: 'top__lang-label', text: 'Jezik:' }), langs),
     h('span', { class: 'status', 'data-status': true }),
     h('div', { class: 'top__actions' },
       h('button', { class: 'btn btn--ghost', type: 'button', onclick: preview, title: 'Pogledaj sajt sa izmjenama prije objave' }, icon('eye'), h('span', { text: 'Pregled' })),
@@ -228,13 +236,33 @@ function renderApp() {
     Object.entries(SCHEMA.fields).map(([key, f]) => h('button', {
       type: 'button', class: 'side__btn', 'aria-current': state.section === key ? 'page' : false, dataset: { section: key },
       onclick: () => { state.section = key; history.replaceState(null, '', `#${key}`); renderApp(); $('.main').scrollTo(0, 0); window.scrollTo(0, 0); },
-    }, icon(f.icon || 'layout'), h('span', { class: 'side__label', text: f.label }))));
+    }, icon(f.icon || 'layout'), h('span', { class: 'side__label', text: f.label }), h('span', { class: 'badge', hidden: true }))));
   const main = h('main', { class: 'main', id: 'main' }, renderSection(state.section));
   const note = state.mode === 'local' ? h('p', { class: 'devnote', text: 'Lokalni način rada: izmjene se pišu u fajlove na ovom računaru, ne na GitHub.' }) : null;
   $('#app').classList.remove('boot');
   $('#app').removeAttribute('aria-busy');
   $('#app').replaceChildren(h('div', { class: 'shell' }, top, side, h('div', { class: 'content' }, note, main)));
   setStatus();
+  refreshBadges();
+}
+
+// Broj prevoda koji nedostaju u izabranom jeziku, po sekcijama.
+function missing(f, v, lang) {
+  if (!v) return 0;
+  if (f.type === 'i18n') return v.bs && !v[lang] ? 1 : 0;
+  if (f.type === 'object') return Object.entries(f.fields).reduce((n, [k, sub]) => n + missing(sub, v[k], lang), 0);
+  if (f.type === 'list' && Array.isArray(v)) return v.reduce((n, it) => n + missing({ type: 'object', fields: f.item }, it, lang), 0);
+  return 0;
+}
+function refreshBadges() {
+  $$('.side__btn').forEach((b) => {
+    const key = b.dataset.section;
+    const n = state.lang === 'bs' ? 0 : missing(SCHEMA.fields[key], state.content[key], state.lang);
+    const badge = $('.badge', b);
+    badge.hidden = !n;
+    badge.textContent = n;
+    badge.title = n ? `Nedostaje ${n} prevoda (${langLabel(state.lang)})` : '';
+  });
 }
 
 /* ---------- Sekcija ---------- */
@@ -243,7 +271,8 @@ function renderSection(key) {
   const value = state.content[key];
   const head = h('header', { class: 'main__head' },
     h('h1', { text: f.label }),
-    f.help ? h('p', { class: 'main__help', text: f.help }) : null);
+    f.help ? h('p', { class: 'main__help', text: f.help }) : null,
+    state.lang !== 'bs' ? h('p', { class: 'main__lang', text: `Uređujete ${langLabel(state.lang)} verziju. Polja bez prevoda na sajtu prikazuju bosanski tekst.` }) : null);
   let body;
   if (f.type === 'object') body = h('div', { class: 'panel' }, renderFields(f.fields, value, key));
   else if (f.gallery) body = renderGallery(f, value, key);
@@ -268,25 +297,21 @@ function renderField(def, obj, key, path) {
     case 'i18n': {
       if (!obj[key] || typeof obj[key] !== 'object') obj[key] = { bs: '', en: '', de: '' };
       const val = obj[key];
-      // Uređuje se samo bosanski. Kad se tekst promijeni, stari prevodi se brišu (engleska i njemačka
-      // stranica tada prikazuju novi bosanski tekst, ne zastario prevod); vrati li se tekst, vrate se i prevodi.
-      const lang = 'bs';
-      const orig = { ...val };
+      const lang = state.lang;
       const counter = h('span', { class: 'count' });
-      const update = () => { counter.textContent = `${(val[lang] || '').length}/${def.max}`; counter.classList.toggle('is-over', (val[lang] || '').length > def.max); };
+      const dots = h('span', { class: 'langs', 'aria-hidden': 'true' });
+      const paintDots = () => dots.replaceChildren(...CONTENT_LANGS.map((l) => h('span', { class: `langs__dot${val[l.code] ? ' is-done' : ''}${l.code === lang ? ' is-current' : ''}`, text: l.label })));
+      const update = () => { counter.textContent = `${(val[lang] || '').length}/${def.max}`; counter.classList.toggle('is-over', (val[lang] || '').length > def.max); paintDots(); };
       const attrs = {
         id, lang, maxlength: String(def.max + 50),
-        oninput: (e) => {
-          val[lang] = e.target.value;
-          for (const { code } of CONTENT_LANGS) if (code !== lang) val[code] = val[lang] === orig[lang] ? (orig[code] || '') : '';
-          update(); set(val); if (def.multiline) grow(e.target); onTitleChange();
-        },
+        placeholder: lang !== 'bs' && val.bs ? `BOS: ${val.bs.slice(0, 140)}` : '',
+        oninput: (e) => { val[lang] = e.target.value; update(); set(val); if (def.multiline) grow(e.target); onTitleChange(); },
       };
       const control = def.multiline ? h('textarea', { ...attrs, rows: '3' }) : h('input', { ...attrs, type: 'text' });
       control.value = val[lang] || '';
       if (def.multiline) requestAnimationFrame(() => grow(control));
       update();
-      const el = row(control, h('div', { class: 'field__meta' }, counter));
+      const el = row(control, h('div', { class: 'field__meta' }, dots, counter));
       row.el = el;
       return el;
     }
@@ -558,7 +583,7 @@ function renderList(f, arr, key) {
       const thumbSrc = it.image || it.logo || null;
       const thumb = thumbSrc !== null ? h('img', { class: 'item__thumb', alt: '', src: fileUrl(thumbSrc) }) : null;
       titles.push(() => {
-        const t = f.itemLabel ? f.itemLabel(it, 'bs') : '';
+        const t = f.itemLabel ? f.itemLabel(it, state.lang) || f.itemLabel(it, 'bs') : '';
         title.textContent = t || '(bez naslova)';
         title.classList.toggle('is-empty', !t);
         if (thumb) thumb.src = fileUrl(it.image || it.logo);
@@ -661,7 +686,7 @@ function showError(path, message) {
   const section = parts[0].replace(/\[\d+\]$/, '');
   let fieldPath = path;
   const last = parts[parts.length - 1];
-  if (CONTENT_LANGS.some((l) => l.code === last)) fieldPath = parts.slice(0, -1).join('.');
+  if (CONTENT_LANGS.some((l) => l.code === last)) { state.lang = last; fieldPath = parts.slice(0, -1).join('.'); }
   if (SCHEMA.fields[section]) state.section = section;
   // Otvori stavku liste u kojoj je greška.
   const m = /^(\w+)\[(\d+)\]/.exec(path);
@@ -735,7 +760,7 @@ function preview() {
   let html;
   try {
     const c = state.content;
-    html = renderPage(c, 'bs', previewOpts(c));
+    html = renderPage(c, state.lang, previewOpts(c));
   } catch (e) {
     toast('Pregled nije moguć dok nisu popunjena sva obavezna polja.', 'err');
     return;
@@ -748,7 +773,7 @@ function previewArticle(item) {
   try {
     const c = state.content;
     const entry = newsEntries(c).find((e) => e.n === item);
-    html = renderArticle(c, 'bs', entry, previewOpts(c));
+    html = renderArticle(c, state.lang, entry, previewOpts(c));
   } catch (e) {
     toast('Pregled članka nije moguć dok nisu popunjena obavezna polja vijesti.', 'err');
     return;
