@@ -7,6 +7,8 @@
 - Sajt je statički, bez paketa: `node scripts/build.mjs` pravi `dist/` iz `content/site.json`
   (šablon `lib/render.mjs`, tekstovi `lib/i18n.mjs`, pravila sadržaja `lib/schema.mjs`).
 - Svaki tekst postoji na tri jezika (bs, en, de); izmjena teksta ide u sve tri verzije.
+  Admin nema izbor jezika: uređuje se bosanski, a promjena bosanskog teksta briše njegove
+  en/de prevode (stranica tada prikazuje bosanski umjesto zastarjelog prevoda).
 - Sadržaj mijenja klub kroz admin (`/admin`), koji pravi commit u `content/site.json` i
   `public/uploads/`. Ne prepisuj te izmjene; prije rada povuci zadnji `main`.
 - Tajne (`ADMIN_PASSWORD`, `GITHUB_TOKEN`, `SESSION_SECRET`) su samo u Vercel

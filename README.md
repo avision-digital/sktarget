@@ -39,7 +39,7 @@ Token ide samo u Vercel (nikad u kod ni u chat). Kad istekne, napraviti novi i z
 Adresa: `/admin`. Prijava lozinkom iz `ADMIN_PASSWORD`.
 
 - Lijevo su sekcije sajta (postavke, početna, kup, o klubu, statistika, vijesti, učlani se, priče, citat, galerija, česta pitanja, sponzori, telefoni, radno vrijeme, footer).
-- Gore se bira jezik sadržaja (BOS, ENG, DEU). Brojač pored jezika pokazuje koliko prevoda nedostaje.
+- U adminu se uređuje samo bosanski tekst. Kad se tekst promijeni, njegov stari engleski i njemački prevod se briše, pa te stranice prikazuju novi bosanski tekst (vrati li se tekst na staro, prevod se vraća).
 - Slike se same smanje i pretvore u WebP prije slanja. Galerija prima više slika odjednom (i povlačenjem mišem).
 - Bilten (PDF) se dodaje u sekciji Postavke. Dok ga nema, u footeru piše "Uskoro".
 - Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst, fotografije, link na originalnu objavu). Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
