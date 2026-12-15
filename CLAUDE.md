@@ -20,10 +20,16 @@
 - Vijesti: svaka ima svoj članak na tri jezika (`/vijesti/<adresa>`, `/english/news/<adresa>`,
   `/german/news/<adresa>`), s tekstom i fotografijama iz admina. Adresa (slug) se pravi iz
   naslova pri čuvanju i poslije se ne mijenja.
-- Izgled: nav je uvijek vidljiv; hero nikad nije viši od ekrana, slogan je najviše u dva reda
-  (site.js smanji font); galerija se slaže u pune redove bez praznih mjesta; sponzori su u boji.
+- Izgled: nav je uvijek vidljiv, logo u navu je zlatni (`logo-gold.webp`); hero je video preko
+  cijelog ekrana, nikad viši od ekrana, slogan u sredini najviše u dva reda (site.js `fitLines`
+  smanji font); loader (samo prva posjeta u sesiji) crta metu, pogodak pa zlatni logo; galerija
+  se slaže u pune redove bez praznih mjesta; sponzori su u boji; Google mapa je bez filtera.
+- Učlani se: lijevi okvir zadrži visinu kad se poruka razvuče, poruka ne može biti niža od
+  početne (site.js `lockJoin`).
 - Favicon je originalni okrugli logo (`public/favicon.ico`).
 - Kontakti kluba: predsjednica Amila Repak +387 62 885 744, potpredsjednik Imran Kasumović
-  +387 60 30 94 714, sekretar Munever Suljić +387 61 711 717. U footeru: logo kluba, logo
-  Travnika, slogan, istaknuto "U sjećanju na rahmetli Nedžada Šantu", potpis "Dizajnirao i
-  izradio" s Avision Digital logom (https://avision.digital) i diskretan link na /admin.
+  +387 60 30 94 714, sekretar Munever Suljić +387 61 711 717. U footeru: logo kluba i logo
+  Travnika, ispod slogan iste širine i društvene mreže, kratko o klubu (`footer.about` iz
+  admina), kontakt, kartica za bilten iste visine kao kolone, istaknuto "U sjećanju na rahmetli
+  Nedžada Šantu", a u dnu autorska prava lijevo, diskretan link na /admin u sredini i potpis
+  "Dizajnirao i izradio – Avision Digital" s malim logom iza imena (https://avision.digital).

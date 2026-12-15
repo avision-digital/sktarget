@@ -79,26 +79,58 @@
     on(lang, 'focusout', (e) => { if (!lang.contains(e.relatedTarget)) setLang(false); });
   }
 
-  /* ---------- Slogan u zaglavlju: najviše dva reda (font se smanji koliko treba) ---------- */
-  const heroH1 = $('.hero__title');
-  const fitHero = () => {
-    if (!heroH1) return;
-    heroH1.style.fontSize = '';
-    const max = parseFloat(getComputedStyle(heroH1).fontSize);
-    const linesAt = (px) => { heroH1.style.fontSize = `${px}px`; return Math.round(heroH1.getBoundingClientRect().height / (px * 0.93)); };
-    if (linesAt(max) <= 2) { heroH1.style.fontSize = ''; return; }
-    let lo = Math.min(28, max);
+  /* ---------- Tekst u najviše dva reda: najveći font (do onog iz CSS-a) s kojim stane ---------- */
+  const fitLines = (el, lines = 2, min = 16) => {
+    if (!el) return;
+    el.style.fontSize = '';
+    const max = parseFloat(getComputedStyle(el).fontSize);
+    const lh = parseFloat(getComputedStyle(el).lineHeight) / max || 1;
+    const linesAt = (px) => { el.style.fontSize = `${px}px`; return Math.round(el.getBoundingClientRect().height / (px * lh)); };
+    if (linesAt(max) <= lines) { el.style.fontSize = ''; return; }
+    let lo = Math.min(min, max);
     let hi = max;
     for (let i = 0; i < 12 && hi - lo > 0.5; i++) {
       const mid = (lo + hi) / 2;
-      if (linesAt(mid) <= 2) lo = mid; else hi = mid;
+      if (linesAt(mid) <= lines) lo = mid; else hi = mid;
     }
-    heroH1.style.fontSize = `${Math.floor(lo)}px`;
+    el.style.fontSize = `${Math.floor(lo)}px`;
   };
-  fitHero();
-  if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitHero);
+
+  /* ---------- Učlani se: lijevi okvir ostaje iste visine kad se poruka razvuče,
+     a poruka se ne može smanjiti ispod početne visine ---------- */
+  const joinInfo = $('.join__info');
+  const joinText = $('#join-form textarea');
+  const lockJoin = () => {
+    if (!joinInfo || !joinText) return;
+    joinInfo.style.height = '';
+    joinInfo.style.alignSelf = '';
+    joinText.style.height = '';
+    joinText.style.minHeight = '';
+    const h = joinInfo.getBoundingClientRect().height;
+    joinText.style.minHeight = `${joinText.getBoundingClientRect().height}px`;
+    if (getComputedStyle(joinInfo.parentElement).gridTemplateColumns.split(' ').length > 1) {
+      joinInfo.style.height = `${h}px`;
+      joinInfo.style.alignSelf = 'start';
+    }
+  };
+
+  const fitAll = () => {
+    fitLines($('.hero__title'), 2, 28);
+    fitLines($('.footer__slogan'), 2, 16);
+    fitLines($('.join__title'), 2, 24);
+    lockJoin();
+  };
+  fitAll();
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitAll);
   let fitTimer = 0;
-  on(window, 'resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitHero, 120); });
+  let fitWidth = window.innerWidth;
+  on(window, 'resize', () => {
+    // Na mobitelu se visina mijenja kad se sakrije traka preglednika; računa se ponovo samo kad se promijeni širina.
+    if (window.innerWidth === fitWidth) return;
+    fitWidth = window.innerWidth;
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitAll, 120);
+  });
 
   /* ---------- Video u zaglavlju: učitava se tek poslije stranice, i ne na sporoj vezi ---------- */
   const video = $('.hero__video');
@@ -506,7 +538,6 @@
         tl.from(heroTitle, { y: 40, autoAlpha: 0 }, 0.15);
       }
       tl.from('.hero__actions > *', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, '-=0.5')
-        .from('.hero__badge', { scale: 0.5, rotate: -120, autoAlpha: 0, duration: 1.3, ease: 'back.out(1.4)' }, 0.5)
         .from('.hero__reticle', { scale: 0.6, rotate: -60, autoAlpha: 0, duration: 2, ease: 'power3.out' }, 0)
         .from('.hero__lines', { autoAlpha: 0, duration: 1.6 }, 0.2)
         .from('.hero__video', { scale: 1.12, duration: 2.4, ease: 'power2.out' }, 0);
@@ -515,22 +546,22 @@
 
     const showLoader = loader && root.classList.contains('show-loader');
     if (showLoader && getComputedStyle(loader).visibility !== 'hidden') {
+      // CSS crta metu, pogodak i logo (oko 1,9 s od početka učitavanja); onda loader odlazi gore.
       loader.style.animation = 'none';
-      const gold = $('.loader__gold', loader);
-      const fillLeft = gold ? Math.max(0, 1.6 - performance.now() / 1000) : 0;
-      gsap.timeline({ delay: Math.min(1.4, fillLeft), onComplete: removeLoader })
-        .to(loader, { yPercent: -100, duration: 0.85, ease: 'power4.inOut' })
+      const left = Math.max(0, 2 - performance.now() / 1000);
+      gsap.timeline({ delay: Math.min(1.9, left), onComplete: removeLoader })
+        .to('.loader__stage', { scale: 0.92, autoAlpha: 0, duration: 0.45, ease: 'power2.in' })
+        .to(loader, { yPercent: -100, duration: 0.85, ease: 'power4.inOut' }, '-=0.15')
         .add(intro(), '-=0.35');
     } else {
       removeLoader();
       intro();
     }
 
-    // Paralaksa u zaglavlju: tekst odlazi, okvir se malo smanji, video klizi sporije.
+    // Paralaksa u zaglavlju: tekst odlazi, video klizi sporije.
     when('.hero', () => {
       const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
       gsap.to('.hero__inner', { y: -80, opacity: 0, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero__frame', { scale: 0.94, ease: 'none', scrollTrigger: { ...st } });
       gsap.to('.hero__video', { yPercent: 12, ease: 'none', scrollTrigger: { ...st } });
       gsap.to('.hero__reticle .reticle', { rotate: 90, ease: 'none', scrollTrigger: { ...st, scrub: 1 } });
     });
