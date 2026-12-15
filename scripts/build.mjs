@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, cp, rm, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderPage, renderNotFound, BOOT_SCRIPT, sarajevoToUtc } from '../lib/render.mjs';
+import { renderPage, renderArticle, renderNotFound, newsEntries, articlePath, BOOT_SCRIPT, sarajevoToUtc } from '../lib/render.mjs';
 import { LANGS, UI } from '../lib/i18n.mjs';
 import { validateContent, collectFiles, describePath, ValidationError } from '../lib/schema.mjs';
 
@@ -62,6 +62,15 @@ async function main() {
     const file = L.path === '/' ? 'index.html' : `${L.path.slice(1)}.html`;
     await writeFile(path.join(DIST, file), renderPage(content, lang, opts));
   }
+  // Svaka vijest ima svoj članak na svakom jeziku (npr. /vijesti/zimski-kamp, /english/news/zimski-kamp).
+  const news = newsEntries(content);
+  for (const lang of Object.keys(LANGS)) {
+    for (const entry of news) {
+      const file = path.join(DIST, `${articlePath(lang, entry.slug).slice(1)}.html`);
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file, renderArticle(content, lang, entry, opts));
+    }
+  }
   await writeFile(path.join(DIST, '404.html'), renderNotFound(opts));
 
   const robots = ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /api/'];
@@ -70,20 +79,24 @@ async function main() {
 
   if (siteUrl) {
     const today = new Date().toISOString().slice(0, 10);
-    const alts = Object.values(LANGS).map((l) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${siteUrl}${l.path}"/>`).join('\n');
-    const urls = Object.values(LANGS).map((l) => `  <url>\n    <loc>${siteUrl}${l.path}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/"/>\n  </url>`).join('\n');
+    // Grupa stranica (početna ili jedan članak) na tri jezika, sa hreflang vezama.
+    const group = (pathFor, lastmod) => {
+      const alts = Object.entries(LANGS).map(([k, l]) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${siteUrl}${pathFor(k)}"/>`).join('\n');
+      return Object.keys(LANGS).map((k) => `  <url>\n    <loc>${siteUrl}${pathFor(k)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${pathFor('bs')}"/>\n  </url>`).join('\n');
+    };
+    const urls = [group((k) => LANGS[k].path, today), ...news.map((e) => group((k) => articlePath(k, e.slug), e.n.date || today))].join('\n');
     await writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
   }
 
   await writeFile(path.join(DIST, 'site.webmanifest'), JSON.stringify({
-    name: 'SSK Target Travnik',
-    short_name: 'SSK Target',
+    name: 'SK Target Travnik',
+    short_name: 'SK Target',
     description: UI.bs.description,
     lang: 'bs',
     start_url: '/',
     display: 'standalone',
-    background_color: '#141414',
-    theme_color: '#141414',
+    background_color: '#0a0a0a',
+    theme_color: '#0a0a0a',
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

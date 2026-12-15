@@ -1,4 +1,4 @@
-/* SSK Target Travnik — ponašanje sajta i animacije (GSAP + ScrollTrigger + SplitText). */
+/* SK Target Travnik — ponašanje sajta i animacije (GSAP + ScrollTrigger + SplitText). */
 (() => {
   'use strict';
 
@@ -17,35 +17,29 @@
   if (!animate) root.classList.remove('js-anim');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- Navigacija: boja, skrivanje pri skrolu, aktivna sekcija ---------- */
+  /* ---------- Navigacija: uvijek vidljiva, dobije pozadinu poslije vrha stranice ---------- */
   const nav = $('[data-nav]');
   const burger = $('.burger');
   const menu = $('#menu');
   const toTop = $('.to-top');
-  let lastY = window.scrollY;
+  const keepSolid = nav && nav.hasAttribute('data-solid');
   let ticking = false;
 
   function onScroll() {
     ticking = false;
     const y = window.scrollY;
     const max = Math.max(1, d.documentElement.scrollHeight - window.innerHeight);
-    if (nav) {
-      nav.classList.toggle('is-solid', y > 80);
-      const menuOpen = nav.classList.contains('menu-open');
-      if (!menuOpen) nav.classList.toggle('is-hidden', y > lastY && y > 500 && !nav.contains(d.activeElement));
-    }
+    if (nav && !keepSolid) nav.classList.toggle('is-solid', y > 40);
     if (toTop) {
       toTop.classList.toggle('is-visible', y > 600);
       toTop.style.setProperty('--p', Math.min(1, y / max).toFixed(4));
     }
-    lastY = y;
   }
   on(window, 'scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-  on(nav, 'focusin', () => nav.classList.remove('is-hidden'));
 
-  // Aktivni link u meniju prema sekciji na ekranu.
-  const navLinks = $$('.nav__link');
+  // Aktivni link u meniju prema sekciji na ekranu (samo na početnoj, gdje linkovi vode na "#sekcija").
+  const navLinks = $$('.nav__link').filter((a) => (a.getAttribute('href') || '').startsWith('#'));
   if ('IntersectionObserver' in window && navLinks.length) {
     const byId = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
     const spy = new IntersectionObserver((entries) => {
@@ -66,13 +60,13 @@
     root.classList.toggle('menu-lock', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? burger.dataset.labelClose : burger.dataset.labelOpen);
-    if (open) { nav.classList.remove('is-hidden'); const f = $('a', menu); if (f) setTimeout(() => f.focus({ preventScroll: true }), 300); }
+    if (open) { const f = $('a', menu); if (f) setTimeout(() => f.focus({ preventScroll: true }), 300); }
     else if (focusBack) burger.focus();
   }
   on(burger, 'click', () => setMenu(!nav.classList.contains('menu-open')));
   on(menu, 'click', (e) => { if (e.target.closest('a')) setMenu(false); });
   on(d, 'keydown', (e) => { if (e.key === 'Escape' && nav && nav.classList.contains('menu-open')) setMenu(false, true); });
-  matchMedia('(min-width: 1100px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+  matchMedia('(min-width: 1240px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
   /* ---------- Izbor jezika ---------- */
   const lang = $('[data-lang]');
@@ -84,6 +78,27 @@
     on(lang, 'keydown', (e) => { if (e.key === 'Escape') { setLang(false); btn.focus(); } });
     on(lang, 'focusout', (e) => { if (!lang.contains(e.relatedTarget)) setLang(false); });
   }
+
+  /* ---------- Slogan u zaglavlju: najviše dva reda (font se smanji koliko treba) ---------- */
+  const heroH1 = $('.hero__title');
+  const fitHero = () => {
+    if (!heroH1) return;
+    heroH1.style.fontSize = '';
+    const max = parseFloat(getComputedStyle(heroH1).fontSize);
+    const linesAt = (px) => { heroH1.style.fontSize = `${px}px`; return Math.round(heroH1.getBoundingClientRect().height / (px * 0.93)); };
+    if (linesAt(max) <= 2) { heroH1.style.fontSize = ''; return; }
+    let lo = Math.min(28, max);
+    let hi = max;
+    for (let i = 0; i < 12 && hi - lo > 0.5; i++) {
+      const mid = (lo + hi) / 2;
+      if (linesAt(mid) <= 2) lo = mid; else hi = mid;
+    }
+    heroH1.style.fontSize = `${Math.floor(lo)}px`;
+  };
+  fitHero();
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitHero);
+  let fitTimer = 0;
+  on(window, 'resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitHero, 120); });
 
   /* ---------- Video u zaglavlju: učitava se tek poslije stranice, i ne na sporoj vezi ---------- */
   const video = $('.hero__video');
@@ -249,7 +264,7 @@
       img.alt = (links[idx].querySelector('img') || {}).alt || '';
       count.textContent = `${idx + 1} / ${srcs.length}`;
       dl.href = src;
-      dl.setAttribute('download', `ssk-target-${idx + 1}${(src.match(/\.\w+$/) || ['.webp'])[0]}`);
+      dl.setAttribute('download', `sk-target-${idx + 1}${(src.match(/\.\w+$/) || ['.webp'])[0]}`);
       preload(idx + 1); preload(idx - 1);
     };
     const open = (i) => {
@@ -470,6 +485,10 @@
   if (SplitText) gsap.registerPlugin(SplitText);
   gsap.defaults({ ease: 'power3.out', duration: 0.9 });
 
+  // Pokreće animaciju samo ako element postoji (članak nema npr. zaglavlje s videom), bez upozorenja u konzoli.
+  const has = (sel) => !!$(sel);
+  const when = (sel, fn) => { if (has(sel)) fn(); };
+
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     /* Uvod: loader pa naslov u zaglavlju. */
@@ -477,17 +496,17 @@
     const heroTitle = $('.hero__title');
     const intro = () => {
       const tl = gsap.timeline();
+      tl.from('.nav__bar', { y: -30, autoAlpha: 0, duration: 0.8, clearProps: 'all' }, 0.1);
+      if (!heroTitle) return tl;
       gsap.set(heroBits, { autoAlpha: 1 });
-      if (SplitText && heroTitle) {
+      if (SplitText) {
         const split = SplitText.create(heroTitle, { type: 'words,chars', mask: 'words', wordsClass: 'split-mask' });
         tl.from(split.chars, { yPercent: 110, duration: 0.9, stagger: 0.025, ease: 'power4.out' }, 0.15);
       } else {
         tl.from(heroTitle, { y: 40, autoAlpha: 0 }, 0.15);
       }
-      tl.from('.hero__eyebrow', { y: 20, autoAlpha: 0, duration: 0.8 }, 0)
-        .from('.hero__actions > *', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, '-=0.5')
-        .from('.hero__foot', { y: 20, autoAlpha: 0, duration: 0.8 }, '-=0.55')
-        .from('.nav__bar', { y: -30, autoAlpha: 0, duration: 0.8, clearProps: 'all' }, 0.1)
+      tl.from('.hero__actions > *', { y: 30, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, '-=0.5')
+        .from('.hero__badge', { scale: 0.5, rotate: -120, autoAlpha: 0, duration: 1.3, ease: 'back.out(1.4)' }, 0.5)
         .from('.hero__reticle', { scale: 0.6, rotate: -60, autoAlpha: 0, duration: 2, ease: 'power3.out' }, 0)
         .from('.hero__lines', { autoAlpha: 0, duration: 1.6 }, 0.2)
         .from('.hero__video', { scale: 1.12, duration: 2.4, ease: 'power2.out' }, 0);
@@ -507,10 +526,14 @@
       intro();
     }
 
-    // Paralaksa u zaglavlju.
-    gsap.to('.hero__inner', { y: -80, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__video', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero__reticle .reticle', { rotate: 90, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+    // Paralaksa u zaglavlju: tekst odlazi, okvir se malo smanji, video klizi sporije.
+    when('.hero', () => {
+      const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to('.hero__inner', { y: -80, opacity: 0, ease: 'none', scrollTrigger: st });
+      gsap.to('.hero__frame', { scale: 0.94, ease: 'none', scrollTrigger: { ...st } });
+      gsap.to('.hero__video', { yPercent: 12, ease: 'none', scrollTrigger: { ...st } });
+      gsap.to('.hero__reticle .reticle', { rotate: 90, ease: 'none', scrollTrigger: { ...st, scrub: 1 } });
+    });
 
     /* Naslovi sekcija slovo po slovo. */
     $$('[data-split]').forEach((el) => {
@@ -537,13 +560,15 @@
     // Samo opacity (ne visibility), da tastatura i čitači ekrana i dalje mogu doći do sadržaja.
     reveals.forEach((el) => gsap.set(el, { opacity: 0, y: 40, ...(FROM[el.dataset.reveal] || {}) }));
     const showAll = (els, stagger = 0.12) => gsap.to(els, { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, duration: 1, stagger, overwrite: true, clearProps: 'transform' });
-    ScrollTrigger.batch(reveals, { start: 'top 88%', once: true, onEnter: (batch) => showAll(batch) });
+    if (reveals.length) ScrollTrigger.batch(reveals, { start: 'top 88%', once: true, onEnter: (batch) => showAll(batch) });
 
     // Galerija: slike ulaze u talasima.
     const items = $$('.gallery__item:not(.is-extra)');
-    gsap.set(items, { opacity: 0, y: 40, scale: 0.96 });
-    ScrollTrigger.batch(items, { start: 'top 92%', once: true, onEnter: (batch) => showAll(batch, 0.07) });
-    gsap.set('.gallery__item.is-extra', { opacity: 0 });
+    if (items.length) {
+      gsap.set(items, { opacity: 0, y: 40, scale: 0.96 });
+      ScrollTrigger.batch(items, { start: 'top 92%', once: true, onEnter: (batch) => showAll(batch, 0.07) });
+    }
+    when('.gallery__item.is-extra', () => gsap.set('.gallery__item.is-extra', { opacity: 0 }));
 
     // Ako fokus (Tab) dođe do elementa koji se još nije pojavio, prikaži ga odmah.
     const onFocus = (e) => {
@@ -553,11 +578,13 @@
     d.addEventListener('focusin', onFocus);
 
     // Slike u "O klubu" se pomjeraju različitom brzinom, značka lebdi i okreće se.
-    gsap.fromTo('.about__img--1', { y: -30 }, { y: 30, ease: 'none', scrollTrigger: { trigger: '.about__media', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.about__img--2', { y: 50 }, { y: -50, ease: 'none', scrollTrigger: { trigger: '.about__media', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.to('.about__badge', { y: -14, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.to('.about__badge .reticle', { rotate: 180, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: 1 } });
-    gsap.to('.join__info-bg .reticle', { rotate: 120, ease: 'none', scrollTrigger: { trigger: '.join', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    when('.about__media', () => {
+      gsap.fromTo('.about__img--1', { y: -30 }, { y: 30, ease: 'none', scrollTrigger: { trigger: '.about__media', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo('.about__img--2', { y: 50 }, { y: -50, ease: 'none', scrollTrigger: { trigger: '.about__media', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.to('.about__badge', { y: -14, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      gsap.to('.about__badge .reticle', { rotate: 180, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    });
+    when('.join__info-bg', () => gsap.to('.join__info-bg .reticle', { rotate: 120, ease: 'none', scrollTrigger: { trigger: '.join', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
 
     // Slike u pričama izlaze iz zlatnog sjaja.
     $$('.story__photo img').forEach((im) => gsap.from(im, { yPercent: 18, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: im.parentNode, start: 'top 85%', once: true } }));
@@ -578,8 +605,8 @@
       });
     }
 
-    // Velika riječ TARGET u footeru izranja dok se skrola do dna.
-    gsap.from('.footer__word', { yPercent: 45, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer__word', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    // Velika riječ SK TARGET u footeru izranja dok se skrola do dna.
+    when('.footer__word', () => gsap.from('.footer__word', { yPercent: 45, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.footer__word', start: 'top bottom', end: 'bottom bottom', scrub: true } }));
 
     // Magnetna velika dugmad (samo miš).
     if (finePointer) {

@@ -1,6 +1,6 @@
-// Admin panel SSK Target: uređivanje sadržaja sajta na tri jezika, slike, galerija, pregled i objava.
-import { SCHEMA, CONTENT_LANGS, validateContent, describePath, ValidationError, collectFiles } from './lib/schema.mjs';
-import { renderPage, sarajevoToUtc } from './lib/render.mjs';
+// Admin panel SK Target: uređivanje sadržaja sajta na tri jezika, slike, galerija, pregled i objava.
+import { SCHEMA, CONTENT_LANGS, validateContent, describePath, ValidationError, collectFiles, newsSlugs, slugify } from './lib/schema.mjs';
+import { renderPage, renderArticle, newsEntries, sarajevoToUtc } from './lib/render.mjs';
 
 /* ---------- Stanje ---------- */
 const state = {
@@ -142,9 +142,9 @@ function showLogin(overlay = false) {
     } }, icon('eye'));
     const btn = h('button', { class: 'btn btn--gold btn--block', type: 'submit', text: 'Prijava' });
     const form = h('form', { class: 'login__card', novalidate: true },
-      h('img', { class: 'login__logo', src: '/assets/img/ui/logo-white.webp', alt: 'SSK Target Travnik', width: '600', height: '216' }),
+      h('img', { class: 'login__logo', src: '/assets/img/ui/logo-white.webp', alt: 'SK Target Travnik', width: '600', height: '216' }),
       h('h1', { text: overlay ? 'Sesija je istekla' : 'Admin panel' }),
-      h('p', { class: 'login__sub', text: overlay ? 'Prijavite se ponovo. Vaše izmjene su sačuvane u ovom prozoru.' : 'Uređivanje sajta SSK Target Travnik' }),
+      h('p', { class: 'login__sub', text: overlay ? 'Prijavite se ponovo. Vaše izmjene su sačuvane u ovom prozoru.' : 'Uređivanje sajta SK Target Travnik' }),
       h('label', { class: 'label', for: 'pw', text: 'Lozinka' }),
       h('div', { class: 'pw' }, input, eye),
       btn,
@@ -196,7 +196,7 @@ function fatal(text) {
   $('#app').classList.remove('boot');
   $('#app').removeAttribute('aria-busy');
   $('#app').replaceChildren(h('main', { class: 'login' }, h('div', { class: 'login__card' },
-    h('img', { class: 'login__logo', src: '/assets/img/ui/logo-white.webp', alt: 'SSK Target Travnik', width: '600', height: '216' }),
+    h('img', { class: 'login__logo', src: '/assets/img/ui/logo-white.webp', alt: 'SK Target Travnik', width: '600', height: '216' }),
     h('h1', { text: 'Admin nije dostupan' }),
     h('p', { class: 'login__sub', text }),
     h('button', { class: 'btn btn--gold btn--block', type: 'button', text: 'Pokušaj ponovo', onclick: () => location.reload() }),
@@ -223,7 +223,7 @@ function renderApp() {
     })));
   const top = h('header', { class: 'top' },
     h('a', { class: 'top__brand', href: '/', target: '_blank', rel: 'noopener', title: 'Otvori sajt' },
-      h('img', { src: '/assets/img/ui/logo-white.webp', alt: 'SSK Target', width: '600', height: '216' }), h('span', { text: 'Admin' })),
+      h('img', { src: '/assets/img/ui/logo-white.webp', alt: 'SK Target', width: '600', height: '216' }), h('span', { text: 'Admin' })),
     h('div', { class: 'top__lang' }, h('span', { class: 'top__lang-label', text: 'Jezik:' }), langs),
     h('span', { class: 'status', 'data-status': true }),
     h('div', { class: 'top__actions' },
@@ -316,6 +316,7 @@ function renderField(def, obj, key, path) {
       return el;
     }
     case 'image': return imageField(def, obj, key, path, id, label, help, err);
+    case 'images': return imagesField(def, obj, key, path, id, label, help, err);
     case 'pdf': return pdfField(def, obj, key, path, id, label, help, err);
     case 'select': {
       const prevImg = h('img', { class: 'select__ico', alt: '', src: STAT_ICON_SRC[obj[key]] || '' });
@@ -388,6 +389,48 @@ function imageField(def, obj, key, path, id, label, help, err) {
     }
   });
   return el;
+}
+
+// Više slika u jednom polju (fotografije u članku): dodavanje više odjednom, redoslijed, brisanje.
+function imagesField(def, obj, key, path, id, label, help, err) {
+  if (!Array.isArray(obj[key])) obj[key] = [];
+  const list = obj[key];
+  const input = h('input', { id, type: 'file', accept: 'image/*', multiple: true, class: 'sr-only' });
+  const status = h('span', { class: 'img-field__status', role: 'status' });
+  const addLabel = h('label', { class: 'btn btn--ghost', for: id }, icon('upload'), h('span', { text: 'Dodaj fotografije' }));
+  const grid = h('ol', { class: 'gallery__grid gallery__grid--sm' });
+  const paint = () => {
+    grid.replaceChildren(...list.map((p, i) => h('li', { class: 'tile', dataset: { path: `${path}[${i + 1}]` } },
+      h('img', { src: fileUrl(p), alt: `Fotografija ${i + 1}`, loading: 'lazy' }),
+      h('span', { class: 'tile__num', text: i + 1 }),
+      h('div', { class: 'tile__tools' },
+        h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': `Pomjeri fotografiju ${i + 1} lijevo`, disabled: i === 0, onclick: () => { move(list, i, -1); markDirty(); paint(); } }, icon('left')),
+        h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': `Pomjeri fotografiju ${i + 1} desno`, disabled: i === list.length - 1, onclick: () => { move(list, i, 1); markDirty(); paint(); } }, icon('right')),
+        confirmButton(`Obriši fotografiju ${i + 1}`, () => { list.splice(i, 1); markDirty(); paint(); })))));
+    addLabel.hidden = !!def.max && list.length >= def.max;
+    status.textContent = list.length ? `${list.length} / ${def.max}` : 'Još nema fotografija.';
+  };
+  input.addEventListener('change', async () => {
+    const files = [...input.files].filter((fl) => !fl.type || fl.type.startsWith('image/'));
+    input.value = '';
+    const room = (def.max || 24) - list.length;
+    if (files.length > room) toast(`Članak može imati najviše ${def.max} fotografija. Dodaje se ${room}.`, 'warn');
+    let n = 0;
+    for (const file of files.slice(0, room)) {
+      status.textContent = `Učitavam ${++n}/${Math.min(files.length, room)}…`;
+      try {
+        const up = await uploadImage(file, def);
+        list.push(up.path);
+        markDirty();
+        paint();
+      } catch (e) { toast(e.message, 'err', 7000); }
+    }
+    paint();
+  });
+  paint();
+  return h('div', { class: 'field', dataset: { path } }, label,
+    h('div', { class: 'imgs__bar' }, addLabel, input, status),
+    grid, help, err);
 }
 
 function pdfField(def, obj, key, path, id, label, help, err) {
@@ -504,6 +547,7 @@ function emptyItem(fields) {
     if (def.type === 'i18n') it[k] = { bs: '', en: '', de: '' };
     else if (def.type === 'select') it[k] = def.options[0][0];
     else if (def.type === 'date') it[k] = new Date().toISOString().slice(0, 10);
+    else if (def.type === 'images') it[k] = [];
     else it[k] = '';
   }
   return it;
@@ -550,6 +594,7 @@ function renderList(f, arr, key) {
         h('button', { type: 'button', class: 'item__toggle', 'aria-expanded': String(open), onclick: () => { if (open) state.open.delete(id); else state.open.add(id); paint(); } },
           h('span', { class: 'item__num', text: `${i + 1}.` }), thumb, title, icon(open ? 'up' : 'down', 'ico item__chev')),
         h('div', { class: 'item__tools' },
+          key === 'news' ? h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': 'Pregled članka', title: 'Pregled članka', onclick: () => previewArticle(it) }, icon('eye')) : null,
           h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': 'Pomjeri gore', title: 'Gore', disabled: i === 0, onclick: () => { move(list, i, -1); markDirty(); paint(); } }, icon('up')),
           h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': 'Pomjeri dolje', title: 'Dolje', disabled: i === list.length - 1, onclick: () => { move(list, i, 1); markDirty(); paint(); } }, icon('down')),
           del));
@@ -659,15 +704,28 @@ function showError(path, message) {
   }
 }
 
+// Svaka vijest dobije adresu članka (iz upisane adrese ili iz naslova), bez kvačica i razmaka.
+function fillSlugs() {
+  const news = state.content.news || [];
+  const slugs = newsSlugs(news);
+  let changed = false;
+  news.forEach((n, i) => { if (n.slug !== slugs[i]) { n.slug = slugs[i]; changed = true; } });
+  return changed;
+}
+
 async function save() {
   if (!state.dirty || state.saving || state.busy) return;
   clearErrors();
+  // Upisana adresa članka se očisti (npr. "Svečana akademija" → "svecana-akademija").
+  (state.content.news || []).forEach((n) => { if (n.slug) n.slug = slugify(n.slug) || n.slug; });
   try {
     validateContent(state.content);
   } catch (e) {
     if (e instanceof ValidationError) return showError(e.path, e.message.split(': ').slice(1).join(': '));
     throw e;
   }
+  // Tek kad je sve ispravno: vijesti bez adrese dobiju je iz naslova.
+  if (fillSlugs()) renderApp();
   state.saving = true;
   const rev = state.rev;
   setStatus();
@@ -696,19 +754,38 @@ async function logout() {
 }
 
 /* ---------- Pregled prije objave ---------- */
+const previewOpts = (c) => ({ cupTs: sarajevoToUtc(c.settings && c.settings.cupDate), version: `p${Date.now()}`, year: new Date().getFullYear() });
+
 function preview() {
   let html;
   try {
     const c = state.content;
-    html = renderPage(c, state.lang, { cupTs: sarajevoToUtc(c.settings && c.settings.cupDate), version: `p${Date.now()}`, year: new Date().getFullYear() });
+    html = renderPage(c, state.lang, previewOpts(c));
   } catch (e) {
     toast('Pregled nije moguć dok nisu popunjena sva obavezna polja.', 'err');
     return;
   }
+  openPreview(html);
+}
+
+function previewArticle(item) {
+  let html;
+  try {
+    const c = state.content;
+    const entry = newsEntries(c).find((e) => e.n === item);
+    html = renderArticle(c, state.lang, entry, previewOpts(c));
+  } catch (e) {
+    toast('Pregled članka nije moguć dok nisu popunjena obavezna polja vijesti.', 'err');
+    return;
+  }
+  openPreview(html);
+}
+
+function openPreview(html) {
   const origin = location.origin;
   html = html.replace(/(\s(?:src|href|poster|data-src-hd|data-src-sd|data-src))="\/(?!\/)/g, `$1="${origin}/`);
   for (const [p, url] of state.previews) html = html.split(`"${origin}/${p}"`).join(`"${url}"`);
-  html = html.replace('<body>', '<body><div class="preview-bar">Pregled · još nije objavljeno</div>');
+  html = html.replace(/<body([^>]*)>/, '<body$1><div class="preview-bar">Pregled · još nije objavljeno</div>');
   const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
   const w = window.open(url, '_blank');
   if (!w) toast('Browser je blokirao novi prozor. Dozvolite skočne prozore za ovu stranicu.', 'warn', 8000);

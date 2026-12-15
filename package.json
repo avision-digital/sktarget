@@ -1,8 +1,8 @@
 {
-  "name": "ssk-target",
+  "name": "sk-target",
   "private": true,
   "type": "module",
-  "description": "Sajt Sportskog streljačkog kluba \"Target\" Travnik sa admin panelom",
+  "description": "Sajt kluba SK Target Travnik sa admin panelom",
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/dev.mjs"

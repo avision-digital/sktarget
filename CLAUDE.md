@@ -1,6 +1,8 @@
-# SSK Target Travnik – upute za Claude
+# SK Target Travnik – upute za Claude
 
 - S korisnikom komuniciraj na bosanskom.
+- Naziv kluba je samo "SK Target" (puni: "SK Target Travnik"), nigdje "SSK" ni
+  "Sportski streljački klub". Logo kluba (slika) ostaje kakav jeste.
 - Repo: avision-digital/sktarget, hosting Vercel (push na `main` se sam objavi).
 - Sajt je statički, bez paketa: `node scripts/build.mjs` pravi `dist/` iz `content/site.json`
   (šablon `lib/render.mjs`, tekstovi `lib/i18n.mjs`, pravila sadržaja `lib/schema.mjs`).
@@ -15,6 +17,13 @@
   `prefers-reduced-motion: no-preference`; sajt mora raditi i bez JS-a.
 - Lokalno: `ADMIN_PASSWORD=... node scripts/dev.mjs` (bez `GITHUB_TOKEN` u okruženju admin
   piše u lokalne fajlove).
+- Vijesti: svaka ima svoj članak na tri jezika (`/vijesti/<adresa>`, `/english/news/<adresa>`,
+  `/german/news/<adresa>`), s tekstom i fotografijama iz admina. Adresa (slug) se pravi iz
+  naslova pri čuvanju i poslije se ne mijenja.
+- Izgled: nav je uvijek vidljiv; hero nikad nije viši od ekrana, slogan je najviše u dva reda
+  (site.js smanji font); galerija se slaže u pune redove bez praznih mjesta; sponzori su u boji.
+- Favicon je originalni okrugli logo (`public/favicon.ico`).
 - Kontakti kluba: predsjednica Amila Repak +387 62 885 744, potpredsjednik Imran Kasumović
-  +387 60 30 94 714, sekretar Munever Suljić +387 61 711 717. U footeru potpis
-  "Izradio Avision Digital" s linkom na https://avision.digital.
+  +387 60 30 94 714, sekretar Munever Suljić +387 61 711 717. U footeru: logo kluba, logo
+  Travnika, slogan, istaknuto "U sjećanju na rahmetli Nedžada Šantu", potpis "Dizajnirao i
+  izradio" s Avision Digital logom (https://avision.digital) i diskretan link na /admin.

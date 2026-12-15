@@ -1,6 +1,6 @@
-# SSK Target Travnik
+# SK Target Travnik
 
-Sajt Sportskog streljačkog kluba "Target" Travnik, na tri jezika (bosanski, engleski, njemački), s admin panelom za uređivanje sadržaja.
+Sajt kluba SK Target Travnik, na tri jezika (bosanski, engleski, njemački), s admin panelom za uređivanje sadržaja.
 
 - Statički sajt bez paketa: HTML se pravi iz `content/site.json` skriptom `scripts/build.mjs` (samo Node, bez `npm install`).
 - Animacije: GSAP, ScrollTrigger i SplitText, lokalno u `public/js/vendor/`.
@@ -42,6 +42,7 @@ Adresa: `/admin`. Prijava lozinkom iz `ADMIN_PASSWORD`.
 - Gore se bira jezik sadržaja (BOS, ENG, DEU). Brojač pored jezika pokazuje koliko prevoda nedostaje.
 - Slike se same smanje i pretvore u WebP prije slanja. Galerija prima više slika odjednom (i povlačenjem mišem).
 - Bilten (PDF) se dodaje u sekciji Postavke. Dok ga nema, u footeru piše "Uskoro".
+- Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst, fotografije, link na originalnu objavu). Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
 - Datum Travnik Kupa je u sekciji Postavke; odbrojavanje se samo prebaci na sljedeću godinu tri dana nakon kupa.
 - "Pregled" otvara sajt s neobjavljenim izmjenama u novom tabu.
 - "Sačuvaj" (ili Ctrl+S) pravi commit u repo; nova verzija sajta je online za otprilike minutu.
@@ -65,7 +66,7 @@ Sajt je tada na `http://localhost:3000`, admin na `http://localhost:3000/admin`.
 
 ```
 content/site.json     sav sadržaj sajta (uređuje se kroz admin)
-lib/render.mjs        HTML šablon stranica
+lib/render.mjs        HTML šablon stranica (početna, članci vijesti, 404)
 lib/i18n.mjs          jezici i fiksni tekstovi
 lib/schema.mjs        pravila za sadržaj (dijele ih build, admin i server)
 lib/server/           prijava, HTTP pomoćne funkcije, čuvanje preko GitHuba

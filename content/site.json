@@ -17,11 +17,6 @@
     "emailjsTemplate": "template_bpu6mx3"
   },
   "hero": {
-    "subtitle": {
-      "bs": "Sportski streljački klub \"Target\" Travnik",
-      "en": "Sport Shooting Club \"Target\" Travnik",
-      "de": "Sportschützenverein \"Target\" Travnik"
-    },
     "title": {
       "bs": "„Sportom do boljeg društva”",
       "en": "„Through Sport to a Better Society”",
@@ -42,9 +37,9 @@
   },
   "about": {
     "text": {
-      "bs": "Sportski streljački klub Target Travnik osnovan je 16. decembra 2015. godine i od tada bilježi značajan rast i uspjehe. Klub trenutno broji preko 50 aktivnih članova podijeljenih u dva tima koji se takmiče u svim kategorijama streljaštva, streličarstva i praktičnog streljaštva, od pionira do seniora. Tokom godina, članovi kluba postigli su brojne vrhunske rezultate na kantonalnim, federalnim i državnim takmičenjima.\n\nPored streljaštva naš primarni cilj je kroz sport, učiniti društvo boljim i našu djecu učiniti boljim ljudima. Klub svake godine organizuje radionice \"Sigurnosno rukovanje oružjem\" - obuka na vatrenom oružju i tradicionalni Kup, koji je postao prepoznatljiv događaj u streljaštvu Bosne i Hercegovine.",
-      "en": "Sport Shooting Club Target Travnik was founded on December 16, 2015, and has since recorded significant growth and success. The club currently has over 50 active members divided into two teams that compete in all categories of shooting, archery, and practical shooting, from juniors to seniors. Over the years, club members have achieved numerous outstanding results at cantonal, federal, and state competitions.\n\nBesides shooting, our primary goal is to make society better through sport and make our children better people. Every year, the club organizes \"Safe Gun Handling\" workshops - training with firearms and the traditional Cup, which has become a recognized event in shooting sports in Bosnia and Herzegovina.",
-      "de": "Der Sportschützenverein Target Travnik wurde am 16. Dezember 2015 gegründet und verzeichnet seitdem ein bedeutendes Wachstum und Erfolge. Der Verein zählt derzeit über 50 aktive Mitglieder, aufgeteilt in zwei Teams, die in allen Kategorien des Schießsports, Bogenschießens und praktischen Schießens antreten, von Junioren bis Senioren. Im Laufe der Jahre haben die Vereinsmitglieder zahlreiche herausragende Ergebnisse bei kantonalen, föderalen und staatlichen Wettkämpfen erzielt.\n\nNeben dem Schießsport ist unser Hauptziel, durch Sport die Gesellschaft zu verbessern und unsere Kinder zu besseren Menschen zu machen. Der Verein organisiert jedes Jahr Workshops zum \"Sicheren Umgang mit Waffen\" - Schulungen an Schusswaffen und den traditionellen Cup, der zu einem anerkannten Ereignis im Schießsport Bosnien und Herzegowinas geworden ist."
+      "bs": "SK Target Travnik osnovan je 16. decembra 2015. godine i od tada bilježi značajan rast i uspjehe. Klub trenutno broji preko 50 aktivnih članova podijeljenih u dva tima koji se takmiče u svim kategorijama streljaštva, streličarstva i praktičnog streljaštva, od pionira do seniora. Tokom godina, članovi kluba postigli su brojne vrhunske rezultate na kantonalnim, federalnim i državnim takmičenjima.\n\nPored streljaštva naš primarni cilj je kroz sport, učiniti društvo boljim i našu djecu učiniti boljim ljudima. Klub svake godine organizuje radionice \"Sigurnosno rukovanje oružjem\" - obuka na vatrenom oružju i tradicionalni Kup, koji je postao prepoznatljiv događaj u streljaštvu Bosne i Hercegovine.",
+      "en": "SK Target Travnik was founded on December 16, 2015, and has since recorded significant growth and success. The club currently has over 50 active members divided into two teams that compete in all categories of shooting, archery, and practical shooting, from juniors to seniors. Over the years, club members have achieved numerous outstanding results at cantonal, federal, and state competitions.\n\nBesides shooting, our primary goal is to make society better through sport and make our children better people. Every year, the club organizes \"Safe Gun Handling\" workshops - training with firearms and the traditional Cup, which has become a recognized event in shooting sports in Bosnia and Herzegovina.",
+      "de": "Der SK Target Travnik wurde am 16. Dezember 2015 gegründet und verzeichnet seitdem ein bedeutendes Wachstum und Erfolge. Der Verein zählt derzeit über 50 aktive Mitglieder, aufgeteilt in zwei Teams, die in allen Kategorien des Schießsports, Bogenschießens und praktischen Schießens antreten, von Junioren bis Senioren. Im Laufe der Jahre haben die Vereinsmitglieder zahlreiche herausragende Ergebnisse bei kantonalen, föderalen und staatlichen Wettkämpfen erzielt.\n\nNeben dem Schießsport ist unser Hauptziel, durch Sport die Gesellschaft zu verbessern und unsere Kinder zu besseren Menschen zu machen. Der Verein organisiert jedes Jahr Workshops zum \"Sicheren Umgang mit Waffen\" - Schulungen an Schusswaffen und den traditionellen Cup, der zu einem anerkannten Ereignis im Schießsport Bosnien und Herzegowinas geworden ist."
     },
     "image1": "assets/img/about/shooter1.webp",
     "image2": "assets/img/about/shooter2.webp"
@@ -91,37 +86,50 @@
     {
       "image": "assets/img/news/n7.webp",
       "date": "2026-02-13",
-      "link": "https://www.facebook.com/photo?fbid=2183359222192940&set=pcb.2183360055526190",
       "title": {
         "bs": "PROSLAVA I SVEČANOST",
         "en": "CELEBRATION AND CEREMONY",
         "de": "FEIER UND FESTAKT"
       },
       "text": {
-        "bs": "U Travniku održana otvorena svečana akademija povodom 10. godišnjice postojanja SSK \"Target\".",
-        "en": "An open ceremonial academy marking the 10th anniversary of SSK \"Target\" was held in Travnik.",
-        "de": "In Travnik fand eine öffentliche Festakademie zum 10-jährigen Bestehen des SSK \"Target\" statt."
-      }
+        "bs": "U Travniku održana otvorena svečana akademija povodom 10. godišnjice postojanja SK Target.",
+        "en": "An open ceremonial academy marking the 10th anniversary of SK Target was held in Travnik.",
+        "de": "In Travnik fand eine öffentliche Festakademie zum 10-jährigen Bestehen des SK Target statt."
+      },
+      "body": {
+        "bs": "",
+        "en": "",
+        "de": ""
+      },
+      "images": [],
+      "link": "https://www.facebook.com/photo?fbid=2183359222192940&set=pcb.2183360055526190",
+      "slug": "svecana-akademija-10-godina"
     },
     {
       "image": "assets/img/news/n6.webp",
       "date": "2026-02-12",
-      "link": "https://www.facebook.com/photo/?fbid=2182501628945366&set=a.117814162080800",
       "title": {
         "bs": "NAJAVA DOGAĐAJA",
         "en": "EVENT ANNOUNCEMENT",
         "de": "VERANSTALTUNGSANKÜNDIGUNG"
       },
       "text": {
-        "bs": "Sportski streljački klub \"Target\" organizuje svečanu akademiju povodom 10. godišnjice postojanja.",
-        "en": "Sport Shooting Club \"Target\" is organizing a solemn academy on the occasion of the 10th anniversary.",
-        "de": "Der Sportschützenverein \"Target\" organisiert eine feierliche Akademie anlässlich des 10-jährigen Bestehens."
-      }
+        "bs": "SK Target organizuje svečanu akademiju povodom 10. godišnjice postojanja.",
+        "en": "SK Target is organizing a solemn academy on the occasion of the 10th anniversary.",
+        "de": "Der SK Target organisiert eine feierliche Akademie anlässlich des 10-jährigen Bestehens."
+      },
+      "body": {
+        "bs": "",
+        "en": "",
+        "de": ""
+      },
+      "images": [],
+      "link": "https://www.facebook.com/photo/?fbid=2182501628945366&set=a.117814162080800",
+      "slug": "najava-svecane-akademije"
     },
     {
       "image": "assets/img/news/n5.webp",
       "date": "2026-02-10",
-      "link": "https://www.facebook.com/photo/?fbid=2181176785744517&set=pcb.2181177839077745",
       "title": {
         "bs": "NOVI USPJEH",
         "en": "NEW SUCCESS",
@@ -131,12 +139,19 @@
         "bs": "Targetovci uzeli vrijedne nagrade na izboru sportista 2025. godine općine Travnik.",
         "en": "Target members received valuable awards at the 2025 Athlete of the Year selection in Travnik municipality.",
         "de": "Target-Mitglieder erhielten wertvolle Preise bei der Sportlerwahl 2025 der Gemeinde Travnik."
-      }
+      },
+      "body": {
+        "bs": "",
+        "en": "",
+        "de": ""
+      },
+      "images": [],
+      "link": "https://www.facebook.com/photo/?fbid=2181176785744517&set=pcb.2181177839077745",
+      "slug": "izbor-sportista-2025"
     },
     {
       "image": "assets/img/news/n4.webp",
       "date": "2026-02-09",
-      "link": "https://www.youtube.com/watch?v=-byfc26Ufe8",
       "title": {
         "bs": "REPORTAŽA",
         "en": "REPORTAGE",
@@ -146,12 +161,19 @@
         "bs": "Uoči početka nove takmičarske sezone Kanal 6 je snimio kratku reportažu o našem klubu.",
         "en": "On the eve of the new competition season, Channel 6 filmed a short report about our club.",
         "de": "Vor Beginn der neuen Wettkampfsaison drehte Kanal 6 eine kurze Reportage über unseren Verein."
-      }
+      },
+      "body": {
+        "bs": "",
+        "en": "",
+        "de": ""
+      },
+      "images": [],
+      "link": "https://www.youtube.com/watch?v=-byfc26Ufe8",
+      "slug": "reportaza-kanal-6"
     },
     {
       "image": "assets/img/news/n3.webp",
       "date": "2026-02-07",
-      "link": "https://www.facebook.com/photo?fbid=2178424446019751&set=pcb.2178425256019670",
       "title": {
         "bs": "PONOVNI POČETAK",
         "en": "NEW BEGINNING",
@@ -161,12 +183,19 @@
         "bs": "Target se ponovo okupio nakon kratke pauze i pred početak nove takmičarske sezone.",
         "en": "Target gathered again after a short break and before the start of the new competition season.",
         "de": "Target versammelte sich nach einer kurzen Pause und vor Beginn der neuen Wettkampfsaison wieder."
-      }
+      },
+      "body": {
+        "bs": "",
+        "en": "",
+        "de": ""
+      },
+      "images": [],
+      "link": "https://www.facebook.com/photo?fbid=2178424446019751&set=pcb.2178425256019670",
+      "slug": "ponovni-pocetak-sezone"
     },
     {
       "image": "assets/img/news/n2.webp",
       "date": "2026-01-24",
-      "link": "https://www.facebook.com/photo/?fbid=2165985110597018&set=pcb.2165985720596957",
       "title": {
         "bs": "NOVO RUKOVODSTVO",
         "en": "NEW LEADERSHIP",
@@ -176,12 +205,19 @@
         "bs": "Target ulazi u novu eru! Nakon 10 godina imamo novu predsjednicu i potpredsjednika kluba.",
         "en": "Target enters a new era! After 10 years we have a new club president and vice president.",
         "de": "Target beginnt eine neue Ära! Nach 10 Jahren haben wir eine neue Vereinspräsidentin und einen neuen Vizepräsidenten."
-      }
+      },
+      "body": {
+        "bs": "",
+        "en": "",
+        "de": ""
+      },
+      "images": [],
+      "link": "https://www.facebook.com/photo/?fbid=2165985110597018&set=pcb.2165985720596957",
+      "slug": "novo-rukovodstvo-kluba"
     },
     {
       "image": "assets/img/news/n1.webp",
       "date": "2026-01-18",
-      "link": "https://www.facebook.com/photo/?fbid=2161416907720505&set=pcb.2161419954386867",
       "title": {
         "bs": "GODIŠNJI ODMOR",
         "en": "ANNUAL VACATION",
@@ -191,7 +227,15 @@
         "bs": "I ove godine Targetovci su se družili na 4. tradicionalnom zimskom kampu na Vlašiću.",
         "en": "This year too, Target members gathered at the 4th traditional winter camp on Vlašić.",
         "de": "Auch dieses Jahr trafen sich die Target-Mitglieder beim 4. traditionellen Wintercamp auf Vlašić."
-      }
+      },
+      "body": {
+        "bs": "",
+        "en": "",
+        "de": ""
+      },
+      "images": [],
+      "link": "https://www.facebook.com/photo/?fbid=2161416907720505&set=pcb.2161419954386867",
+      "slug": "zimski-kamp-vlasic"
     }
   ],
   "join": {
