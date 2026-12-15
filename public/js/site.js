@@ -96,6 +96,17 @@
     el.style.fontSize = `${Math.floor(lo)}px`;
   };
 
+  /* ---------- Slogan u footeru: jedan red, tačno širine roditelja (reda s logotipima) ---------- */
+  const fitWidth1 = (el) => {
+    if (!el || !el.firstChild) return;
+    el.style.fontSize = '100px';
+    const range = d.createRange();
+    range.selectNodeContents(el);
+    const textW = range.getBoundingClientRect().width;
+    const boxW = el.clientWidth;
+    el.style.fontSize = textW && boxW ? `${Math.floor((100 * boxW / textW) * 10) / 10}px` : '';
+  };
+
   /* ---------- Učlani se: lijevi okvir ostaje iste visine kad se poruka razvuče,
      a poruka se ne može smanjiti ispod početne visine ---------- */
   const joinInfo = $('.join__info');
@@ -116,7 +127,7 @@
 
   const fitAll = () => {
     fitLines($('.hero__title'), 2, 28);
-    fitLines($('.footer__slogan'), 2, 16);
+    fitWidth1($('.footer__slogan'));
     fitLines($('.join__title'), 2, 24);
     lockJoin();
   };
@@ -546,12 +557,13 @@
 
     const showLoader = loader && root.classList.contains('show-loader');
     if (showLoader && getComputedStyle(loader).visibility !== 'hidden') {
-      // CSS crta metu, pogodak i logo (oko 1,9 s od početka učitavanja); onda loader odlazi gore.
+      // CSS crta metu, pogodak i logo (oko 1,5 s od početka učitavanja); onda loader odlazi gore.
       loader.style.animation = 'none';
-      const left = Math.max(0, 2 - performance.now() / 1000);
-      gsap.timeline({ delay: Math.min(1.9, left), onComplete: removeLoader })
-        .to('.loader__stage', { scale: 0.92, autoAlpha: 0, duration: 0.45, ease: 'power2.in' })
-        .to(loader, { yPercent: -100, duration: 0.85, ease: 'power4.inOut' }, '-=0.15')
+      const left = Math.max(0, 1.6 - performance.now() / 1000);
+      gsap.timeline({ delay: Math.min(1.5, left) })
+        .to('.loader__stage', { scale: 0.92, autoAlpha: 0, duration: 0.35, ease: 'power2.in' })
+        .to(loader, { yPercent: -100, duration: 0.75, ease: 'power4.inOut' }, '-=0.1')
+        .call(removeLoader)
         .add(intro(), '-=0.35');
     } else {
       removeLoader();

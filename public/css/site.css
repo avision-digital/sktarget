@@ -45,7 +45,16 @@ html {
   scroll-padding-top: var(--nav-h);
   background: var(--bg);
   color-scheme: dark;
-  scrollbar-color: #3a3a3a var(--bg);
+}
+/* Scrollbar: tamna staza, zlatni zaobljeni klizač (Chrome, Edge, Safari). */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: #070707; }
+::-webkit-scrollbar-thumb { min-height: 3rem; border: 3px solid #070707; border-radius: 999px; background: linear-gradient(180deg, #ffe55c, #ffd700 50%, #d9a800); }
+::-webkit-scrollbar-thumb:hover { border-width: 2px; background: #ffe55c; }
+::-webkit-scrollbar-corner { background: #070707; }
+/* Firefox nema gornje selektore, pa dobija iste boje kroz standardno svojstvo. */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--gold) #070707; scrollbar-width: thin; }
 }
 body {
   min-height: 100vh;
@@ -239,7 +248,7 @@ body::after {
 .section-subtitle { margin-top: 1.1rem; max-width: 36rem; color: var(--soft); font-size: clamp(1rem, 1.3vw, 1.2rem); }
 .section-head--center .section-subtitle { margin-inline: auto; }
 
-/* ---------- Loader (samo prva posjeta u sesiji): meta se iscrta, pogodak u centar, pa zlatni logo ---------- */
+/* ---------- Loader (pri svakom učitavanju početne): meta se iscrta, pogodak u centar, pa zlatni logo ---------- */
 .loader { display: none; }
 .show-loader .loader {
   display: grid; place-items: center;
@@ -248,17 +257,17 @@ body::after {
   animation: loader-out 0.5s 3.5s forwards;
 }
 .loader__stage { display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 4svh, 2.25rem); }
-.loader__target { width: clamp(7rem, 30vw, 9.5rem); height: auto; overflow: visible; animation: loader-turn 1.1s var(--ease) both; }
-.loader__ring, .loader__cross { fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: loader-draw 0.75s var(--ease) forwards; }
+.loader__target { width: clamp(7rem, 30vw, 9.5rem); height: auto; overflow: visible; animation: loader-turn 0.85s var(--ease) both; }
+.loader__ring, .loader__cross { fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: loader-draw 0.55s var(--ease) forwards; }
 .loader__ring { stroke: rgba(255, 255, 255, 0.5); stroke-width: 1.5; }
-.loader__ring--2 { animation-delay: 0.1s; }
-.loader__ring--3 { animation-delay: 0.2s; }
-.loader__ring--4 { stroke: var(--gold); stroke-width: 3; animation-delay: 0.3s; }
-.loader__cross { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.5; animation-delay: 0.45s; }
+.loader__ring--2 { animation-delay: 0.07s; }
+.loader__ring--3 { animation-delay: 0.14s; }
+.loader__ring--4 { stroke: var(--gold); stroke-width: 3; animation-delay: 0.21s; }
+.loader__cross { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.5; animation-delay: 0.3s; }
 .loader__hit, .loader__ripple { transform-box: fill-box; transform-origin: center; }
-.loader__hit { fill: var(--gold); transform: scale(0); animation: loader-hit 0.45s 1s cubic-bezier(0.34, 1.8, 0.64, 1) forwards; }
-.loader__ripple { fill: none; stroke: var(--gold); stroke-width: 2; opacity: 0; animation: loader-ripple 0.8s 1s ease-out forwards; }
-.loader__logo { width: clamp(10rem, 52vw, 15rem); height: auto; clip-path: inset(0 100% 0 0); translate: 0 0.5rem; animation: loader-logo 0.7s 1.15s var(--ease) forwards; }
+.loader__hit { fill: var(--gold); transform: scale(0); animation: loader-hit 0.4s 0.72s cubic-bezier(0.34, 1.8, 0.64, 1) forwards; }
+.loader__ripple { fill: none; stroke: var(--gold); stroke-width: 2; opacity: 0; animation: loader-ripple 0.7s 0.72s ease-out forwards; }
+.loader__logo { width: clamp(10rem, 52vw, 15rem); height: auto; clip-path: inset(0 100% 0 0); translate: 0 0.5rem; animation: loader-logo 0.6s 0.82s var(--ease) forwards; }
 @keyframes loader-draw { to { stroke-dashoffset: 0; } }
 @keyframes loader-turn { from { transform: rotate(-90deg) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes loader-hit { to { transform: scale(1); } }
@@ -853,8 +862,8 @@ html.lb-open { overflow: hidden; }
 .footer__logo { width: clamp(9.5rem, 13vw, 11.5rem); }
 .footer__divider { flex: none; align-self: stretch; width: 1px; background: var(--line-2); }
 .footer__travnik { flex: none; width: clamp(5rem, 7vw, 6.25rem); height: auto; }
-/* Slogan tačno širine reda s logotipima (širina 0 + min-width 100%), font ga popuni u dva reda (site.js). */
-.footer__slogan { width: 0; min-width: 100%; margin: 1.25rem 0 1.25rem; font-family: var(--display); font-size: 3rem; font-weight: 800; line-height: 0.95; text-transform: uppercase; color: var(--gold); }
+/* Slogan u jednom redu, tačno širine reda s logotipima (širina 0 + min-width 100%); site.js podesi font. */
+.footer__slogan { width: 0; min-width: 100%; margin: 1.25rem 0 1.25rem; font-family: var(--display); font-size: 1.6rem; font-weight: 800; line-height: 1.05; white-space: nowrap; text-transform: uppercase; color: var(--gold); }
 .socials { display: flex; gap: 0.6rem; }
 .socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line-2); color: var(--text); transition: background-color 0.3s, color 0.3s, border-color 0.3s, translate 0.3s var(--ease); }
 .socials a:hover { background: var(--gold); border-color: var(--gold); color: #000; translate: 0 -3px; }
@@ -864,7 +873,6 @@ html.lb-open { overflow: hidden; }
 .footer__col a { color: var(--soft); font-size: 0.95rem; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size 0.35s var(--ease), color 0.3s; overflow-wrap: anywhere; }
 .footer__col a:hover { color: #fff; background-size: 100% 1px; }
 .footer__col p { color: var(--soft); font-size: 0.95rem; }
-.footer__text { max-width: 24rem; line-height: 1.7; }
 /* Kartica je visoka koliko i najviša kolona u redu (grid je razvuče), sadržaj raspoređen od vrha do dna. */
 .footer__bilten { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 1.5rem; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--card); overflow: hidden; }
 .footer__bilten .footer__title { margin: 0; max-width: 12rem; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0.02em; line-height: 1; color: var(--text); }
@@ -876,13 +884,14 @@ html.lb-open { overflow: hidden; }
 .footer__memorial-line:last-child { background: linear-gradient(270deg, transparent, rgba(255, 215, 0, 0.7)); }
 .footer__memorial-text { font-family: var(--display); font-size: clamp(1.4rem, 2.8vw, 2.35rem); font-weight: 600; line-height: 1.1; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); text-wrap: balance; }
 .footer__word {
+  pointer-events: none;
   margin-top: clamp(2rem, 4vw, 3.5rem);
   font-family: var(--display); font-size: 22.5vw; font-weight: 800; line-height: 0.78; letter-spacing: -0.01em;
   text-align: center; white-space: nowrap; user-select: none;
   background: linear-gradient(180deg, rgba(255, 215, 0, 0.16), rgba(255, 215, 0, 0.015) 80%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.footer__bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.75rem 1.5rem; padding-block: 1.25rem 1.75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+.footer__bottom { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.75rem 1.5rem; padding-block: 1.25rem 1.75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 .footer__copy { justify-self: start; }
 .footer__admin { justify-self: center; }
 .footer__credit { justify-self: end; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--muted); transition: color 0.3s; }
@@ -894,7 +903,7 @@ html.lb-open { overflow: hidden; }
 .footer__admin svg { width: 0.85rem; height: 0.85rem; }
 .footer__admin:hover, .footer__admin:focus-visible { color: var(--gold); border-color: rgba(255, 215, 0, 0.35); }
 @media (min-width: 600px) { .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .footer__top { grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 0.85fr); gap: 3rem clamp(2.5rem, 4vw, 4rem); } }
+@media (min-width: 1000px) { .footer__top { grid-template-columns: auto minmax(0, 0.75fr) minmax(0, 1fr) minmax(0, 0.9fr); gap: 3rem clamp(2.5rem, 4vw, 4rem); } }
 @media (max-width: 599.98px) {
   .footer__bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-bottom: 5.5rem; }
   .footer__copy, .footer__admin, .footer__credit { justify-self: center; }
