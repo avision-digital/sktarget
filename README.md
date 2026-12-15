@@ -1,0 +1,82 @@
+# SSK Target Travnik
+
+Sajt Sportskog streljačkog kluba "Target" Travnik, na tri jezika (bosanski, engleski, njemački), s admin panelom za uređivanje sadržaja.
+
+- Statički sajt bez paketa: HTML se pravi iz `content/site.json` skriptom `scripts/build.mjs` (samo Node, bez `npm install`).
+- Animacije: GSAP, ScrollTrigger i SplitText, lokalno u `public/js/vendor/`.
+- Forme (Učlani se, Pitanje) šalju preko EmailJS-a, isti nalog kao na starom sajtu.
+- Admin panel je na `/admin`. Sadržaj se čuva kao commit u ovaj GitHub repo, a Vercel tada sam objavi novu verziju.
+
+## Vercel
+
+Projekat je već povezan s ovim repoom. Svaki push na `main` se objavljuje sam. Postavke iz `vercel.json` (build komanda, folder `dist`, sigurnosna zaglavlja) ne treba dirati u Vercelu.
+
+U Vercelu, **Settings → Environment Variables**, dodati (za Production):
+
+| Varijabla | Obavezna | Šta je |
+| --- | --- | --- |
+| `ADMIN_PASSWORD` | da | Lozinka za admin panel, najmanje 10 znakova. |
+| `GITHUB_TOKEN` | da | GitHub token kojim admin čuva izmjene u repo (vidi ispod). |
+| `SESSION_SECRET` | ne | Dug nasumičan tekst za potpis prijave. Ako ga nema, izvodi se iz lozinke i tokena. |
+| `SITE_URL` | ne | Glavna adresa sajta, npr. `https://ssktarget.ba`. Koristi se za canonical, hreflang i sitemap. Bez nje se uzima Vercelova produkcijska adresa. |
+| `GITHUB_REPO` | ne | Zadano `avision-digital/sktarget`. |
+| `GITHUB_BRANCH` | ne | Zadano `main`. |
+
+Nakon dodavanja varijabli treba pokrenuti novi deploy (Deployments → zadnji deploy → Redeploy).
+
+### GitHub token
+
+GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token:
+
+- Repository access: **Only select repositories** → `avision-digital/sktarget`
+- Permissions → Repository permissions → **Contents: Read and write**
+- Ostalo ostaje "No access".
+
+Token ide samo u Vercel (nikad u kod ni u chat). Kad istekne, napraviti novi i zamijeniti ga u Vercelu.
+
+## Admin panel
+
+Adresa: `/admin`. Prijava lozinkom iz `ADMIN_PASSWORD`.
+
+- Lijevo su sekcije sajta (postavke, početna, kup, o klubu, statistika, vijesti, učlani se, priče, citat, galerija, česta pitanja, sponzori, telefoni, radno vrijeme, footer).
+- Gore se bira jezik sadržaja (BOS, ENG, DEU). Brojač pored jezika pokazuje koliko prevoda nedostaje.
+- Slike se same smanje i pretvore u WebP prije slanja. Galerija prima više slika odjednom (i povlačenjem mišem).
+- Bilten (PDF) se dodaje u sekciji Postavke. Dok ga nema, u footeru piše "Uskoro".
+- Datum Travnik Kupa je u sekciji Postavke; odbrojavanje se samo prebaci na sljedeću godinu tri dana nakon kupa.
+- "Pregled" otvara sajt s neobjavljenim izmjenama u novom tabu.
+- "Sačuvaj" (ili Ctrl+S) pravi commit u repo; nova verzija sajta je online za otprilike minutu.
+- Ako je neko drugi u međuvremenu sačuvao izmjene, admin to javi i ne prepiše ih.
+
+Zaštita: kolačić prijave je HttpOnly i vrijedi 12 sati, poslije 5 pogrešnih lozinki prijava je zaključana 10 minuta, a server provjerava svaki sadržaj i svaki fajl (vrsta, veličina) prije commita.
+
+## Rad na računaru
+
+```bash
+node scripts/build.mjs
+```
+
+```bash
+ADMIN_PASSWORD=neka-lokalna-lozinka node scripts/dev.mjs
+```
+
+Sajt je tada na `http://localhost:3000`, admin na `http://localhost:3000/admin`. Bez `GITHUB_TOKEN`-a lokalni admin piše direktno u `content/site.json` i `public/uploads/`.
+
+## Struktura
+
+```
+content/site.json     sav sadržaj sajta (uređuje se kroz admin)
+lib/render.mjs        HTML šablon stranica
+lib/i18n.mjs          jezici i fiksni tekstovi
+lib/schema.mjs        pravila za sadržaj (dijele ih build, admin i server)
+lib/server/           prijava, HTTP pomoćne funkcije, čuvanje preko GitHuba
+api/                  Vercel funkcije za admin (login, logout, session, content, upload, save)
+admin/                admin panel
+public/               slike, video, fontovi, CSS, JS
+scripts/build.mjs     pravi dist/
+scripts/dev.mjs       lokalni server
+vercel.json           build, zaglavlja, CSP, keširanje
+```
+
+Ako se doda vanjski servis (skripta, font, API), mora se dodati u CSP u `vercel.json`, inače ga browser blokira.
+
+Izradio [Avision Digital](https://avision.digital).

@@ -1,0 +1,572 @@
+{
+  "settings": {
+    "cupDate": "2027-10-13T00:00",
+    "bilten": "",
+    "email": "streljackiklub.target@gmail.com",
+    "footerPhone": "+387 62 885 744",
+    "addressCity": "72270 Travnik",
+    "addressStreet": "Pirota bb",
+    "mapCityLink": "https://www.google.com/maps/place/Travnik/@44.2257001,17.6245741,14z/data=!3m1!4b1!4m6!3m5!1s0x475effdc256dfe7b:0xa2554f47dfb08d92!8m2!3d44.2260825!4d17.6644834!16zL20vMDM1M21u",
+    "mapClubLink": "https://www.google.com/maps/place/Sportski+strelja%C4%8Dki+klub+TARGET,+Travnik/@44.225578,17.645248,17z/data=!4m6!3m5!1s0x475eff3fa40fe02f:0x20d92e43d8f37237!8m2!3d44.225578!4d17.645248!16s%2Fg%2F11r6bsp0w9",
+    "mapEmbed": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3325.5864794955487!2d17.644853397834535!3d44.22576029722439!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475eff3fa40fe02f%3A0x20d92e43d8f37237!2sSportski%20strelja%C4%8Dki%20klub%20TARGET%2C%20Travnik!5e1!3m2!1sbs!2sba!4v1759738694023!5m2!1sbs!2sba",
+    "instagram": "https://www.instagram.com/ssk_target/",
+    "facebook": "https://www.facebook.com/p/Sportski-strelja%C4%8Dki-klub-Target-Travnik-100072428629807/",
+    "tiktok": "https://www.tiktok.com/@ssk_target",
+    "emailjsPublicKey": "ohjW_noey3TbbSJui",
+    "emailjsService": "service_uz02zuc",
+    "emailjsTemplate": "template_bpu6mx3"
+  },
+  "hero": {
+    "subtitle": {
+      "bs": "Sportski streljački klub \"Target\" Travnik",
+      "en": "Sport Shooting Club \"Target\" Travnik",
+      "de": "Sportschützenverein \"Target\" Travnik"
+    },
+    "title": {
+      "bs": "„Sportom do boljeg društva”",
+      "en": "„Through Sport to a Better Society”",
+      "de": "„Durch Sport zu einer besseren Gesellschaft”"
+    }
+  },
+  "cup": {
+    "title": {
+      "bs": "Travnik Kup je za...",
+      "en": "Travnik Cup is in...",
+      "de": "Travnik Cup ist in..."
+    },
+    "live": {
+      "bs": "Travnik Kup je u toku!",
+      "en": "Travnik Cup is underway!",
+      "de": "Der Travnik Cup läuft!"
+    }
+  },
+  "about": {
+    "text": {
+      "bs": "Sportski streljački klub Target Travnik osnovan je 16. decembra 2015. godine i od tada bilježi značajan rast i uspjehe. Klub trenutno broji preko 50 aktivnih članova podijeljenih u dva tima koji se takmiče u svim kategorijama streljaštva, streličarstva i praktičnog streljaštva, od pionira do seniora. Tokom godina, članovi kluba postigli su brojne vrhunske rezultate na kantonalnim, federalnim i državnim takmičenjima.\n\nPored streljaštva naš primarni cilj je kroz sport, učiniti društvo boljim i našu djecu učiniti boljim ljudima. Klub svake godine organizuje radionice \"Sigurnosno rukovanje oružjem\" - obuka na vatrenom oružju i tradicionalni Kup, koji je postao prepoznatljiv događaj u streljaštvu Bosne i Hercegovine.",
+      "en": "Sport Shooting Club Target Travnik was founded on December 16, 2015, and has since recorded significant growth and success. The club currently has over 50 active members divided into two teams that compete in all categories of shooting, archery, and practical shooting, from juniors to seniors. Over the years, club members have achieved numerous outstanding results at cantonal, federal, and state competitions.\n\nBesides shooting, our primary goal is to make society better through sport and make our children better people. Every year, the club organizes \"Safe Gun Handling\" workshops - training with firearms and the traditional Cup, which has become a recognized event in shooting sports in Bosnia and Herzegovina.",
+      "de": "Der Sportschützenverein Target Travnik wurde am 16. Dezember 2015 gegründet und verzeichnet seitdem ein bedeutendes Wachstum und Erfolge. Der Verein zählt derzeit über 50 aktive Mitglieder, aufgeteilt in zwei Teams, die in allen Kategorien des Schießsports, Bogenschießens und praktischen Schießens antreten, von Junioren bis Senioren. Im Laufe der Jahre haben die Vereinsmitglieder zahlreiche herausragende Ergebnisse bei kantonalen, föderalen und staatlichen Wettkämpfen erzielt.\n\nNeben dem Schießsport ist unser Hauptziel, durch Sport die Gesellschaft zu verbessern und unsere Kinder zu besseren Menschen zu machen. Der Verein organisiert jedes Jahr Workshops zum \"Sicheren Umgang mit Waffen\" - Schulungen an Schusswaffen und den traditionellen Cup, der zu einem anerkannten Ereignis im Schießsport Bosnien und Herzegowinas geworden ist."
+    },
+    "image1": "assets/img/about/shooter1.webp",
+    "image2": "assets/img/about/shooter2.webp"
+  },
+  "stats": [
+    {
+      "icon": "trophy",
+      "value": "134",
+      "label": {
+        "bs": "PEHARA",
+        "en": "TROPHIES",
+        "de": "POKALE"
+      }
+    },
+    {
+      "icon": "laurel",
+      "value": "23",
+      "label": {
+        "bs": "REKORDA",
+        "en": "RECORDS",
+        "de": "REKORDE"
+      }
+    },
+    {
+      "icon": "medal",
+      "value": "5",
+      "label": {
+        "bs": "DRŽAVNIH TITULA",
+        "en": "STATE TITLES",
+        "de": "STAATSTITEL"
+      }
+    },
+    {
+      "icon": "target",
+      "value": "598.5",
+      "label": {
+        "bs": "ZVANIČNI REKORD",
+        "en": "OFFICIAL RECORD",
+        "de": "OFFIZIELLER REKORD"
+      }
+    }
+  ],
+  "news": [
+    {
+      "image": "assets/img/news/n7.webp",
+      "date": "2026-02-13",
+      "link": "https://www.facebook.com/photo?fbid=2183359222192940&set=pcb.2183360055526190",
+      "title": {
+        "bs": "PROSLAVA I SVEČANOST",
+        "en": "CELEBRATION AND CEREMONY",
+        "de": "FEIER UND FESTAKT"
+      },
+      "text": {
+        "bs": "U Travniku održana otvorena svečana akademija povodom 10. godišnjice postojanja SSK \"Target\".",
+        "en": "An open ceremonial academy marking the 10th anniversary of SSK \"Target\" was held in Travnik.",
+        "de": "In Travnik fand eine öffentliche Festakademie zum 10-jährigen Bestehen des SSK \"Target\" statt."
+      }
+    },
+    {
+      "image": "assets/img/news/n6.webp",
+      "date": "2026-02-12",
+      "link": "https://www.facebook.com/photo/?fbid=2182501628945366&set=a.117814162080800",
+      "title": {
+        "bs": "NAJAVA DOGAĐAJA",
+        "en": "EVENT ANNOUNCEMENT",
+        "de": "VERANSTALTUNGSANKÜNDIGUNG"
+      },
+      "text": {
+        "bs": "Sportski streljački klub \"Target\" organizuje svečanu akademiju povodom 10. godišnjice postojanja.",
+        "en": "Sport Shooting Club \"Target\" is organizing a solemn academy on the occasion of the 10th anniversary.",
+        "de": "Der Sportschützenverein \"Target\" organisiert eine feierliche Akademie anlässlich des 10-jährigen Bestehens."
+      }
+    },
+    {
+      "image": "assets/img/news/n5.webp",
+      "date": "2026-02-10",
+      "link": "https://www.facebook.com/photo/?fbid=2181176785744517&set=pcb.2181177839077745",
+      "title": {
+        "bs": "NOVI USPJEH",
+        "en": "NEW SUCCESS",
+        "de": "NEUER ERFOLG"
+      },
+      "text": {
+        "bs": "Targetovci uzeli vrijedne nagrade na izboru sportista 2025. godine općine Travnik.",
+        "en": "Target members received valuable awards at the 2025 Athlete of the Year selection in Travnik municipality.",
+        "de": "Target-Mitglieder erhielten wertvolle Preise bei der Sportlerwahl 2025 der Gemeinde Travnik."
+      }
+    },
+    {
+      "image": "assets/img/news/n4.webp",
+      "date": "2026-02-09",
+      "link": "https://www.youtube.com/watch?v=-byfc26Ufe8",
+      "title": {
+        "bs": "REPORTAŽA",
+        "en": "REPORTAGE",
+        "de": "REPORTAGE"
+      },
+      "text": {
+        "bs": "Uoči početka nove takmičarske sezone Kanal 6 je snimio kratku reportažu o našem klubu.",
+        "en": "On the eve of the new competition season, Channel 6 filmed a short report about our club.",
+        "de": "Vor Beginn der neuen Wettkampfsaison drehte Kanal 6 eine kurze Reportage über unseren Verein."
+      }
+    },
+    {
+      "image": "assets/img/news/n3.webp",
+      "date": "2026-02-07",
+      "link": "https://www.facebook.com/photo?fbid=2178424446019751&set=pcb.2178425256019670",
+      "title": {
+        "bs": "PONOVNI POČETAK",
+        "en": "NEW BEGINNING",
+        "de": "NEUANFANG"
+      },
+      "text": {
+        "bs": "Target se ponovo okupio nakon kratke pauze i pred početak nove takmičarske sezone.",
+        "en": "Target gathered again after a short break and before the start of the new competition season.",
+        "de": "Target versammelte sich nach einer kurzen Pause und vor Beginn der neuen Wettkampfsaison wieder."
+      }
+    },
+    {
+      "image": "assets/img/news/n2.webp",
+      "date": "2026-01-24",
+      "link": "https://www.facebook.com/photo/?fbid=2165985110597018&set=pcb.2165985720596957",
+      "title": {
+        "bs": "NOVO RUKOVODSTVO",
+        "en": "NEW LEADERSHIP",
+        "de": "NEUE FÜHRUNG"
+      },
+      "text": {
+        "bs": "Target ulazi u novu eru! Nakon 10 godina imamo novu predsjednicu i potpredsjednika kluba.",
+        "en": "Target enters a new era! After 10 years we have a new club president and vice president.",
+        "de": "Target beginnt eine neue Ära! Nach 10 Jahren haben wir eine neue Vereinspräsidentin und einen neuen Vizepräsidenten."
+      }
+    },
+    {
+      "image": "assets/img/news/n1.webp",
+      "date": "2026-01-18",
+      "link": "https://www.facebook.com/photo/?fbid=2161416907720505&set=pcb.2161419954386867",
+      "title": {
+        "bs": "GODIŠNJI ODMOR",
+        "en": "ANNUAL VACATION",
+        "de": "JAHRESURLAUB"
+      },
+      "text": {
+        "bs": "I ove godine Targetovci su se družili na 4. tradicionalnom zimskom kampu na Vlašiću.",
+        "en": "This year too, Target members gathered at the 4th traditional winter camp on Vlašić.",
+        "de": "Auch dieses Jahr trafen sich die Target-Mitglieder beim 4. traditionellen Wintercamp auf Vlašić."
+      }
+    }
+  ],
+  "join": {
+    "title": {
+      "bs": "Postani naš strijelac jednim klikom!",
+      "en": "Become our shooter with one click!",
+      "de": "Werden Sie unser Schütze mit einem Klick!"
+    },
+    "text": {
+      "bs": "Pošalji prijavu za sebe ili svoje dijete kroz ovu jednostavnu formu, i sve potrebne informacije o članstvu i treninzima ćete dobiti na svoj email u najkraćem mogućem roku.",
+      "en": "Send an application for yourself or your child through this simple form, and all necessary information about membership and training will be sent to your email as soon as possible.",
+      "de": "Senden Sie eine Bewerbung für sich selbst oder Ihr Kind über dieses einfache Formular, und alle notwendigen Informationen über die Mitgliedschaft und das Training erhalten Sie per E-Mail so schnell wie möglich."
+    },
+    "workshopTitle": {
+      "bs": "Prijava za radionicu \"Sigurnosno rukovanje oružjem\":",
+      "en": "Registration for \"Safe Gun Handling\" workshop:",
+      "de": "Anmeldung zum Workshop \"Sicherer Umgang mit Waffen\":"
+    },
+    "workshopText": {
+      "bs": "Ukoliko ste punoljetni i želite naučiti rukovati vatrenim oružjem i uz to dobiti dozvolu za isto, prijavu za sljedeći datum održavanja radionice možete poslati ovom formom.",
+      "en": "If you are of legal age and want to learn how to handle firearms and obtain a permit for it, you can send your application for the next workshop date through this form.",
+      "de": "Wenn Sie volljährig sind und lernen möchten, mit Schusswaffen umzugehen und eine Genehmigung dafür erhalten möchten, können Sie die Anmeldung für den nächsten Workshop-Termin über dieses Formular senden."
+    }
+  },
+  "stories": [
+    {
+      "name": "Arnela Šakić",
+      "image": "assets/img/stories/arnela.webp",
+      "text": {
+        "bs": "U klub sam došla bez ikakvih očekivanja, iz čiste znatiželje, i već tada sam osjetila da tu pripadam. Od prvog treninga pa sve do danas zaljubila sam se u ovaj sport i kolektiv koji ga okružuje. Prvi dodir sa puškom i prva promašena dijabola zauvijek će biti urezani u mom sjećanju. Svi smo mi braća i sestre u streljani, a i van nje. I baš zato, da se ponovo vratim na početak, opet bih izabrala Target.",
+        "en": "I came to the club without any expectations, out of pure curiosity, and I already felt that I belonged there. From the first training until today, I fell in love with this sport and the community that surrounds it. The first touch with the rifle and the first missed target will be forever engraved in my memory. We are all brothers and sisters at the shooting range, and outside of it too. And that's exactly why, if I were to start over again, I would choose Target again.",
+        "de": "Ich kam ohne Erwartungen in den Verein, aus reiner Neugier, und fühlte bereits damals, dass ich hierher gehöre. Vom ersten Training bis heute habe ich mich in diesen Sport und die Gemeinschaft verliebt, die ihn umgibt. Die erste Berührung mit dem Gewehr und das erste verfehlte Ziel werden für immer in meinem Gedächtnis eingraviert sein. Wir sind alle Brüder und Schwestern im Schießstand und auch außerhalb. Und genau deshalb würde ich, wenn ich wieder von vorne anfangen würde, wieder Target wählen."
+      }
+    },
+    {
+      "name": "Vedad Hujdur",
+      "image": "assets/img/stories/vedad.webp",
+      "text": {
+        "bs": "Streljaštvo mi pruža mogućnost da se isključim od svega i usmjerim samo na jedan trenutak. Taj osjećaj kada se sve utiša i ostaneš sam sa metom, teško je opisati. Svaki pogodak je rezultat koncentracije, disanja i strpljenja, a to su stvari koje se ne nauče preko noći. Što više treniram, sve više shvatam da je ovo sport u kojem ne pobjeđuješ druge, nego samog sebe.",
+        "en": "Shooting gives me the opportunity to disconnect from everything and focus only on one moment. That feeling when everything goes quiet and you're alone with the target is hard to describe. Every hit is the result of concentration, breathing, and patience, and these are things that are not learned overnight. The more I train, the more I realize that this is a sport where you don't beat others, but yourself.",
+        "de": "Das Schießen gibt mir die Möglichkeit, von allem abzuschalten und mich nur auf einen Moment zu konzentrieren. Dieses Gefühl, wenn alles still wird und du allein mit dem Ziel bist, ist schwer zu beschreiben. Jeder Treffer ist das Ergebnis von Konzentration, Atmung und Geduld, und das sind Dinge, die man nicht über Nacht lernt. Je mehr ich trainiere, desto mehr verstehe ich, dass dies ein Sport ist, bei dem man nicht andere besiegt, sondern sich selbst."
+      }
+    },
+    {
+      "name": "Josip Kolenda",
+      "image": "assets/img/stories/josip.webp",
+      "text": {
+        "bs": "Streljaštvo u klubu za mene nije samo trening, nego prostor u kojem učim disciplinu, mir i odgovornost. U klubu nema žurbe. Napredak dolazi kroz upornost, savjete iskusnijih i međusobno poštovanje. Ovdje se ne gradi samo precizan hitac, već karakter, samokontrola i osjećaj pripadnosti. Upravo zbog toga streljaštvo postaje više od sporta. Postaje način razmišljanja.",
+        "en": "Shooting in the club for me is not just training, but a space where I learn discipline, peace, and responsibility. There is no rush in the club. Progress comes through perseverance, advice from the more experienced, and mutual respect. Here we don't just build a precise shot, but character, self-control, and a sense of belonging. That's exactly why shooting becomes more than a sport. It becomes a way of thinking.",
+        "de": "Das Schießen im Verein ist für mich nicht nur Training, sondern ein Raum, in dem ich Disziplin, Ruhe und Verantwortung lerne. Im Verein gibt es keine Eile. Fortschritt kommt durch Ausdauer, Ratschläge von Erfahreneren und gegenseitigen Respekt. Hier wird nicht nur ein präziser Schuss aufgebaut, sondern Charakter, Selbstkontrolle und Zugehörigkeitsgefühl. Gerade deshalb wird das Schießen mehr als ein Sport. Es wird zu einer Denkweise."
+      }
+    }
+  ],
+  "quote": {
+    "text": {
+      "bs": "Trenerica sam koja vjeruje u svoje strijelce i čuva im leđa kada je najteže. Zajedno učimo, rastemo i pobjeđujemo.",
+      "en": "I am a coach who believes in her shooters and has their backs when it's hardest. Together we learn, grow and win.",
+      "de": "Ich bin eine Trainerin, die an ihre Schützen glaubt und ihnen den Rücken stärkt, wenn es am schwierigsten ist. Gemeinsam lernen, wachsen und gewinnen wir."
+    },
+    "author": {
+      "bs": "trenerica Amila Repak",
+      "en": "coach Amila Repak",
+      "de": "Trainerin Amila Repak"
+    }
+  },
+  "gallery": [
+    {
+      "src": "assets/img/gallery/g01.webp",
+      "thumb": "assets/img/gallery/g01-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g02.webp",
+      "thumb": "assets/img/gallery/g02-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g03.webp",
+      "thumb": "assets/img/gallery/g03-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g04.webp",
+      "thumb": "assets/img/gallery/g04-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g05.webp",
+      "thumb": "assets/img/gallery/g05-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g06.webp",
+      "thumb": "assets/img/gallery/g06-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g07.webp",
+      "thumb": "assets/img/gallery/g07-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g08.webp",
+      "thumb": "assets/img/gallery/g08-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g09.webp",
+      "thumb": "assets/img/gallery/g09-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g10.webp",
+      "thumb": "assets/img/gallery/g10-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g11.webp",
+      "thumb": "assets/img/gallery/g11-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g12.webp",
+      "thumb": "assets/img/gallery/g12-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g13.webp",
+      "thumb": "assets/img/gallery/g13-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g14.webp",
+      "thumb": "assets/img/gallery/g14-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g15.webp",
+      "thumb": "assets/img/gallery/g15-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g16.webp",
+      "thumb": "assets/img/gallery/g16-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g17.webp",
+      "thumb": "assets/img/gallery/g17-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g18.webp",
+      "thumb": "assets/img/gallery/g18-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g19.webp",
+      "thumb": "assets/img/gallery/g19-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g20.webp",
+      "thumb": "assets/img/gallery/g20-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g21.webp",
+      "thumb": "assets/img/gallery/g21-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g22.webp",
+      "thumb": "assets/img/gallery/g22-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g23.webp",
+      "thumb": "assets/img/gallery/g23-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g24.webp",
+      "thumb": "assets/img/gallery/g24-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g25.webp",
+      "thumb": "assets/img/gallery/g25-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g26.webp",
+      "thumb": "assets/img/gallery/g26-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g27.webp",
+      "thumb": "assets/img/gallery/g27-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g28.webp",
+      "thumb": "assets/img/gallery/g28-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g29.webp",
+      "thumb": "assets/img/gallery/g29-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g30.webp",
+      "thumb": "assets/img/gallery/g30-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g31.webp",
+      "thumb": "assets/img/gallery/g31-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g32.webp",
+      "thumb": "assets/img/gallery/g32-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g33.webp",
+      "thumb": "assets/img/gallery/g33-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g34.webp",
+      "thumb": "assets/img/gallery/g34-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g35.webp",
+      "thumb": "assets/img/gallery/g35-sm.webp"
+    },
+    {
+      "src": "assets/img/gallery/g36.webp",
+      "thumb": "assets/img/gallery/g36-sm.webp"
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "bs": "U kojim disciplinama se takmičite?",
+        "en": "What disciplines do you compete in?",
+        "de": "In welchen Disziplinen treten Sie an?"
+      },
+      "a": {
+        "bs": "Takmičimo se na domaćim i međunarodnim takmičenjima u sljedećim disciplinama:\n\n- Vazdušna puška 10 m (standard / ISSF disciplina),\n- Serijska vazdušna puška 10 m,\n- Vazdušni pištolj 10 m (ISSF disciplina),\n- Praktično streljaštvo (IPSC discipline),\n- Streličarstvo.",
+        "en": "We compete in domestic and international competitions in the following disciplines:\n\n- Air rifle 10 m (standard / ISSF discipline),\n- Serial air rifle 10 m,\n- Air pistol 10 m (ISSF discipline),\n- Practical shooting (IPSC disciplines),\n- Archery.",
+        "de": "Wir nehmen an nationalen und internationalen Wettkämpfen in folgenden Disziplinen teil:\n\n- Luftgewehr 10 m (Standard / ISSF-Disziplin),\n- Serienluftgewehr 10 m,\n- Luftpistole 10 m (ISSF-Disziplin),\n- Praktisches Schießen (IPSC-Disziplinen),\n- Bogenschießen."
+      }
+    },
+    {
+      "q": {
+        "bs": "Koliko moram imati godina?",
+        "en": "How old do I have to be?",
+        "de": "Wie alt muss ich sein?"
+      },
+      "a": {
+        "bs": "Minimalna starosna dob za korištenje vazdušnog oružja po zakonu Bosne i Hercegovine je 11 godina. Samim tim, da bi postali član morate imati minimalno 11 navršenih godina.\n\nZa maloljetne članove potrebna je saglasnost roditelja ili staratelja.",
+        "en": "The minimum age for membership is 11 years.\n\nFor minor members, parental or guardian consent is required.",
+        "de": "Das Mindestalter für eine Mitgliedschaft beträgt 11 Jahre.\n\nFür minderjährige Mitglieder ist die Zustimmung der Eltern oder Erziehungsberechtigten erforderlich."
+      }
+    },
+    {
+      "q": {
+        "bs": "Nudite li obuku na oružju?",
+        "en": "Do you offer firearms training?",
+        "de": "Bieten Sie Waffenausbildung an?"
+      },
+      "a": {
+        "bs": "Da. Organizujemo radionice i obuke svakih nekoliko mjeseci.\n\nCijena obuke iznosi 100 KM, a u cijenu je uključeno:\n\n- oružje,\n- municija,\n- stručna obuka i nadzor,\n- prevoz do strelišta,\n- sva potrebna oprema.\n\nPo završetku obuke moguće je pokrenuti proceduru za dobijanje odobrenja za nabavku i držanje oružja u skladu sa zakonima Bosne i Hercegovine.",
+        "en": "Yes. We organize workshops and training every few months.\n\nThe training fee is 100 KM and includes:\n\n- weapons,\n- ammunition,\n- professional training and supervision,\n- transport to the shooting range,\n- all necessary equipment.\n\nUpon completion of the training, it is possible to initiate the procedure for obtaining permission to purchase and possess weapons in accordance with the laws of Bosnia and Herzegovina.",
+        "de": "Ja. Wir organisieren alle paar Monate Workshops und Schulungen.\n\nDie Ausbildungsgebühr beträgt 100 KM und beinhaltet:\n\n- Waffen,\n- Munition,\n- Fachausbildung und Aufsicht,\n- Transport zum Schießstand,\n- alle notwendigen Ausrüstungen.\n\nNach Abschluss der Ausbildung ist es möglich, das Verfahren zur Erlangung einer Genehmigung für den Erwerb und Besitz von Waffen gemäß den Gesetzen von Bosnien und Herzegowina einzuleiten."
+      }
+    },
+    {
+      "q": {
+        "bs": "Mogu li iznajmiti streljanu ili oružje?",
+        "en": "Can I rent the shooting range or weapons?",
+        "de": "Kann ich den Schießstand oder Waffen mieten?"
+      },
+      "a": {
+        "bs": "Da. Streljanu i oružje je moguće iznajmiti uz prethodnu najavu putem bilo kojeg dostupnog kontakta.\n\nObezbijeđeno je:\n\n- dijabole,\n- zaštitna i prateća oprema,\n- nadzor odgovorne osobe.\n\nSve aktivnosti se odvijaju uz poštivanje sigurnosnih standarda.",
+        "en": "Yes. The shooting range and weapons can be rented with prior notice through any available contact.\n\nProvided:\n\n- pellets,\n- protective and accompanying equipment,\n- supervision by a responsible person.\n\nAll activities are carried out in compliance with safety standards.",
+        "de": "Ja. Der Schießstand und die Waffen können nach vorheriger Ankündigung über jeden verfügbaren Kontakt gemietet werden.\n\nBereitgestellt werden:\n\n- Diabolos,\n- Schutz- und Begleitausrüstung,\n- Aufsicht durch eine verantwortliche Person.\n\nAlle Aktivitäten werden unter Einhaltung von Sicherheitsstandards durchgeführt."
+      }
+    },
+    {
+      "q": {
+        "bs": "Kako postati član/sponzor?",
+        "en": "How do I become a member/sponsor?",
+        "de": "Wie werde ich Mitglied/Sponsor?"
+      },
+      "a": {
+        "bs": "Član možete postati:\n\n- popunjavanjem brze prijavne forme na web stranici;\n- putem telefona, e-maila ili ličnim dolaskom.\n\nSponzori mogu postati:\n\n- pravna lica (firme) putem direktnog kontakta;\n- pojedinci kupovinom sponzorskih kartica u iznosu od 20 KM, 50 KM ili 100 KM.",
+        "en": "You can become a member:\n\n- by filling out the quick application form on the website;\n- by phone, email, or personal visit.\n\nSponsors can become:\n\n- legal entities (companies) through direct contact;\n- individuals by purchasing sponsor cards in the amount of 20 KM, 50 KM, or 100 KM.",
+        "de": "Sie können Mitglied werden durch:\n\n- Ausfüllen des Schnellbewerbungsformulars auf der Website;\n- telefonisch, per E-Mail oder durch persönlichen Besuch.\n\nSponsoren können werden:\n\n- juristische Personen (Unternehmen) durch direkten Kontakt;\n- Einzelpersonen durch den Kauf von Sponsorenkarten in Höhe von 20 KM, 50 KM oder 100 KM."
+      }
+    },
+    {
+      "q": {
+        "bs": "Kolika je članarina?",
+        "en": "What is the membership fee?",
+        "de": "Wie hoch ist der Mitgliedsbeitrag?"
+      },
+      "a": {
+        "bs": "Mjesečna članarina iznosi:\n\n- 20 KM + 100 plastičnih boca ili limenki (u sklopu ekološkog projekta koji klub provodi);\n- Za pasivne članove članarina iznosi 30 KM u novcu.\n\nNa ovaj način klub aktivno doprinosi očuvanju okoliša i razvoju sportske zajednice.",
+        "en": "The monthly membership fee is:\n\n- 20 KM + 100 plastic bottles or cans (as part of the environmental project conducted by the club);\n- For passive members, the membership fee is 30 KM in cash.\n\nIn this way, the club actively contributes to environmental protection and the development of the sports community.",
+        "de": "Der monatliche Mitgliedsbeitrag beträgt:\n\n- 20 KM + 100 Plastikflaschen oder Dosen (im Rahmen des vom Verein durchgeführten Umweltprojekts);\n- Für passive Mitglieder beträgt der Mitgliedsbeitrag 30 KM in bar.\n\nAuf diese Weise trägt der Verein aktiv zum Umweltschutz und zur Entwicklung der Sportgemeinschaft bei."
+      }
+    }
+  ],
+  "sponsors": [
+    {
+      "name": "BH Telecom",
+      "logo": "assets/img/sponsors/bh-telecom.webp",
+      "url": "https://www.bhtelecom.ba/"
+    },
+    {
+      "name": "Općina Travnik",
+      "logo": "assets/img/sponsors/opcina.webp",
+      "url": "https://www.opcinatravnik.com.ba/ba/"
+    },
+    {
+      "name": "Number 1",
+      "logo": "assets/img/sponsors/no1.webp",
+      "url": "https://number1.ba/textile/"
+    },
+    {
+      "name": "Srednjobosanski kanton",
+      "logo": "assets/img/sponsors/srednjbosanski.webp",
+      "url": "https://sbk-ksb.gov.ba/hr/"
+    },
+    {
+      "name": "Hifa",
+      "logo": "assets/img/sponsors/hifa.webp",
+      "url": "https://hifa.ba/"
+    },
+    {
+      "name": "Streljački savez FBiH",
+      "logo": "assets/img/sponsors/ssfbih.webp",
+      "url": "https://streljackisavezfbih.ba/"
+    },
+    {
+      "name": "Paintball klub Kula Donji Vakuf",
+      "logo": "assets/img/sponsors/kula.webp",
+      "url": "https://www.facebook.com/p/Paintball-Klub-Kula-Donji-Vakuf-100091958263663/"
+    },
+    {
+      "name": "Islamska zajednica u BiH",
+      "logo": "assets/img/sponsors/islamska-zajednica.webp",
+      "url": "https://islamskazajednica.ba/"
+    }
+  ],
+  "phones": [
+    {
+      "number": "+387 62 885 744",
+      "role": {
+        "bs": "predsjednica Amila Repak",
+        "en": "president Amila Repak",
+        "de": "Präsidentin Amila Repak"
+      }
+    },
+    {
+      "number": "+387 60 30 94 714",
+      "role": {
+        "bs": "potpredsjednik Imran Kasumović",
+        "en": "vice president Imran Kasumović",
+        "de": "Vizepräsident Imran Kasumović"
+      }
+    },
+    {
+      "number": "+387 61 711 717",
+      "role": {
+        "bs": "sekretar Munever Suljić",
+        "en": "secretary Munever Suljić",
+        "de": "Sekretär Munever Suljić"
+      }
+    }
+  ],
+  "hours": {
+    "label": {
+      "bs": "Radnim danima okvirno:",
+      "en": "On weekdays approximately:",
+      "de": "An Werktagen ungefähr:"
+    },
+    "time": {
+      "bs": "16:00h - 20:00h",
+      "en": "4:00 PM - 8:00 PM",
+      "de": "16:00 - 20:00 Uhr"
+    }
+  },
+  "footer": {
+    "biltenTitle": {
+      "bs": "BILTEN ZA 2025. GODINU",
+      "en": "BULLETIN FOR 2025",
+      "de": "BULLETIN FÜR 2025"
+    },
+    "memorial": {
+      "bs": "U sjećanju na rahmetli Nedžada Šantu",
+      "en": "In memory of the late Nedžad Šanta",
+      "de": "Zum Gedenken an den verstorbenen Nedžad Šanta"
+    }
+  }
+}
