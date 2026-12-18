@@ -24,7 +24,7 @@
   naslova pri čuvanju i poslije se ne mijenja. Članak je širine stranice; naslovna i dodatne
   fotografije su u nižoj traci (cijela fotografija u sredini, ista zamućena iza nje) sa
   strelicama, brojačem i sličicama; ispod su sve ostale vijesti u traci (bez dugmeta "Sve
-  vijesti"). Ako vijest ima `link`, u članku je dugme "Originalna objava".
+  vijesti"). Nema linka ni dugmeta za originalnu (Facebook) objavu, ni na sajtu ni u adminu.
 - Izgled: nav je uvijek vidljiv, logo u navu je zlatni (`logo-gold.webp`); hero je video preko
   cijelog ekrana, nikad viši od ekrana, slogan u sredini uvijek u dva reda (širina najviše 78rem) (site.js `fitLines`
   smanji font); loader (pri svakom učitavanju, ali ne kad se promijeni jezik: site.js upiše
