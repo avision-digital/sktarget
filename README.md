@@ -39,10 +39,10 @@ Token ide samo u Vercel (nikad u kod ni u chat). Kad istekne, napraviti novi i z
 Adresa: `/admin`. Prijava lozinkom iz `ADMIN_PASSWORD`.
 
 - Lijevo su sekcije sajta (postavke, početna, kup, o klubu, statistika, vijesti, učlani se, priče, citat, galerija, česta pitanja, sponzori, telefoni, radno vrijeme, footer).
-- Gore se bira jezik sadržaja (BOS, ENG, DEU). Brojač pored jezika pokazuje koliko prevoda nedostaje.
+- Ispod svakog tekstualnog polja su dugmad BOS / ENG / DEU za jezik tog polja (upisani jezik je zelen, trenutni žut). Izmjene se ne mogu sačuvati dok tekst nije upisan na sva tri jezika; brojač pored sekcije pokazuje koliko polja nije prevedeno.
 - Slike se same smanje i pretvore u WebP prije slanja. Galerija prima više slika odjednom (i povlačenjem mišem).
 - Bilten (PDF) se dodaje u sekciji Postavke. Dok ga nema, u footeru piše "Uskoro".
-- Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst, fotografije, link na originalnu objavu). Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
+- Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst i dodatne fotografije koje se u članku listaju strelicama). Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
 - Datum Travnik Kupa je u sekciji Postavke; odbrojavanje se samo prebaci na sljedeću godinu tri dana nakon kupa.
 - "Pregled" otvara sajt s neobjavljenim izmjenama u novom tabu.
 - "Sačuvaj" (ili Ctrl+S) pravi commit u repo; nova verzija sajta je online za otprilike minutu.

@@ -96,15 +96,31 @@
     el.style.fontSize = `${Math.floor(lo)}px`;
   };
 
-  /* ---------- Slogan u footeru: jedan red, tačno širine roditelja (reda s logotipima) ---------- */
-  const fitWidth1 = (el) => {
-    if (!el || !el.firstChild) return;
-    el.style.fontSize = '100px';
-    const range = d.createRange();
-    range.selectNodeContents(el);
-    const textW = range.getBoundingClientRect().width;
-    const boxW = el.clientWidth;
-    el.style.fontSize = textW && boxW ? `${Math.floor((100 * boxW / textW) * 10) / 10}px` : '';
+  /* ---------- Naslov kupa: prva riječ u svom redu, široka koliko ostatak ---------- */
+  const setCupTitle = (el, text) => {
+    const str = String(text || '').trim();
+    const i = str.indexOf(' ');
+    const first = d.createElement('span');
+    first.className = 'cup__first';
+    first.textContent = i < 0 ? str : str.slice(0, i);
+    const parts = [first];
+    if (i >= 0) {
+      const rest = d.createElement('span');
+      rest.className = 'cup__rest';
+      rest.textContent = str.slice(i + 1);
+      parts.push(d.createTextNode(' '), rest);
+    }
+    el.replaceChildren(...parts);
+  };
+  const fitCup = () => {
+    const first = $('.cup__first');
+    const rest = $('.cup__rest');
+    if (!first || !rest) return;
+    first.style.fontSize = '';
+    const fw = first.getBoundingClientRect().width;
+    const rw = rest.getBoundingClientRect().width;
+    if (!fw || !rw) return;
+    first.style.fontSize = `${parseFloat(getComputedStyle(first).fontSize) * rw / fw}px`;
   };
 
   /* ---------- Učlani se: lijevi okvir ostaje iste visine kad se poruka razvuče,
@@ -127,8 +143,8 @@
 
   const fitAll = () => {
     fitLines($('.hero__title'), 2, 28);
-    fitWidth1($('.footer__slogan'));
     fitLines($('.join__title'), 2, 24);
+    fitCup();
     lockJoin();
   };
   fitAll();
@@ -174,7 +190,7 @@
     $$('[data-unit]', cup).forEach((el) => { nums[el.dataset.unit] = el; });
     const title = $('.cup__title', cup);
     const live = $('.cup__live', cup);
-    const titleText = title ? title.textContent : '';
+    const titleText = title ? title.textContent.trim() : '';
     let target = Number(data.cup);
     const nextTarget = (now) => {
       // Poslije kupa (i tri dana slavlja) odbrojava se do istog datuma iduće godine.
@@ -196,7 +212,7 @@
         wasLive = isLive;
         cup.classList.toggle('is-live', isLive);
         if (live) { live.hidden = !isLive; }
-        if (title) title.textContent = isLive ? cup.dataset.live || titleText : titleText;
+        if (title) { setCupTitle(title, isLive ? cup.dataset.live || titleText : titleText); fitCup(); }
       }
       if (isLive) return;
       let diff = Math.max(0, target - now);
@@ -213,12 +229,12 @@
     }
   }
 
-  /* ---------- Vijesti: strelice, povlačenje mišem, traka napretka ---------- */
-  const track = $('[data-news]');
-  if (track) {
-    const prev = $('[data-news-prev]');
-    const next = $('[data-news-next]');
-    const bar = $('.news__progress span');
+  /* ---------- Vijesti (početna i "Još vijesti" u članku): strelice, povlačenje mišem, traka napretka ---------- */
+  $$('[data-news]').forEach((track) => {
+    const sec = track.closest('section') || d;
+    const prev = $('[data-news-prev]', sec);
+    const next = $('[data-news-next]', sec);
+    const bar = $('.news__progress span', sec);
     const step = () => {
       const card = $('.news-card', track);
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -262,7 +278,43 @@
     });
     on(track, 'click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     on(track, 'dragstart', (e) => e.preventDefault());
-  }
+  });
+
+  /* ---------- Fotografije u članku: traka sa strelicama, brojačem i sličicama ---------- */
+  $$('[data-slider]').forEach((slider) => {
+    const track = $('[data-slider-track]', slider);
+    const slides = $$('.slider__slide', track);
+    if (slides.length < 2) return;
+    const prev = $('[data-slider-prev]', slider);
+    const next = $('[data-slider-next]', slider);
+    const count = $('[data-slider-count]', slider);
+    const thumbs = $$('[data-slider-to]', slider.parentElement);
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i) => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth, behavior: 'smooth' });
+    const update = () => {
+      const i = current();
+      if (count) count.textContent = String(i + 1);
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= slides.length - 1;
+      thumbs.forEach((t, k) => t.classList.toggle('is-active', k === i));
+      const act = thumbs[i];
+      if (act && act.parentElement && act.parentElement.parentElement) {
+        const strip = act.parentElement.parentElement;
+        const l = act.offsetLeft - (strip.clientWidth - act.offsetWidth) / 2;
+        strip.scrollTo({ left: l, behavior: 'smooth' });
+      }
+    };
+    on(prev, 'click', () => go(current() - 1));
+    on(next, 'click', () => go(current() + 1));
+    thumbs.forEach((t) => on(t, 'click', () => go(Number(t.dataset.sliderTo))));
+    let raf = 0;
+    on(track, 'scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    on(track, 'keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    });
+    update();
+  });
 
   /* ---------- Galerija: prikaži više + lightbox ---------- */
   const grid = $('[data-gallery]');
@@ -672,19 +724,24 @@
       cursor.className = 'cursor';
       cursor.setAttribute('aria-hidden', 'true');
       d.body.appendChild(cursor);
-      const cx = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3.out' });
-      const cy = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3.out' });
-      const HOT = 'a, button, label, input, textarea, [role="button"]';
+      // Meta prati miš bez kašnjenja (zamjenjuje sistemski kursor, pa mora biti precizna).
+      const setX = gsap.quickSetter(cursor, 'x', 'px');
+      const setY = gsap.quickSetter(cursor, 'y', 'px');
+      const HOT = 'a, button, label, summary, [role="button"], .gallery__link';
+      const TEXT = 'input:not([type=checkbox]):not([type=radio]), textarea, [contenteditable]';
       on(d, 'pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
-        if (!cursor.classList.contains('is-on')) gsap.set(cursor, { x: e.clientX, y: e.clientY });
-        cx(e.clientX); cy(e.clientY);
+        setX(e.clientX); setY(e.clientY);
         cursor.classList.add('is-on');
-        cursor.classList.toggle('is-link', !!(e.target.closest && e.target.closest(HOT)));
+        root.classList.add('has-cursor');
+        const t = e.target.closest ? e.target : null;
+        cursor.classList.toggle('is-text', !!(t && t.closest(TEXT)));
+        cursor.classList.toggle('is-link', !!(t && t.closest(HOT)));
       }, { passive: true });
       on(d, 'pointerdown', () => cursor.classList.add('is-down'));
       on(d, 'pointerup', () => cursor.classList.remove('is-down'));
-      on(d, 'mouseout', (e) => { if (!e.relatedTarget) cursor.classList.remove('is-on'); });
+      // Izlaz iz prozora ili ulaz u mapu (iframe ima svoj kursor): meta se sakrije.
+      on(d, 'mouseout', (e) => { const to = e.relatedTarget; if (!to || to.tagName === 'IFRAME') { cursor.classList.remove('is-on'); root.classList.remove('has-cursor'); } });
     }
 
     root.classList.add('anim-ready');

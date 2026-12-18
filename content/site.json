@@ -37,9 +37,9 @@
   },
   "about": {
     "text": {
-      "bs": "SK Target Travnik osnovan je 16. decembra 2015. godine i od tada bilježi značajan rast i uspjehe. Klub trenutno broji preko 50 aktivnih članova podijeljenih u dva tima koji se takmiče u svim kategorijama streljaštva, streličarstva i praktičnog streljaštva, od pionira do seniora. Tokom godina, članovi kluba postigli su brojne vrhunske rezultate na kantonalnim, federalnim i državnim takmičenjima.\n\nPored streljaštva naš primarni cilj je kroz sport, učiniti društvo boljim i našu djecu učiniti boljim ljudima. Klub svake godine organizuje radionice \"Sigurnosno rukovanje oružjem\" - obuka na vatrenom oružju i tradicionalni Kup, koji je postao prepoznatljiv događaj u streljaštvu Bosne i Hercegovine.",
-      "en": "SK Target Travnik was founded on December 16, 2015, and has since recorded significant growth and success. The club currently has over 50 active members divided into two teams that compete in all categories of shooting, archery, and practical shooting, from juniors to seniors. Over the years, club members have achieved numerous outstanding results at cantonal, federal, and state competitions.\n\nBesides shooting, our primary goal is to make society better through sport and make our children better people. Every year, the club organizes \"Safe Gun Handling\" workshops - training with firearms and the traditional Cup, which has become a recognized event in shooting sports in Bosnia and Herzegovina.",
-      "de": "Der SK Target Travnik wurde am 16. Dezember 2015 gegründet und verzeichnet seitdem ein bedeutendes Wachstum und Erfolge. Der Verein zählt derzeit über 50 aktive Mitglieder, aufgeteilt in zwei Teams, die in allen Kategorien des Schießsports, Bogenschießens und praktischen Schießens antreten, von Junioren bis Senioren. Im Laufe der Jahre haben die Vereinsmitglieder zahlreiche herausragende Ergebnisse bei kantonalen, föderalen und staatlichen Wettkämpfen erzielt.\n\nNeben dem Schießsport ist unser Hauptziel, durch Sport die Gesellschaft zu verbessern und unsere Kinder zu besseren Menschen zu machen. Der Verein organisiert jedes Jahr Workshops zum \"Sicheren Umgang mit Waffen\" - Schulungen an Schusswaffen und den traditionellen Cup, der zu einem anerkannten Ereignis im Schießsport Bosnien und Herzegowinas geworden ist."
+      "bs": "SK Target Travnik osnovan je 16. decembra 2015. godine i od tada bilježi značajan rast i uspjehe. Klub trenutno broji preko 50 aktivnih članova podijeljenih u dva tima koji se takmiče u svim kategorijama streljaštva, streličarstva i praktičnog streljaštva, od pionira do seniora. Tokom godina, članovi kluba postigli su brojne vrhunske rezultate na kantonalnim, federalnim i državnim takmičenjima.\n\nPored streljaštva naš primarni cilj je kroz sport, učiniti društvo boljim, a našu djecu poštenim sportistima. Klub svake godine organizuje radionice \"Sigurnosno rukovanje oružjem\" - obuka na vatrenom oružju i tradicionalni Kup, koji je postao prepoznatljiv događaj u streljaštvu Bosne i Hercegovine.",
+      "en": "SK Target Travnik was founded on December 16, 2015, and has since recorded significant growth and success. The club currently has over 50 active members divided into two teams that compete in all categories of shooting, archery, and practical shooting, from juniors to seniors. Over the years, club members have achieved numerous outstanding results at cantonal, federal, and state competitions.\n\nBesides shooting, our primary goal is to make society better through sport, and our children fair-minded athletes. Every year, the club organizes \"Safe Gun Handling\" workshops - training with firearms and the traditional Cup, which has become a recognized event in shooting sports in Bosnia and Herzegovina.",
+      "de": "Der SK Target Travnik wurde am 16. Dezember 2015 gegründet und verzeichnet seitdem ein bedeutendes Wachstum und Erfolge. Der Verein zählt derzeit über 50 aktive Mitglieder, aufgeteilt in zwei Teams, die in allen Kategorien des Schießsports, Bogenschießens und praktischen Schießens antreten, von Junioren bis Senioren. Im Laufe der Jahre haben die Vereinsmitglieder zahlreiche herausragende Ergebnisse bei kantonalen, föderalen und staatlichen Wettkämpfen erzielt.\n\nNeben dem Schießsport ist unser Hauptziel, durch Sport die Gesellschaft zu verbessern und aus unseren Kindern faire Sportler zu machen. Der Verein organisiert jedes Jahr Workshops zum \"Sicheren Umgang mit Waffen\" - Schulungen an Schusswaffen und den traditionellen Cup, der zu einem anerkannten Ereignis im Schießsport Bosnien und Herzegowinas geworden ist."
     },
     "image1": "assets/img/about/shooter1.webp",
     "image2": "assets/img/about/shooter2.webp"
@@ -102,7 +102,6 @@
         "de": ""
       },
       "images": [],
-      "link": "https://www.facebook.com/photo?fbid=2183359222192940&set=pcb.2183360055526190",
       "slug": "svecana-akademija-10-godina"
     },
     {
@@ -124,7 +123,6 @@
         "de": ""
       },
       "images": [],
-      "link": "https://www.facebook.com/photo/?fbid=2182501628945366&set=a.117814162080800",
       "slug": "najava-svecane-akademije"
     },
     {
@@ -146,7 +144,6 @@
         "de": ""
       },
       "images": [],
-      "link": "https://www.facebook.com/photo/?fbid=2181176785744517&set=pcb.2181177839077745",
       "slug": "izbor-sportista-2025"
     },
     {
@@ -168,7 +165,6 @@
         "de": ""
       },
       "images": [],
-      "link": "https://www.youtube.com/watch?v=-byfc26Ufe8",
       "slug": "reportaza-kanal-6"
     },
     {
@@ -190,7 +186,6 @@
         "de": ""
       },
       "images": [],
-      "link": "https://www.facebook.com/photo?fbid=2178424446019751&set=pcb.2178425256019670",
       "slug": "ponovni-pocetak-sezone"
     },
     {
@@ -212,7 +207,6 @@
         "de": ""
       },
       "images": [],
-      "link": "https://www.facebook.com/photo/?fbid=2165985110597018&set=pcb.2165985720596957",
       "slug": "novo-rukovodstvo-kluba"
     },
     {
@@ -234,7 +228,6 @@
         "de": ""
       },
       "images": [],
-      "link": "https://www.facebook.com/photo/?fbid=2161416907720505&set=pcb.2161419954386867",
       "slug": "zimski-kamp-vlasic"
     }
   ],
@@ -296,9 +289,9 @@
       "de": "Ich bin eine Trainerin, die an ihre Schützen glaubt und ihnen den Rücken stärkt, wenn es am schwierigsten ist. Gemeinsam lernen, wachsen und gewinnen wir."
     },
     "author": {
-      "bs": "trenerica Amila Repak",
-      "en": "coach Amila Repak",
-      "de": "Trainerin Amila Repak"
+      "bs": "predsjednica i trenerica Amila Repak",
+      "en": "president and coach Amila Repak",
+      "de": "Präsidentin und Trainerin Amila Repak"
     }
   },
   "gallery": [
@@ -479,9 +472,9 @@
         "de": "Bieten Sie Waffenausbildung an?"
       },
       "a": {
-        "bs": "Da. Organizujemo radionice i obuke svakih nekoliko mjeseci.\n\nCijena obuke iznosi 100 KM, a u cijenu je uključeno:\n\n- oružje,\n- municija,\n- stručna obuka i nadzor,\n- prevoz do strelišta,\n- sva potrebna oprema.\n\nPo završetku obuke moguće je pokrenuti proceduru za dobijanje odobrenja za nabavku i držanje oružja u skladu sa zakonima Bosne i Hercegovine.",
-        "en": "Yes. We organize workshops and training every few months.\n\nThe training fee is 100 KM and includes:\n\n- weapons,\n- ammunition,\n- professional training and supervision,\n- transport to the shooting range,\n- all necessary equipment.\n\nUpon completion of the training, it is possible to initiate the procedure for obtaining permission to purchase and possess weapons in accordance with the laws of Bosnia and Herzegovina.",
-        "de": "Ja. Wir organisieren alle paar Monate Workshops und Schulungen.\n\nDie Ausbildungsgebühr beträgt 100 KM und beinhaltet:\n\n- Waffen,\n- Munition,\n- Fachausbildung und Aufsicht,\n- Transport zum Schießstand,\n- alle notwendigen Ausrüstungen.\n\nNach Abschluss der Ausbildung ist es möglich, das Verfahren zur Erlangung einer Genehmigung für den Erwerb und Besitz von Waffen gemäß den Gesetzen von Bosnien und Herzegowina einzuleiten."
+        "bs": "Da. Organizujemo radionice i obuke svakih nekoliko mjeseci.\n\nOkvirna cijena obuke iznosi 100 KM, a u cijenu je uključeno:\n\n- oružje,\n- municija,\n- stručna obuka i nadzor,\n- prevoz do strelišta,\n- sva potrebna oprema.\n\nPo završetku obuke moguće je pokrenuti proceduru za dobijanje odobrenja za nabavku i držanje oružja u skladu sa zakonima Bosne i Hercegovine.",
+        "en": "Yes. We organize workshops and training every few months.\n\nThe approximate training fee is 100 KM and includes:\n\n- weapons,\n- ammunition,\n- professional training and supervision,\n- transport to the shooting range,\n- all necessary equipment.\n\nUpon completion of the training, it is possible to initiate the procedure for obtaining permission to purchase and possess weapons in accordance with the laws of Bosnia and Herzegovina.",
+        "de": "Ja. Wir organisieren alle paar Monate Workshops und Schulungen.\n\nDie Ausbildungsgebühr beträgt ungefähr 100 KM und beinhaltet:\n\n- Waffen,\n- Munition,\n- Fachausbildung und Aufsicht,\n- Transport zum Schießstand,\n- alle notwendigen Ausrüstungen.\n\nNach Abschluss der Ausbildung ist es möglich, das Verfahren zur Erlangung einer Genehmigung für den Erwerb und Besitz von Waffen gemäß den Gesetzen von Bosnien und Herzegowina einzuleiten."
       }
     },
     {
@@ -535,12 +528,12 @@
     {
       "name": "Number 1",
       "logo": "assets/img/sponsors/no1.webp",
-      "url": "https://number1.ba/textile/"
+      "url": "https://number1.ba/"
     },
     {
       "name": "Srednjobosanski kanton",
       "logo": "assets/img/sponsors/srednjbosanski.webp",
-      "url": "https://sbk-ksb.gov.ba/hr/"
+      "url": "https://sbk-ksb.gov.ba/"
     },
     {
       "name": "Hifa",
@@ -602,6 +595,11 @@
     }
   },
   "footer": {
+    "about": {
+      "bs": "Streljački klub iz Travnika, osnovan 2015. godine. Vazdušna puška i pištolj, praktično streljaštvo i streličarstvo, za sve uzraste od pionira do seniora.",
+      "en": "Shooting club from Travnik, founded in 2015. Air rifle and pistol, practical shooting and archery, for all ages from juniors to seniors.",
+      "de": "Schützenverein aus Travnik, gegründet 2015. Luftgewehr und Luftpistole, praktisches Schießen und Bogenschießen, für alle Altersklassen von Junioren bis Senioren."
+    },
     "biltenTitle": {
       "bs": "BILTEN ZA 2025. GODINU",
       "en": "BULLETIN FOR 2025",
