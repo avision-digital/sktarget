@@ -493,10 +493,10 @@ body::after {
 /* ---------- Odbrojavanje do kupa ---------- */
 .cup { position: relative; overflow: hidden; padding-block: clamp(2.25rem, 4.5vw, 3.75rem); background: radial-gradient(60% 120% at 0% 50%, rgba(255, 215, 0, 0.1), transparent 60%), var(--bg-2); border-block: 1px solid var(--line); }
 .cup__inner { display: grid; gap: 2.5rem; align-items: center; }
-.cup__title { margin: 0.9rem 0 1.5rem; font-family: var(--display); font-size: clamp(2.9rem, 5.4vw, 5.25rem); font-weight: 800; line-height: 0.9; text-transform: uppercase; }
-/* "Travnik" u svom redu, žut, iste širine kao riječi ispod (site.js podesi tačan font). */
-.cup__first { display: block; width: fit-content; font-size: 1.6em; line-height: 0.86; color: var(--gold); }
-.cup__rest { display: block; width: fit-content; white-space: nowrap; }
+.cup__title { margin: 0.9rem 0 0; font-family: var(--display); font-size: clamp(3.4rem, 7.4vw, 7.5rem); font-weight: 800; line-height: 0.88; text-transform: uppercase; }
+/* "Travnik" sam u svom redu i žut; ostatak naslova iste veličine ispod. */
+.cup__first { display: block; width: fit-content; white-space: nowrap; color: var(--gold); }
+.cup__rest { display: block; }
 .cup__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
 .cup__unit {
   position: relative; overflow: hidden;
@@ -790,7 +790,11 @@ html.lb-open { overflow: hidden; }
 @media (max-width: 599.98px) { .faq-item__inner { padding-right: 0; } }
 @media (min-width: 1000px) {
   .faq__grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(3rem, 6vw, 6rem); }
-  .faq__aside { position: sticky; top: calc(var(--nav-h) + 1.5rem); }
+  /* Lijeva strana je iste visine kao lista pitanja: kartica za pitanje stoji na dnu. */
+  .faq__grid { align-items: stretch; }
+  .faq__aside { display: flex; flex-direction: column; }
+  .ask-card { margin-top: auto; }
+  .faq__aside .section-head { margin-bottom: clamp(2rem, 3.5vw, 2.75rem); }
 }
 
 /* ---------- Sponzori ---------- */
@@ -804,6 +808,12 @@ html.lb-open { overflow: hidden; }
 .marquee__row a:hover, .marquee__row a:focus-visible { border-color: rgba(255, 215, 0, 0.4); background: var(--card-2); }
 .marquee__row a:hover img, .marquee__row a:focus-visible img { transform: scale(1.06); }
 @keyframes marquee { to { transform: translateX(-100%); } }
+/* S JS-om traka se pomjera skrolom (sama klizi, a može se i ručno pomjerati). */
+.marquee.is-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; }
+.marquee.is-scroll::-webkit-scrollbar { display: none; }
+.marquee.is-scroll .marquee__row { animation: none; }
+.marquee.is-dragging { cursor: grabbing; user-select: none; }
+.marquee.is-dragging a { pointer-events: none; }
 
 /* ---------- Kontakt ---------- */
 .contact__grid { display: grid; gap: 1rem; margin-top: clamp(2.5rem, 4vw, 3.5rem); grid-template-areas: "email" "phones" "map" "place"; }
@@ -950,9 +960,12 @@ html.lb-open { overflow: hidden; }
 .slider__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
 .slider__track::-webkit-scrollbar { display: none; }
 .slider__track:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
-.slider__slide { flex: 0 0 100%; scroll-snap-align: start; height: clamp(16rem, 62svh, 44rem); }
-.slider__slide .gallery__link { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
-.slider__slide img { width: 100%; height: 100%; object-fit: contain; }
+/* Niža traka: cijela fotografija u sredini, a iza nje ista, zamućena, popunjava okvir. */
+.slider__slide { flex: 0 0 100%; scroll-snap-align: start; height: clamp(13rem, min(46svh, 72vw), 30rem); }
+.slider__slide .gallery__link { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; isolation: isolate; }
+.slider__slide .gallery__link .slider__bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) brightness(0.45) saturate(1.2); transform: scale(1.2); }
+.slider__slide .gallery__link .slider__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5)); transition: transform 0.6s var(--ease); }
+.slider__slide .gallery__link:hover .slider__img { transform: scale(1.025); }
 .slider__slide .gallery__zoom { position: absolute; right: 1rem; top: 1rem; }
 .slider__btn { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; background: rgba(10, 10, 10, 0.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .slider__btn--prev { left: clamp(0.6rem, 1.5vw, 1.25rem); }

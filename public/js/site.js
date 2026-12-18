@@ -77,6 +77,8 @@
     on(d, 'click', (e) => { if (!lang.contains(e.target)) setLang(false); });
     on(lang, 'keydown', (e) => { if (e.key === 'Escape') { setLang(false); btn.focus(); } });
     on(lang, 'focusout', (e) => { if (!lang.contains(e.relatedTarget)) setLang(false); });
+    // Promjena jezika: nova stranica se otvara bez loadera.
+    $$('.lang__opt', lang).forEach((a) => on(a, 'click', () => { try { sessionStorage.setItem('sk-nl', '1'); } catch (_) { /* privatni način */ } }));
   }
 
   /* ---------- Tekst u najviše dva reda: najveći font (do onog iz CSS-a) s kojim stane ---------- */
@@ -96,7 +98,7 @@
     el.style.fontSize = `${Math.floor(lo)}px`;
   };
 
-  /* ---------- Naslov kupa: prva riječ u svom redu, široka koliko ostatak ---------- */
+  /* ---------- Naslov kupa: prva riječ (Travnik) sama u svom redu ---------- */
   const setCupTitle = (el, text) => {
     const str = String(text || '').trim();
     const i = str.indexOf(' ');
@@ -112,15 +114,15 @@
     }
     el.replaceChildren(...parts);
   };
+  // Ostatak naslova je iste veličine kao prva riječ; naslov se smanji samo ako prva riječ ne stane u red.
   const fitCup = () => {
+    const title = $('.cup__title');
     const first = $('.cup__first');
-    const rest = $('.cup__rest');
-    if (!first || !rest) return;
-    first.style.fontSize = '';
+    if (!title || !first) return;
+    title.style.fontSize = '';
     const fw = first.getBoundingClientRect().width;
-    const rw = rest.getBoundingClientRect().width;
-    if (!fw || !rw) return;
-    first.style.fontSize = `${parseFloat(getComputedStyle(first).fontSize) * rw / fw}px`;
+    const tw = title.clientWidth;
+    if (fw > tw && tw > 0) title.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(title).fontSize) * tw / fw)}px`;
   };
 
   /* ---------- Učlani se: lijevi okvir ostaje iste visine kad se poruka razvuče,
@@ -356,7 +358,7 @@
         gsap.fromTo(img, { opacity: 0, x: dir * 40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' });
       }
       img.src = src;
-      img.alt = (links[idx].querySelector('img') || {}).alt || '';
+      img.alt = (links[idx].querySelector('.slider__img') || links[idx].querySelector('img') || {}).alt || '';
       count.textContent = `${idx + 1} / ${srcs.length}`;
       dl.href = src;
       dl.setAttribute('download', `sk-target-${idx + 1}${(src.match(/\.\w+$/) || ['.webp'])[0]}`);
@@ -565,6 +567,69 @@
     gsap.to(o, { v: target, duration: 1.8, ease: 'power2.out', onUpdate: () => { el.textContent = o.v.toFixed(decimals); }, onComplete: () => { el.textContent = raw; } });
   };
 
+  /* ---------- Sponzori: sami klize, a mogu se i ručno pomjerati (prevlačenje, prst, točkić) ---------- */
+  const marquee = $('.marquee');
+  if (marquee && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const row = $('.marquee__row', marquee);
+    marquee.classList.add('is-scroll');
+    const SPEED = 40; // piksela u sekundi
+    let W = row.offsetWidth;
+    let pos = 1;
+    let hover = false;
+    let holdUntil = 0; // nakon dodira/točkića auto-klizanje čeka malo
+    let drag = null;
+    let moved = false;
+    let visible = false;
+    let last = 0;
+    // Dva ista reda: kad se dođe do kraja prvog, vraća se neprimjetno na početak.
+    const wrap = (x) => { if (W <= 0) return x; while (x >= W) x -= W; while (x < 1) x += W; return x; };
+    const setPos = (x) => { pos = wrap(x); marquee.scrollLeft = pos; };
+    const tick = (now) => {
+      if (!visible) { last = 0; return; }
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      if (!hover && !drag && now > holdUntil) setPos(pos + SPEED * dt);
+      requestAnimationFrame(tick);
+    };
+    const start = () => { if (!visible) { visible = true; requestAnimationFrame(tick); } };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); else visible = false; }).observe(marquee);
+    setPos(1);
+    on(window, 'resize', () => { W = row.offsetWidth; setPos(pos); }, { passive: true });
+    // Ručno pomjeranje (prst ili točkić): prati gdje je korisnik stao.
+    on(marquee, 'scroll', () => {
+      if (Math.abs(marquee.scrollLeft - pos) < 2) return;
+      pos = marquee.scrollLeft;
+      if (pos >= W || pos < 1) setPos(pos);
+      holdUntil = performance.now() + 2500;
+    }, { passive: true });
+    on(marquee, 'pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    on(marquee, 'pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
+    on(marquee, 'focusin', () => { hover = true; });
+    on(marquee, 'focusout', () => { hover = false; });
+    on(marquee, 'touchstart', () => { holdUntil = Infinity; }, { passive: true });
+    on(marquee, 'touchend', () => { holdUntil = performance.now() + 2500; }, { passive: true });
+    // Prevlačenje mišem.
+    on(marquee, 'pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, from: pos };
+      moved = false;
+    });
+    on(window, 'pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; marquee.classList.add('is-dragging'); }
+      if (moved) setPos(drag.from - dx);
+    });
+    on(window, 'pointerup', () => {
+      if (!drag) return;
+      drag = null;
+      marquee.classList.remove('is-dragging');
+    });
+    // Poslije prevlačenja klik ne otvara link sponzora.
+    on(marquee, 'click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    on(marquee, 'dragstart', (e) => e.preventDefault());
+  }
+
   /* ---------- Animacije ---------- */
   const loader = $('.loader');
   const removeLoader = () => { if (loader) loader.remove(); root.classList.remove('show-loader'); };
@@ -706,14 +771,16 @@
     // Magnetna velika dugmad (samo miš).
     if (finePointer) {
       $$('.btn--lg, .nav__cta').forEach((b) => {
-        const xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3.out' });
-        const yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3.out' });
         on(b, 'pointermove', (e) => {
           const r = b.getBoundingClientRect();
-          xTo((e.clientX - r.left - r.width / 2) * 0.25);
-          yTo((e.clientY - r.top - r.height / 2) * 0.35);
+          gsap.to(b, {
+            x: (e.clientX - r.left - r.width / 2) * 0.45,
+            y: (e.clientY - r.top - r.height / 2) * 0.6,
+            duration: 0.45, ease: 'power3.out', overwrite: 'auto',
+          });
         });
-        on(b, 'pointerleave', () => { xTo(0); yTo(0); });
+        // Pri izlasku dugme "odskoči" nazad na mjesto.
+        on(b, 'pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.35)', overwrite: 'auto' }));
       });
     }
 

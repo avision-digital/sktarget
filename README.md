@@ -28,9 +28,12 @@ Nakon dodavanja varijabli treba pokrenuti novi deploy (Deployments → zadnji de
 
 GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token:
 
+- Resource owner: **avision-digital** (ne lični nalog, inače token ne vidi repo za upis)
 - Repository access: **Only select repositories** → `avision-digital/sktarget`
 - Permissions → Repository permissions → **Contents: Read and write**
 - Ostalo ostaje "No access".
+
+Ako organizacija traži odobrenje tokena, vlasnik ga odobri u avision-digital → Settings → Personal access tokens → Pending requests. Repo je javan, pa se sadržaj čita i bez dobrog tokena; greška se vidi tek pri čuvanju ili slanju slike ("GitHub token ne smije pisati…").
 
 Token ide samo u Vercel (nikad u kod ni u chat). Kad istekne, napraviti novi i zamijeniti ga u Vercelu.
 
@@ -42,7 +45,7 @@ Adresa: `/admin`. Prijava lozinkom iz `ADMIN_PASSWORD`.
 - Ispod svakog tekstualnog polja su dugmad BOS / ENG / DEU za jezik tog polja (upisani jezik je zelen, trenutni žut). Izmjene se ne mogu sačuvati dok tekst nije upisan na sva tri jezika; brojač pored sekcije pokazuje koliko polja nije prevedeno.
 - Slike se same smanje i pretvore u WebP prije slanja. Galerija prima više slika odjednom (i povlačenjem mišem).
 - Bilten (PDF) se dodaje u sekciji Postavke. Dok ga nema, u footeru piše "Uskoro".
-- Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst i dodatne fotografije koje se u članku listaju strelicama). Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
+- Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst i dodatne fotografije koje se u članku listaju strelicama). Ako se upiše link na originalnu objavu (Facebook, Instagram, YouTube), u članku se pojavi dugme „Originalna objava”. Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
 - Datum Travnik Kupa je u sekciji Postavke; odbrojavanje se samo prebaci na sljedeću godinu tri dana nakon kupa.
 - "Pregled" otvara sajt s neobjavljenim izmjenama u novom tabu.
 - "Sačuvaj" (ili Ctrl+S) pravi commit u repo; nova verzija sajta je online za otprilike minutu.

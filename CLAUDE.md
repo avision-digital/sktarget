@@ -22,17 +22,24 @@
 - Vijesti: svaka ima svoj članak na tri jezika (`/vijesti/<adresa>`, `/english/news/<adresa>`,
   `/german/news/<adresa>`), s tekstom i fotografijama iz admina. Adresa (slug) se pravi iz
   naslova pri čuvanju i poslije se ne mijenja. Članak je širine stranice; naslovna i dodatne
-  fotografije su u traci sa strelicama, brojačem i sličicama; ispod su sve ostale vijesti u
-  traci (bez dugmeta "Sve vijesti"). Nema linka na originalnu (Facebook) objavu.
+  fotografije su u nižoj traci (cijela fotografija u sredini, ista zamućena iza nje) sa
+  strelicama, brojačem i sličicama; ispod su sve ostale vijesti u traci (bez dugmeta "Sve
+  vijesti"). Ako vijest ima `link`, u članku je dugme "Originalna objava".
 - Izgled: nav je uvijek vidljiv, logo u navu je zlatni (`logo-gold.webp`); hero je video preko
   cijelog ekrana, nikad viši od ekrana, slogan u sredini najviše u dva reda (site.js `fitLines`
-  smanji font); loader (pri svakom učitavanju početne) crta metu, pogodak pa zlatni logo; galerija
-  se slaže u pune redove bez praznih mjesta; sponzori su u boji; Google mapa je bez filtera.
+  smanji font); loader (pri svakom učitavanju, ali ne kad se promijeni jezik: site.js upiše
+  `sk-nl` u sessionStorage, a BOOT_SCRIPT ga pročita) crta metu, pogodak pa zlatni logo; galerija
+  se slaže u pune redove bez praznih mjesta; sponzori su u boji i sami klize, a mogu se i ručno
+  pomjerati (prevlačenje mišem, prst, točkić); Google mapa je bez filtera. Velika dugmad su
+  magnetna (jače privlačenje, na izlasku odskoče nazad).
 - Kursor (samo miš) je meta: krug, četiri kraka koji vire iz kruga i popunjena tačka u sredini;
   sistemski kursor je sakriven osim u poljima za tekst. Žuta dugmad na hover postaju tamnosiva.
 - Naslovi sekcija nemaju nadnaslov: samo naslov, veliki broj u pozadini i sivi podnaslov.
-- Travnik Kup: iznad "Tradicionalni državni kup", prva riječ naslova (Travnik) u svom redu,
-  žuta i široka kao ostatak naslova (site.js `fitCup`).
+- Travnik Kup: iznad "Tradicionalni državni kup", prva riječ naslova (Travnik) sama u svom
+  redu i žuta, ostatak iste veličine ispod; bez dugmeta (site.js `fitCup` samo smanji naslov
+  ako Travnik ne stane u red).
+- Česta pitanja (od 1000px): lijeva strana je iste visine kao lista pitanja, kartica
+  "Postavite nam pitanje" stoji na dnu.
 - Kontakt: email i telefoni lijevo, mapa desno, ispod tanka kartica cijelom širinom
   (lokacija, radno vrijeme, dugme za Google Maps).
 - Učlani se: lijevi okvir zadrži visinu kad se poruka razvuče, poruka ne može biti niža od
