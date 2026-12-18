@@ -477,9 +477,9 @@ body::after {
   padding: calc(var(--nav-h) + 1rem) var(--pad) clamp(2rem, 6svh, 4rem);
 }
 .hero__title {
-  max-width: 100%;
+  max-width: min(100%, 78rem); /* na širokim ekranima slogan ostaje u dva reda */
   font-family: var(--display);
-  font-size: clamp(2.6rem, min(9vw, 16svh), 9rem);
+  font-size: clamp(2.75rem, min(10.5vw, 18svh), 11rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.012em;
@@ -518,7 +518,7 @@ body::after {
   background: linear-gradient(180deg, #171717, #101010);
 }
 .cup__unit::before { content: ""; position: absolute; left: 18%; right: 18%; top: 0; height: 2px; border-radius: 2px; background: var(--gold); }
-.cup__num { display: block; font-family: var(--display); font-size: clamp(2.3rem, 8vw, 5.25rem); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.cup__num { display: block; font-family: var(--display); font-size: clamp(2.1rem, 7.2vw, 4.6rem); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; }
 .cup__label { margin-top: 0.6rem; font-size: clamp(0.62rem, 1.1vw, 0.78rem); font-weight: 700; letter-spacing: 0.18em; color: var(--muted); }
 .cup__live { display: flex; justify-content: center; gap: 1.2rem; font-size: clamp(2.6rem, 6vw, 4rem); }
 .cup__live span { display: inline-block; animation: bob 1.6s ease-in-out infinite alternate; }

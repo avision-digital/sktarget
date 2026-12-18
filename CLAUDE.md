@@ -26,7 +26,7 @@
   strelicama, brojačem i sličicama; ispod su sve ostale vijesti u traci (bez dugmeta "Sve
   vijesti"). Ako vijest ima `link`, u članku je dugme "Originalna objava".
 - Izgled: nav je uvijek vidljiv, logo u navu je zlatni (`logo-gold.webp`); hero je video preko
-  cijelog ekrana, nikad viši od ekrana, slogan u sredini najviše u dva reda (site.js `fitLines`
+  cijelog ekrana, nikad viši od ekrana, slogan u sredini uvijek u dva reda (širina najviše 78rem) (site.js `fitLines`
   smanji font); loader (pri svakom učitavanju, ali ne kad se promijeni jezik: site.js upiše
   `sk-nl` u sessionStorage, a BOOT_SCRIPT ga pročita) crta metu, pogodak pa zlatni logo. Pri
   promjeni jezika stranica se otvori na istom mjestu (`sk-pos`: sekcija + udio), a elementi iznad
