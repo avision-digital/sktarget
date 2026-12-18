@@ -35,7 +35,8 @@
   točkić) i odmah nastave; Google mapa je bez filtera. Velika dugmad su magnetna (ne dugme u
   navu). U navu zlatna kapsula s tačkom glatko klizi do linka aktivne sekcije (`.nav__ind`).
 - Kursor (samo miš) je meta: krug, četiri kraka koji vire iz kruga i popunjena tačka u sredini;
-  sistemski kursor je sakriven osim u poljima za tekst. Žuta dugmad na hover postaju tamnosiva.
+  sistemski kursor je sakriven osim u poljima za tekst; iznad trake za skrolanje (i dok se vuče)
+  meta nestane, a kad se miš vrati, blago se pojavi. Žuta dugmad na hover postaju tamnosiva.
 - Naslovi sekcija nemaju nadnaslov: samo naslov, veliki broj u pozadini i sivi podnaslov.
 - Travnik Kup: iznad "Tradicionalni državni kup", prva riječ naslova (Travnik) sama u svom
   redu i žuta, ostatak ("Kup je za...") iste veličine ispod i uvijek u jednom redu; bez dugmeta

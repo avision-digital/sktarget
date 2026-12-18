@@ -875,17 +875,21 @@
       const setY = gsap.quickSetter(cursor, 'y', 'px');
       const HOT = 'a, button, label, summary, [role="button"], .gallery__link';
       const TEXT = 'input:not([type=checkbox]):not([type=radio]), textarea, [contenteditable]';
+      // Iznad trake za skrolanje (i dok se ona vuče) meta nestane, a kad se miš vrati, blago se pojavi.
+      let barDrag = false;
+      const onBar = (e) => e.clientX >= root.clientWidth || e.clientY >= root.clientHeight;
       on(d, 'pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         setX(e.clientX); setY(e.clientY);
+        cursor.classList.toggle('is-away', barDrag || onBar(e));
         cursor.classList.add('is-on');
         root.classList.add('has-cursor');
         const t = e.target.closest ? e.target : null;
         cursor.classList.toggle('is-text', !!(t && t.closest(TEXT)));
         cursor.classList.toggle('is-link', !!(t && t.closest(HOT)));
       }, { passive: true });
-      on(d, 'pointerdown', () => cursor.classList.add('is-down'));
-      on(d, 'pointerup', () => cursor.classList.remove('is-down'));
+      on(d, 'pointerdown', (e) => { if (onBar(e)) barDrag = true; cursor.classList.add('is-down'); });
+      on(window, 'pointerup', (e) => { barDrag = false; cursor.classList.remove('is-down'); cursor.classList.toggle('is-away', onBar(e)); });
       // Izlaz iz prozora ili ulaz u mapu (iframe ima svoj kursor): meta se sakrije.
       on(d, 'mouseout', (e) => { const to = e.relatedTarget; if (!to || to.tagName === 'IFRAME') { cursor.classList.remove('is-on'); root.classList.remove('has-cursor'); } });
     }
