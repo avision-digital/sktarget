@@ -158,6 +158,9 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .item__chev { color: var(--muted); }
 .item__tools { display: flex; gap: 4px; }
 .item__body { padding: 0 20px 8px; border-top: 1px solid var(--line); }
+.item__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 0 12px; border-top: 1px dashed var(--line); }
+.item__foot-note { color: var(--muted); font-size: 0.85rem; }
+.item__cancel { gap: 6px; }
 
 /* Galerija */
 .drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 16px; border: 2px dashed #3a3a3a; border-radius: 16px; text-align: center; color: var(--muted); cursor: pointer; transition: border-color 0.2s, background-color 0.2s, color 0.2s; }

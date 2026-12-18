@@ -17,6 +17,7 @@ const state = {
   uploads: new Map(), // putanja -> sha bloba (učitano, još nije u sajtu)
   previews: new Map(), // putanja -> lokalni URL slike za prikaz
   open: new Set(),
+  fresh: new WeakMap(), // tek dodane stavke (još nisu sačuvane) -> stanje prije dodavanja, za "Otkaži"
 };
 const ids = new WeakMap();
 let idSeq = 0;
@@ -57,6 +58,7 @@ const ICONS = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/>',
   up: '<path d="m6 15 6-6 6 6"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   left: '<path d="m15 6-6 6 6 6"/>',
   right: '<path d="m9 6 6 6-6 6"/>',
@@ -209,6 +211,7 @@ async function load() {
   state.sha = data.sha;
   state.mode = data.mode;
   state.dirty = false;
+  state.fresh = new WeakMap();
   const hash = location.hash.slice(1);
   if (SCHEMA.fields[hash]) state.section = hash;
   renderApp();
@@ -573,6 +576,7 @@ function renderList(f, arr, key) {
         type: 'button', class: 'btn btn--gold btn--small', disabled: f.max && list.length >= f.max,
         onclick: () => {
           const it = emptyItem(f.item);
+          state.fresh.set(it, { wasDirty: state.dirty, before: JSON.stringify(state.content) });
           if (f.newFirst) list.unshift(it); else list.push(it);
           state.open.add(idOf(it));
           markDirty();
@@ -595,15 +599,37 @@ function renderList(f, arr, key) {
       });
       const path = `${key}[${i + 1}]`;
       const del = confirmButton('Obriši', () => { list.splice(i, 1); state.open.delete(id); markDirty(); paint(); });
+      // Nova, još nesačuvana stavka: "Otkaži" je uklanja i vraća stanje kakvo je bilo prije dodavanja.
+      const fresh = state.fresh.get(it);
+      const cancel = () => {
+        const at = list.indexOf(it);
+        if (at < 0) return;
+        list.splice(at, 1);
+        state.open.delete(id);
+        state.fresh.delete(it);
+        if (!fresh.wasDirty && JSON.stringify(state.content) === fresh.before) {
+          state.dirty = false;
+          state.rev++;
+          clearErrors();
+          setStatus();
+          refreshBadges();
+        } else markDirty();
+        paint();
+        toast('Dodavanje je otkazano.', 'ok', 3000);
+      };
+      const cancelBtn = (cls, text) => h('button', { type: 'button', class: `btn btn--ghost ${cls}`, onclick: cancel }, icon('x'), h('span', { text }));
       const head = h('div', { class: 'item__head' },
         h('button', { type: 'button', class: 'item__toggle', 'aria-expanded': String(open), onclick: () => { if (open) state.open.delete(id); else state.open.add(id); paint(); } },
           h('span', { class: 'item__num', text: `${i + 1}.` }), thumb, title, icon(open ? 'up' : 'down', 'ico item__chev')),
         h('div', { class: 'item__tools' },
+          fresh ? cancelBtn('btn--small item__cancel', 'Otkaži') : null,
           key === 'news' ? h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': 'Pregled članka', title: 'Pregled članka', onclick: () => previewArticle(it) }, icon('eye')) : null,
           h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': 'Pomjeri gore', title: 'Gore', disabled: i === 0, onclick: () => { move(list, i, -1); markDirty(); paint(); } }, icon('up')),
           h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': 'Pomjeri dolje', title: 'Dolje', disabled: i === list.length - 1, onclick: () => { move(list, i, 1); markDirty(); paint(); } }, icon('down')),
           del));
-      const body = open ? h('div', { class: 'item__body' }, renderFields(f.item, it, path)) : null;
+      const body = open ? h('div', { class: 'item__body' }, renderFields(f.item, it, path),
+        fresh ? h('div', { class: 'item__foot' }, cancelBtn('', key === 'news' ? 'Otkaži dodavanje objave' : 'Otkaži dodavanje'),
+          h('span', { class: 'item__foot-note', text: 'Ova stavka još nije sačuvana.' })) : null) : null;
       return h('li', { class: `item${open ? ' is-open' : ''}`, dataset: { item: id, path } }, head, body);
     });
     wrap.replaceChildren(bar, h('ol', { class: 'items' }, items));
@@ -740,6 +766,7 @@ async function save() {
     const r = await api('save', { method: 'POST', body: { content: state.content, baseSha: state.sha, uploads } });
     state.sha = r.sha;
     uploads.forEach((u) => state.uploads.delete(u.path));
+    state.fresh = new WeakMap();
     state.dirty = state.rev !== rev;
     toast(state.mode === 'local' ? 'Sačuvano i sajt je ponovo napravljen.' : 'Sačuvano. Sajt će biti ažuriran za otprilike minut.', 'ok', 7000);
   } catch (e) {

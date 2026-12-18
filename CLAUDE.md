@@ -28,16 +28,18 @@
 - Izgled: nav je uvijek vidljiv, logo u navu je zlatni (`logo-gold.webp`); hero je video preko
   cijelog ekrana, nikad viši od ekrana, slogan u sredini najviše u dva reda (site.js `fitLines`
   smanji font); loader (pri svakom učitavanju, ali ne kad se promijeni jezik: site.js upiše
-  `sk-nl` u sessionStorage, a BOOT_SCRIPT ga pročita) crta metu, pogodak pa zlatni logo; galerija
-  se slaže u pune redove bez praznih mjesta; sponzori su u boji i sami klize, a mogu se i ručno
-  pomjerati (prevlačenje mišem, prst, točkić); Google mapa je bez filtera. Velika dugmad su
-  magnetna (jače privlačenje, na izlasku odskoče nazad).
+  `sk-nl` u sessionStorage, a BOOT_SCRIPT ga pročita) crta metu, pogodak pa zlatni logo. Pri
+  promjeni jezika stranica se otvori na istom mjestu (`sk-pos`: sekcija + udio), a elementi iznad
+  ekrana se odmah prikažu. Galerija se slaže u pune redove bez praznih mjesta; sponzori su u boji
+  i sami klize (ispod miša sporije), mogu se ručno pomjerati (prevlačenje mišem sa zamahom, prst,
+  točkić) i odmah nastave; Google mapa je bez filtera. Velika dugmad su magnetna (ne dugme u
+  navu). U navu zlatna kapsula s tačkom glatko klizi do linka aktivne sekcije (`.nav__ind`).
 - Kursor (samo miš) je meta: krug, četiri kraka koji vire iz kruga i popunjena tačka u sredini;
   sistemski kursor je sakriven osim u poljima za tekst. Žuta dugmad na hover postaju tamnosiva.
 - Naslovi sekcija nemaju nadnaslov: samo naslov, veliki broj u pozadini i sivi podnaslov.
 - Travnik Kup: iznad "Tradicionalni državni kup", prva riječ naslova (Travnik) sama u svom
-  redu i žuta, ostatak iste veličine ispod; bez dugmeta (site.js `fitCup` samo smanji naslov
-  ako Travnik ne stane u red).
+  redu i žuta, ostatak ("Kup je za...") iste veličine ispod i uvijek u jednom redu; bez dugmeta
+  (site.js `fitCup` smanji naslov ako duži red ne stane).
 - Česta pitanja (od 1000px): lijeva strana je iste visine kao lista pitanja, kartica
   "Postavite nam pitanje" stoji na dnu.
 - Kontakt: email i telefoni lijevo, mapa desno, ispod tanka kartica cijelom širinom

@@ -42,12 +42,39 @@
   const navLinks = $$('.nav__link').filter((a) => (a.getAttribute('href') || '').startsWith('#'));
   if ('IntersectionObserver' in window && navLinks.length) {
     const byId = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    // Zlatna oznaka koja glatko klizi do aktivnog linka (samo kad su linkovi u redu, na širem ekranu).
+    const menuEl = navLinks[0].closest('.nav__menu');
+    const ind = d.createElement('span');
+    ind.className = 'nav__ind';
+    ind.setAttribute('aria-hidden', 'true');
+    if (menuEl) menuEl.appendChild(ind);
+    let current = null;
+    const placeInd = (instant) => {
+      if (!menuEl) return;
+      if (!current) { ind.classList.remove('is-on'); return; }
+      const m = menuEl.getBoundingClientRect();
+      const r = current.getBoundingClientRect();
+      if (instant || !ind.classList.contains('is-on')) ind.classList.add('no-move');
+      ind.style.width = `${r.width}px`;
+      ind.style.height = `${r.height}px`;
+      ind.style.transform = `translate(${r.left - m.left}px, ${r.top - m.top}px)`;
+      ind.getBoundingClientRect();
+      ind.classList.remove('no-move');
+      ind.classList.add('is-on');
+    };
+    const setActive = (a) => {
+      if (a === current) return;
+      navLinks.forEach((x) => { x.classList.remove('is-active'); x.removeAttribute('aria-current'); });
+      current = a || null;
+      if (current) { current.classList.add('is-active'); current.setAttribute('aria-current', 'true'); }
+      placeInd(false);
+    };
+    on(window, 'resize', () => placeInd(true), { passive: true });
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => placeInd(true));
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        navLinks.forEach((a) => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
-        const a = byId.get(en.target.id);
-        if (a) { a.classList.add('is-active'); a.setAttribute('aria-current', 'true'); }
+        setActive(byId.get(en.target.id));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['pocetna', 'kup', ...byId.keys(), 'kontakt'].forEach((id) => { const s = d.getElementById(id); if (s) spy.observe(s); });
@@ -78,7 +105,19 @@
     on(lang, 'keydown', (e) => { if (e.key === 'Escape') { setLang(false); btn.focus(); } });
     on(lang, 'focusout', (e) => { if (!lang.contains(e.relatedTarget)) setLang(false); });
     // Promjena jezika: nova stranica se otvara bez loadera.
-    $$('.lang__opt', lang).forEach((a) => on(a, 'click', () => { try { sessionStorage.setItem('sk-nl', '1'); } catch (_) { /* privatni način */ } }));
+    // i ostaje na istom mjestu na stranici (sekcija + udio unutar nje).
+    $$('.lang__opt', lang).forEach((a) => on(a, 'click', () => {
+      try {
+        sessionStorage.setItem('sk-nl', '1');
+        const secs = $$('main [id]').filter((el) => el.matches('section, article, header, footer'));
+        let pos = { p: new URL(a.href, location.href).pathname, y: scrollY / Math.max(1, d.documentElement.scrollHeight - innerHeight) };
+        for (const el of secs) {
+          const r = el.getBoundingClientRect();
+          if (r.top <= innerHeight * 0.3 && r.bottom > innerHeight * 0.3 && r.height) { pos = { ...pos, id: el.id, r: -r.top / r.height }; break; }
+        }
+        if (scrollY > 0) sessionStorage.setItem('sk-pos', JSON.stringify(pos));
+      } catch (_) { /* privatni način */ }
+    }));
   }
 
   /* ---------- Tekst u najviše dva reda: najveći font (do onog iz CSS-a) s kojim stane ---------- */
@@ -114,15 +153,15 @@
     }
     el.replaceChildren(...parts);
   };
-  // Ostatak naslova je iste veličine kao prva riječ; naslov se smanji samo ako prva riječ ne stane u red.
+  // "Travnik" i ostatak ("Kup je za...") su iste veličine, svaki uvijek u jednom redu;
+  // naslov se smanji samo ako duži red ne stane u širinu.
   const fitCup = () => {
     const title = $('.cup__title');
-    const first = $('.cup__first');
-    if (!title || !first) return;
+    if (!title) return;
     title.style.fontSize = '';
-    const fw = first.getBoundingClientRect().width;
+    const w = Math.max(...$$('.cup__first, .cup__rest', title).map((el) => el.getBoundingClientRect().width));
     const tw = title.clientWidth;
-    if (fw > tw && tw > 0) title.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(title).fontSize) * tw / fw)}px`;
+    if (w > tw && tw > 0) title.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(title).fontSize) * tw / w * 100) / 100}px`;
   };
 
   /* ---------- Učlani se: lijevi okvir ostaje iste visine kad se poruka razvuče,
@@ -151,6 +190,25 @@
   };
   fitAll();
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitAll);
+
+  /* ---------- Poslije promjene jezika: vrati se na isto mjesto na stranici ---------- */
+  (() => {
+    let pos = null;
+    try { pos = JSON.parse(sessionStorage.getItem('sk-pos') || 'null'); sessionStorage.removeItem('sk-pos'); } catch (_) { return; }
+    if (!pos || pos.p !== location.pathname || location.hash) return;
+    const go = () => {
+      const el = pos.id && d.getElementById(pos.id);
+      const y = el
+        ? el.getBoundingClientRect().top + scrollY + (pos.r || 0) * el.getBoundingClientRect().height
+        : (pos.y || 0) * (d.documentElement.scrollHeight - innerHeight);
+      window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'instant' });
+    };
+    go();
+    // Kad se učitaju fontovi, visine se malo promijene: popravi poziciju ako korisnik još nije skrolao.
+    let target = scrollY;
+    const again = () => { if (Math.abs(scrollY - target) < 4) { go(); target = scrollY; } };
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => requestAnimationFrame(again));
+  })();
   let fitTimer = 0;
   let fitWidth = window.innerWidth;
   on(window, 'resize', () => {
@@ -575,8 +633,9 @@
     const SPEED = 40; // piksela u sekundi
     let W = row.offsetWidth;
     let pos = 1;
+    let v = SPEED; // trenutna brzina; glatko prelazi prema ciljnoj
     let hover = false;
-    let holdUntil = 0; // nakon dodira/točkića auto-klizanje čeka malo
+    let holdUntil = 0; // poslije dodira ili točkića traka kratko sačeka
     let drag = null;
     let moved = false;
     let visible = false;
@@ -588,7 +647,12 @@
       if (!visible) { last = 0; return; }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
-      if (!hover && !drag && now > holdUntil) setPos(pos + SPEED * dt);
+      if (!drag && now > holdUntil) {
+        // Ispod miša traka samo uspori (da se logo lako klikne); poslije prevlačenja nastavi zamahom.
+        const goal = hover ? SPEED * 0.5 : SPEED;
+        v += (goal - v) * Math.min(1, dt * 3);
+        setPos(pos + v * dt);
+      }
       requestAnimationFrame(tick);
     };
     const start = () => { if (!visible) { visible = true; requestAnimationFrame(tick); } };
@@ -597,31 +661,38 @@
     on(window, 'resize', () => { W = row.offsetWidth; setPos(pos); }, { passive: true });
     // Ručno pomjeranje (prst ili točkić): prati gdje je korisnik stao.
     on(marquee, 'scroll', () => {
-      if (Math.abs(marquee.scrollLeft - pos) < 2) return;
+      if (drag || Math.abs(marquee.scrollLeft - pos) < 2) return;
       pos = marquee.scrollLeft;
       if (pos >= W || pos < 1) setPos(pos);
-      holdUntil = performance.now() + 2500;
+      v = 0;
+      holdUntil = performance.now() + 250;
     }, { passive: true });
     on(marquee, 'pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
     on(marquee, 'pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
-    on(marquee, 'focusin', () => { hover = true; });
-    on(marquee, 'focusout', () => { hover = false; });
-    on(marquee, 'touchstart', () => { holdUntil = Infinity; }, { passive: true });
-    on(marquee, 'touchend', () => { holdUntil = performance.now() + 2500; }, { passive: true });
-    // Prevlačenje mišem.
+    on(marquee, 'touchstart', () => { holdUntil = Infinity; v = 0; }, { passive: true });
+    on(marquee, 'touchend', () => { holdUntil = performance.now() + 250; }, { passive: true });
+    // Prevlačenje mišem; brzina pri puštanju se nastavlja i polako prelazi u normalno klizanje.
     on(marquee, 'pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      drag = { x: e.clientX, from: pos };
+      drag = { x: e.clientX, from: pos, lx: e.clientX, lt: performance.now(), vel: 0 };
       moved = false;
     });
     on(window, 'pointermove', (e) => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
       if (!moved && Math.abs(dx) > 5) { moved = true; marquee.classList.add('is-dragging'); }
-      if (moved) setPos(drag.from - dx);
+      if (!moved) return;
+      setPos(drag.from - dx);
+      const now = performance.now();
+      const dtm = Math.max(1, now - drag.lt);
+      drag.vel = drag.vel * 0.6 + (-(e.clientX - drag.lx) / dtm * 1000) * 0.4;
+      drag.lx = e.clientX; drag.lt = now;
     });
     on(window, 'pointerup', () => {
       if (!drag) return;
+      const fresh = performance.now() - drag.lt < 80;
+      v = moved && fresh ? Math.max(-2500, Math.min(2500, drag.vel)) : v;
+      if (moved && !fresh) v = 0;
       drag = null;
       marquee.classList.remove('is-dragging');
     });
@@ -719,7 +790,15 @@
     const reveals = $$('[data-reveal]');
     // Samo opacity (ne visibility), da tastatura i čitači ekrana i dalje mogu doći do sadržaja.
     reveals.forEach((el) => gsap.set(el, { opacity: 0, y: 40, ...(FROM[el.dataset.reveal] || {}) }));
-    const showAll = (els, stagger = 0.12) => gsap.to(els, { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, duration: 1, stagger, overwrite: true, clearProps: 'transform' });
+    // Elementi iznad ekrana (npr. kad se stranica otvori na sredini poslije promjene jezika)
+    // odmah se prikažu, a animiraju se samo oni koji se vide, da ne čekaju u redu.
+    const showAll = (els, stagger = 0.12) => {
+      const list = gsap.utils.toArray(els);
+      const above = list.filter((el) => el.getBoundingClientRect().bottom <= 0);
+      const rest = list.filter((el) => !above.includes(el));
+      if (above.length) gsap.set(above, { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, overwrite: true, clearProps: 'transform' });
+      if (rest.length) gsap.to(rest, { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, duration: 1, stagger, overwrite: true, clearProps: 'transform' });
+    };
     if (reveals.length) ScrollTrigger.batch(reveals, { start: 'top 88%', once: true, onEnter: (batch) => showAll(batch) });
 
     // Galerija: slike ulaze u talasima.
@@ -770,7 +849,7 @@
 
     // Magnetna velika dugmad (samo miš).
     if (finePointer) {
-      $$('.btn--lg, .nav__cta').forEach((b) => {
+      $$('.btn--lg').forEach((b) => {
         on(b, 'pointermove', (e) => {
           const r = b.getBoundingClientRect();
           gsap.to(b, {

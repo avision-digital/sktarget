@@ -313,7 +313,19 @@ body::after {
 .nav__link { position: relative; display: block; padding: 0.6rem 1rem; border-radius: 999px; font-size: 1rem; font-weight: 600; color: #dcdcdc; white-space: nowrap; transition: color 0.3s, background-color 0.3s; }
 .nav__link:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
 .nav__link.is-active { color: var(--gold); }
-.nav__link.is-active::after { content: ""; position: absolute; left: 50%; bottom: 0.2rem; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--gold); }
+.nav__link { transition: color 0.5s var(--ease), background-color 0.3s; }
+/* Oznaka aktivne sekcije: zlatna kapsula s tačkom koja glatko klizi od linka do linka. */
+.nav__menu { position: relative; }
+.nav__ind {
+  position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
+  border-radius: 999px; background: rgba(255, 215, 0, 0.09); box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.22);
+  opacity: 0; scale: 0.85;
+  transition: transform 0.65s var(--ease), width 0.65s var(--ease), opacity 0.45s, scale 0.45s var(--ease);
+}
+.nav__ind::after { content: ""; position: absolute; left: 50%; bottom: 0.2rem; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--gold); }
+.nav__ind.is-on { opacity: 1; scale: 1; }
+.nav__ind.no-move { transition: opacity 0.45s, scale 0.45s var(--ease); }
+.nav__links { position: relative; z-index: 1; }
 .nav__right { position: relative; z-index: 2; display: flex; align-items: center; gap: 0.6rem; }
 .nav__cta { min-height: 3.1rem; padding: 0 1.5rem; }
 .burger { display: none; }
@@ -379,7 +391,7 @@ body::after {
   .nav__links li { border-bottom: 1px solid var(--line); }
   .nav__link { display: flex; align-items: baseline; gap: 1rem; padding: 0.7rem 0; border-radius: 0; font-family: var(--display); font-size: clamp(2.4rem, 10vw, 3.75rem); font-weight: 800; line-height: 1; text-transform: uppercase; color: var(--text); }
   .nav__link:hover { background: none; color: var(--gold); }
-  .nav__link.is-active::after { display: none; }
+  .nav__link.is-active::after, .nav__ind { display: none; }
   .nav__num { display: inline; font-family: var(--body); font-size: 0.8rem; font-weight: 700; color: var(--gold); }
   .nav__menu-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
   .nav__menu-mail { color: var(--soft); font-weight: 600; overflow-wrap: anywhere; }
@@ -467,7 +479,7 @@ body::after {
 .hero__title {
   max-width: 100%;
   font-family: var(--display);
-  font-size: clamp(3.25rem, min(14.5vw, 25svh), 15rem);
+  font-size: clamp(2.6rem, min(9vw, 16svh), 9rem);
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.012em;
@@ -494,9 +506,9 @@ body::after {
 .cup { position: relative; overflow: hidden; padding-block: clamp(2.25rem, 4.5vw, 3.75rem); background: radial-gradient(60% 120% at 0% 50%, rgba(255, 215, 0, 0.1), transparent 60%), var(--bg-2); border-block: 1px solid var(--line); }
 .cup__inner { display: grid; gap: 2.5rem; align-items: center; }
 .cup__title { margin: 0.9rem 0 0; font-family: var(--display); font-size: clamp(3.4rem, 7.4vw, 7.5rem); font-weight: 800; line-height: 0.88; text-transform: uppercase; }
-/* "Travnik" sam u svom redu i žut; ostatak naslova iste veličine ispod. */
+/* "Travnik" sam u svom redu i žut; ostatak iste veličine ispod, uvijek u jednom redu (site.js smanji ako ne stane). */
 .cup__first { display: block; width: fit-content; white-space: nowrap; color: var(--gold); }
-.cup__rest { display: block; }
+.cup__rest { display: block; width: fit-content; white-space: nowrap; }
 .cup__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
 .cup__unit {
   position: relative; overflow: hidden;
