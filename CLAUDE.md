@@ -25,6 +25,8 @@
   vlastiti kalendar (`.field--date`, site.js): godina → mjesec → dan, budući datumi zaključani.
 - Admin: najviše 15 vijesti (schema `autoDrop: 'date'`): 16. uklanja najstariju, "Otkaži" je vraća;
   fotografije se brišu bez "Sigurno?" (stavke liste i dalje traže potvrdu).
+- Header admina je uvijek u jednom redu: do 900px dugme glasi samo "Sačuvaj" (`.btn__short`),
+  do 600px stanje je obojena tačka (tekst u `title`), a "Admin" pored loga se skriva.
 - Vijesti: svaka ima svoj članak na tri jezika (`/vijesti/<adresa>`, `/english/news/<adresa>`,
   `/german/news/<adresa>`), s tekstom i fotografijama iz admina. Adresa (slug) se pravi iz
   naslova pri čuvanju i poslije se ne mijenja. Članak je širine stranice; naslovna i dodatne
@@ -47,6 +49,9 @@
 - Travnik Kup: iznad "Tradicionalni državni kup", prva riječ naslova (Travnik) sama u svom
   redu i žuta, ostatak ("Kup je za...") iste veličine ispod i uvijek u jednom redu; bez dugmeta
   (site.js `fitCup` smanji naslov ako duži red ne stane).
+  Kup traje jedan dan (site.js `LIVE = DAY`): tog dana je slavlje, zatim odbrojavanje do iduće godine.
+- Hero na telefonu (do 600px): naslov clamp(2.9rem, 12.8vw, 4.5rem) uz `fitLines` (dva reda),
+  dugmad 15.5rem široka i 3.1rem visoka.
 - Česta pitanja (od 1000px): lijeva strana je iste visine kao lista pitanja, kartica
   "Postavite nam pitanje" stoji na dnu.
 - Kontakt: email i telefoni lijevo, mapa desno, ispod tanka kartica cijelom širinom

@@ -58,7 +58,7 @@ Adresa: `/admin`. Prijava lozinkom iz `ADMIN_PASSWORD`.
 - Slike se same smanje i pretvore u WebP prije slanja. Galerija prima više slika odjednom (i povlačenjem mišem).
 - Bilten (PDF) se dodaje u sekciji Postavke. Dok ga nema, u footeru piše "Uskoro".
 - Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst i dodatne fotografije koje se u članku listaju strelicama). Vijesti može biti najviše 15: kad dodate 16., najstarija (po datumu) se sama ukloni, a „Otkaži” je vraća dok ne sačuvate. Fotografije se brišu odmah, bez potvrde. Nova objava koja još nije sačuvana može se ukloniti dugmetom „Otkaži” (u zaglavlju stavke ili „Otkaži dodavanje objave” na dnu); to važi i za ostale liste. Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
-- Datum Travnik Kupa je u sekciji Postavke; odbrojavanje se samo prebaci na sljedeću godinu tri dana nakon kupa.
+- Datum Travnik Kupa je u sekciji Postavke; odbrojavanje se samo prebaci na sljedeću godinu dan nakon početka kupa (kup traje jedan dan; tog dana sajt prikazuje da je kup u toku).
 - "Pregled" otvara sajt s neobjavljenim izmjenama u novom tabu.
 - "Sačuvaj" (ili Ctrl+S) pravi commit u repo; nova verzija sajta je online za otprilike minutu.
 - Ako je neko drugi u međuvremenu sačuvao izmjene, admin to javi i ne prepiše ih.

@@ -124,6 +124,7 @@ function setStatus() {
   else if (state.busy) { text = 'Učitavam fajlove…'; cls = 'busy'; }
   else if (state.dirty) { text = 'Nesačuvane izmjene'; cls = 'warn'; }
   el.textContent = text;
+  el.title = text;
   el.className = `status status--${cls}`;
   if (save) save.disabled = !state.dirty || state.saving || state.busy > 0;
 }
@@ -225,7 +226,7 @@ function renderApp() {
     h('span', { class: 'status', 'data-status': true }),
     h('div', { class: 'top__actions' },
       h('button', { class: 'btn btn--ghost', type: 'button', onclick: preview, title: 'Pogledaj sajt sa izmjenama prije objave' }, icon('eye'), h('span', { text: 'Pregled' })),
-      h('button', { class: 'btn btn--gold', type: 'button', 'data-save': true, onclick: save, title: 'Ctrl+S' }, icon('check'), h('span', { text: 'Sačuvaj i objavi' })),
+      h('button', { class: 'btn btn--gold', type: 'button', 'data-save': true, onclick: save, title: 'Ctrl+S' }, icon('check'), h('span', { text: 'Sačuvaj i objavi' }), h('span', { class: 'btn__short', text: 'Sačuvaj' })),
       h('button', { class: 'btn btn--icon', type: 'button', onclick: logout, 'aria-label': 'Odjava', title: 'Odjava' }, icon('logout')),
     ),
   );

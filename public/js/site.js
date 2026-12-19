@@ -245,7 +245,7 @@
   const cup = $('.cup');
   if (cup && data.cup) {
     const DAY = 864e5;
-    const LIVE = 3 * DAY;
+    const LIVE = DAY;
     const nums = {};
     $$('[data-unit]', cup).forEach((el) => { nums[el.dataset.unit] = el; });
     const title = $('.cup__title', cup);
@@ -253,7 +253,7 @@
     const titleText = title ? title.textContent.trim() : '';
     let target = Number(data.cup);
     const nextTarget = (now) => {
-      // Poslije kupa (i tri dana slavlja) odbrojava se do istog datuma iduće godine.
+      // Poslije kupa (dan slavlja, kup traje jedan dan) odbrojava se do istog datuma iduće godine.
       while (now >= target + LIVE) { const t = new Date(target); t.setUTCFullYear(t.getUTCFullYear() + 1); target = t.getTime(); }
     };
     let wasLive = null;
