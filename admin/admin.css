@@ -27,7 +27,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-::selection { background: var(--gold); color: #000; }
+::selection { background: rgba(255, 215, 0, 0.3); }
+.btn--gold::selection, .btn--gold *::selection, .langs__dot.is-current::selection { background: rgba(0, 0, 0, 0.22); }
+* { -webkit-tap-highlight-color: transparent; }
+/* Scrollbar u stilu admina (zlatni klizač na tamnoj stazi). */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0b0b0b; }
+::-webkit-scrollbar-thumb { min-height: 40px; border: 3px solid #0b0b0b; border-radius: 99px; background: linear-gradient(180deg, #ffe55c, #ffd700 50%, #d9a800); }
+::-webkit-scrollbar-thumb:hover { border-width: 2px; background: #ffe55c; }
+::-webkit-scrollbar-corner { background: #0b0b0b; }
+@supports not selector(::-webkit-scrollbar) { html, * { scrollbar-color: var(--gold) #0b0b0b; scrollbar-width: thin; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [hidden] { display: none !important; }
 .noscript { padding: 2rem; text-align: center; }
@@ -71,7 +80,8 @@ a { color: inherit; }
 .pw { position: relative; margin-bottom: 6px; }
 .pw input { padding-right: 48px; }
 .pw__toggle { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; display: grid; place-items: center; color: var(--muted); border-radius: 8px; }
-.pw__toggle:hover { color: var(--gold); }
+.pw__toggle { transition: color 0.2s, background-color 0.2s; }
+.pw__toggle:hover { color: var(--gold); background: rgba(255, 255, 255, 0.04); }
 .pw__toggle .ico { width: 20px; height: 20px; }
 
 /* Polja */
@@ -150,7 +160,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .item.is-open { border-color: #3a3a3a; }
 .item.has-error { border-color: var(--err); }
 .item__head { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 6px; }
-.item__toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; text-align: left; }
+.item__toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; text-align: left; transition: background-color 0.2s; }
 .item__toggle:hover { background: var(--panel-2); }
 .item__num { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 24px; }
 .item__thumb { width: 44px; height: 32px; object-fit: cover; border-radius: 6px; background: #111; flex: none; }
@@ -158,7 +168,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .item__title.is-empty { color: var(--muted); font-weight: 400; font-style: italic; }
 .item__chev { color: var(--muted); }
 .item__tools { display: flex; gap: 4px; }
-.item__body { padding: 0 20px 8px; border-top: 1px solid var(--line); }
+.item__body { padding: 0 20px 8px; border-top: 1px solid var(--line); animation: body-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes body-in { from { opacity: 0; translate: 0 -6px; } }
 .item__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 16px 0 12px; border-top: 1px dashed var(--line); }
 .item__foot-note { color: var(--muted); font-size: 0.85rem; }
 .item__cancel { gap: 6px; }
@@ -228,3 +239,63 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .imgs__bar .img-field__status { color: var(--muted); }
 .gallery__grid--sm { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 .gallery__grid--sm:empty { display: none; }
+
+/* ---------- Vlastite kontrole ---------- */
+/* Oblačić */
+.tip { position: fixed; z-index: 80; max-width: 260px; padding: 6px 10px; border-radius: 8px; background: #222; border: 1px solid #3a3a3a; color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.35; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); pointer-events: none; opacity: 0; translate: 0 4px; transition: opacity 0.18s, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.tip.is-below { translate: 0 -4px; }
+.tip.is-on { opacity: 1; translate: 0 0; }
+
+/* Potvrda */
+.dlg { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; transition: opacity 0.25s; }
+.dlg.is-open { opacity: 1; }
+.dlg__card { width: min(380px, 100%); padding: 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); scale: 0.96; translate: 0 8px; transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), translate 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.dlg.is-open .dlg__card { scale: 1; translate: 0 0; }
+.dlg__text { font-weight: 700; line-height: 1.45; }
+.dlg__btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+/* Padajući meni */
+.dd { position: relative; width: min(100%, 320px); }
+.dd__btn { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: #111; color: var(--text); text-align: left; transition: border-color 0.2s, box-shadow 0.2s; }
+.dd__btn:hover { border-color: #444; }
+.dd.is-open .dd__btn, .dd__btn:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15); }
+.dd__label { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dd__label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd__ico { width: 30px; height: 30px; flex: none; object-fit: contain; padding: 3px; border-radius: 7px; background: #0b0b0b; border: 1px solid var(--line); }
+.dd__chev { color: var(--muted); transition: rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.dd.is-open .dd__chev { rotate: 180deg; color: var(--gold); }
+.dd__list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; list-style: none; max-height: 280px; overflow-y: auto; padding: 6px; border-radius: 12px; background: #1a1a1a; border: 1px solid #333; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 0.2s, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.25s; }
+.dd.is-open .dd__list { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.2s, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.dd__opt { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; cursor: pointer; color: #d6d6d6; transition: background-color 0.15s, color 0.15s; }
+.dd__opt:hover, .dd__opt:focus-visible { outline: none; background: #262626; color: var(--text); }
+.dd__opt[aria-selected="true"] { color: var(--gold); font-weight: 700; }
+.dd__tick { margin-left: auto; width: 18px; height: 18px; }
+
+/* Datum i vrijeme s kalendarom */
+.dp { position: relative; width: min(100%, 340px); }
+.dp__row { display: flex; gap: 8px; align-items: center; }
+.dp input.dp__date { flex: 1; min-width: 0; }
+.dp input.dp__time { width: 86px; flex: none; text-align: center; }
+.dp input.is-bad { border-color: var(--err); }
+.dp__btn { flex: none; min-height: 44px; min-width: 44px; }
+.dp__btn[aria-expanded="true"] { background: var(--gold); border-color: var(--gold); color: #000; }
+.cal { position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; width: 300px; max-width: calc(100vw - 40px); padding: 12px; border-radius: 14px; background: #1a1a1a; border: 1px solid #333; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 0.2s, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.25s; }
+.cal.is-open { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.2s, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.cal__head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+.cal__nav { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--line); color: var(--muted); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.cal__nav .ico { width: 18px; height: 18px; }
+.cal__nav:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+.cal__title { flex: 1; padding: 6px 8px; border-radius: 9px; font-weight: 800; transition: background-color 0.2s, color 0.2s; }
+.cal__title:hover { background: #262626; color: var(--gold); }
+.cal__week, .cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal__week span { padding: 4px 0; text-align: center; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.cal__week[hidden] { display: none; }
+.cal__grid--wide { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.cal__cell { height: 36px; border-radius: 9px; font-size: 13px; font-weight: 600; color: #e6e6e6; transition: background-color 0.15s, color 0.15s; }
+.cal__grid--wide .cal__cell { height: 44px; }
+.cal__cell:hover, .cal__cell:focus-visible { outline: none; background: #2a2a2a; color: var(--text); }
+.cal__cell.is-out { color: #5a5a5a; }
+.cal__cell.is-today { box-shadow: inset 0 0 0 1px rgba(255, 215, 0, 0.55); }
+.cal__cell.is-sel { background: var(--gold); color: #000; font-weight: 800; }
+.cal__today { width: 100%; margin-top: 8px; padding: 8px; border-radius: 9px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 700; transition: border-color 0.2s, color 0.2s; }
+.cal__today:hover { border-color: var(--gold); color: var(--gold); }

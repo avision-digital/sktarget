@@ -25,6 +25,15 @@
   vlastiti kalendar (`.field--date`, site.js): godina → mjesec → dan, budući datumi zaključani.
 - Admin: najviše 15 vijesti (schema `autoDrop: 'date'`): 16. uklanja najstariju, "Otkaži" je vraća;
   fotografije se brišu bez "Sigurno?" (stavke liste i dalje traže potvrdu).
+- Nigdje nema browserovih kontrola: u adminu padajući meni ide kroz `ddSelect`, datum i datum s
+  vremenom kroz `datePicker` (vlastiti kalendar, prikaz DD.MM.GGGG, čuva GGGG-MM-DD[THH:MM]),
+  potvrda kroz `confirmDialog` (ne `window.confirm`), a `title` iz `h()` postaje `data-tip` i
+  vlastiti oblačić (`.tip`). Na sajtu je kalendar za datum rođenja vlastiti (`.field--date`).
+- Scroller je zlatni i na sajtu i u adminu; označen tekst ima zlatnu, blago prozirnu podlogu
+  (na zlatnim površinama tamnu); `-webkit-tap-highlight-color: transparent` na svemu.
+- Manji ekran, manji tekst: `html` font-size 96.875% do 1000px, 93.75% do 600px, 90% do 380px
+  (sve u rem-ovima se smanji); polja ostaju 16px da iOS ne zumira.
+- Svaka promjena na hover i otvaranje menija/kalendara/stavki ima glatki prelaz (bez "tvrdih").
 - Header admina je uvijek u jednom redu: do 900px dugme glasi samo "Sačuvaj" (`.btn__short`),
   do 600px stanje je obojena tačka (tekst u `title`), a "Admin" pored loga se skriva.
 - Vijesti: svaka ima svoj članak na tri jezika (`/vijesti/<adresa>`, `/english/news/<adresa>`,

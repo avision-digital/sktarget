@@ -33,6 +33,7 @@ function h(tag, attrs = {}, ...children) {
     else if (k === 'html') el.innerHTML = v; // samo za ikone iz ovog fajla
     else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
     else if (k === 'dataset') Object.assign(el.dataset, v);
+    else if (k === 'title') el.dataset.tip = v; // oblačić u stilu admina umjesto browserovog
     else if (v === true) el.setAttribute(k, '');
     else el.setAttribute(k, v);
   }
@@ -70,6 +71,7 @@ const ICONS = {
   external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
   check: '<path d="m5 12 5 5 9-10"/>',
+  calendar: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
   file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/>',
 };
 const icon = (name, cls = 'ico') => h('span', { class: cls, 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ''}</svg>` });
@@ -124,7 +126,7 @@ function setStatus() {
   else if (state.busy) { text = 'Učitavam fajlove…'; cls = 'busy'; }
   else if (state.dirty) { text = 'Nesačuvane izmjene'; cls = 'warn'; }
   el.textContent = text;
-  el.title = text;
+  el.dataset.tip = text;
   el.className = `status status--${cls}`;
   if (save) save.disabled = !state.dirty || state.saving || state.busy > 0;
 }
@@ -218,6 +220,259 @@ async function load() {
   renderApp();
 }
 
+/* ---------- Vlastite kontrole (bez browserovih: padajući meni, kalendar, potvrda, oblačići) ---------- */
+
+/* Oblačić: svaki title iz h() postaje data-tip i prikazuje se ovdje, u stilu admina. */
+const tipEl = h('div', { class: 'tip', role: 'tooltip', 'aria-hidden': 'true' });
+let tipTarget = null;
+let tipTimer;
+function showTip(target) {
+  tipTarget = target;
+  clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => {
+    if (tipTarget !== target || !target.isConnected) return;
+    if (!tipEl.isConnected) document.body.append(tipEl);
+    tipEl.textContent = target.dataset.tip;
+    const r = target.getBoundingClientRect();
+    const tw = tipEl.offsetWidth;
+    const th = tipEl.offsetHeight;
+    const below = r.top < th + 14;
+    const x = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
+    tipEl.style.left = `${x}px`;
+    tipEl.style.top = `${below ? r.bottom + 8 : r.top - th - 8}px`;
+    tipEl.classList.toggle('is-below', below);
+    tipEl.classList.add('is-on');
+  }, 350);
+}
+function hideTip() { clearTimeout(tipTimer); tipTarget = null; tipEl.classList.remove('is-on'); }
+document.addEventListener('pointerover', (e) => {
+  if (e.pointerType === 'touch') return;
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (t && t.dataset.tip) { if (t !== tipTarget) showTip(t); } else if (tipTarget) hideTip();
+});
+document.addEventListener('focusin', (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t && t.matches(':focus-visible') && t.dataset.tip) showTip(t); else hideTip(); });
+['pointerdown', 'scroll', 'keydown'].forEach((ev) => window.addEventListener(ev, hideTip, true));
+
+/* Potvrda u stilu admina (umjesto window.confirm). Vraća Promise<boolean>. */
+function confirmDialog(text, okLabel, cancelLabel = 'Odustani') {
+  return new Promise((resolve) => {
+    const back = document.activeElement;
+    const cancel = h('button', { class: 'btn btn--ghost', type: 'button' }, cancelLabel);
+    const ok = h('button', { class: 'btn btn--gold', type: 'button' }, okLabel);
+    const card = h('div', { class: 'dlg__card', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': text },
+      h('p', { class: 'dlg__text', text }), h('div', { class: 'dlg__btns' }, cancel, ok));
+    const dlg = h('div', { class: 'dlg' }, card);
+    const done = (v) => {
+      dlg.classList.remove('is-open');
+      document.removeEventListener('keydown', onKey, true);
+      setTimeout(() => dlg.remove(), 250);
+      if (back && back.focus) back.focus({ preventScroll: true });
+      resolve(v);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); done(false); }
+      else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === ok ? cancel : ok).focus(); }
+    };
+    cancel.addEventListener('click', () => done(false));
+    ok.addEventListener('click', () => done(true));
+    dlg.addEventListener('pointerdown', (e) => { if (e.target === dlg) done(false); });
+    document.addEventListener('keydown', onKey, true);
+    document.body.append(dlg);
+    requestAnimationFrame(() => { dlg.classList.add('is-open'); cancel.focus({ preventScroll: true }); });
+  });
+}
+
+/* Zatvaranje otvorenog menija ili kalendara klikom van njega. */
+function onOutside(wrap, close) {
+  const fn = (e) => { if (!wrap.contains(e.target)) close(false); };
+  document.addEventListener('pointerdown', fn, true);
+  return () => document.removeEventListener('pointerdown', fn, true);
+}
+
+/* Padajući meni (umjesto <select>). */
+function ddSelect({ id, options, value, onChange, iconSrc }) {
+  let cur = value;
+  let off = null;
+  const ico = (v) => (iconSrc && iconSrc(v) ? h('img', { class: 'dd__ico', alt: '', src: iconSrc(v) }) : null);
+  const label = h('span', { class: 'dd__label' });
+  const btn = h('button', { type: 'button', id, class: 'dd__btn', 'aria-haspopup': 'listbox', 'aria-expanded': 'false' }, label, icon('down', 'ico dd__chev'));
+  const list = h('ul', { class: 'dd__list', role: 'listbox' });
+  const wrap = h('div', { class: 'dd' }, btn, list);
+  const items = () => $$('.dd__opt', list);
+  const paint = () => {
+    const o = options.find(([v]) => v === cur) || options[0];
+    label.replaceChildren(...[ico(o[0]), h('span', { text: o[1] })].filter(Boolean));
+    list.replaceChildren(...options.map(([v, l]) => h('li', {
+      role: 'option', class: 'dd__opt', tabindex: '-1', 'aria-selected': String(v === cur), dataset: { v },
+      onclick: () => choose(v),
+    }, ico(v), h('span', { text: l }), v === cur ? icon('check', 'ico dd__tick') : null)));
+  };
+  const isOpen = () => wrap.classList.contains('is-open');
+  const open = () => {
+    if (isOpen()) return;
+    wrap.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+    const s = $('[aria-selected="true"]', list) || items()[0];
+    if (s) s.focus({ preventScroll: true });
+    off = onOutside(wrap, close);
+  };
+  function close(focus) {
+    if (!isOpen()) return;
+    wrap.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    if (off) { off(); off = null; }
+    if (focus) btn.focus({ preventScroll: true });
+  }
+  const choose = (v) => { const changed = v !== cur; cur = v; paint(); close(true); if (changed) onChange(v); };
+  btn.addEventListener('click', () => (isOpen() ? close(false) : open()));
+  btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  list.addEventListener('keydown', (e) => {
+    const all = items();
+    const i = all.indexOf(document.activeElement);
+    const go = (k) => { e.preventDefault(); all[(k + all.length) % all.length].focus({ preventScroll: true }); };
+    if (e.key === 'ArrowDown') go(i + 1);
+    else if (e.key === 'ArrowUp') go(i - 1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(all.length - 1);
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) choose(all[i].dataset.v); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+    else if (e.key === 'Tab') close(false);
+  });
+  paint();
+  return wrap;
+}
+
+/* Datum (i vrijeme) s vlastitim kalendarom. Vrijednost: GGGG-MM-DD ili GGGG-MM-DDTHH:MM. */
+const MONTHS = ['Januar', 'Februar', 'Mart', 'April', 'Maj', 'Juni', 'Juli', 'August', 'Septembar', 'Oktobar', 'Novembar', 'Decembar'];
+const WEEK = ['Po', 'Ut', 'Sr', 'Če', 'Pe', 'Su', 'Ne'];
+const pad2 = (n) => String(n).padStart(2, '0');
+function datePicker({ id, value, withTime, onChange }) {
+  const [isoD = '', isoT = ''] = String(value || '').split('T');
+  const toShow = (iso) => { const r = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return r ? `${r[3]}.${r[2]}.${r[1]}` : ''; };
+  const parseD = (s) => {
+    const r = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})\.?$/.exec(s.trim());
+    if (!r) return null;
+    const dt = new Date(+r[3], +r[2] - 1, +r[1]);
+    return dt.getDate() === +r[1] && dt.getMonth() === +r[2] - 1 ? dt : null;
+  };
+  const parseT = (s) => { const r = /^(\d{1,2})[:.]?(\d{2})$/.exec(s.trim()); return r && +r[1] < 24 && +r[2] < 60 ? `${pad2(+r[1])}:${r[2]}` : null; };
+  const isoOf = (dt) => `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+
+  const dIn = h('input', { id, type: 'text', class: 'dp__date', inputmode: 'numeric', placeholder: 'DD.MM.GGGG', maxlength: '11', autocomplete: 'off', spellcheck: 'false' });
+  dIn.value = toShow(isoD);
+  const tIn = withTime ? h('input', { type: 'text', class: 'dp__time', inputmode: 'numeric', placeholder: 'SS:MM', maxlength: '5', autocomplete: 'off', 'aria-label': 'Vrijeme (sati:minute)' }) : null;
+  if (tIn) tIn.value = isoT.slice(0, 5);
+  const calBtn = h('button', { type: 'button', class: 'btn btn--icon dp__btn', 'aria-label': 'Otvori kalendar', title: 'Kalendar', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }, icon('calendar'));
+  const prev = h('button', { type: 'button', class: 'cal__nav', 'aria-label': 'Prethodno' }, icon('left'));
+  const next = h('button', { type: 'button', class: 'cal__nav', 'aria-label': 'Sljedeće' }, icon('right'));
+  const title = h('button', { type: 'button', class: 'cal__title' });
+  const week = h('div', { class: 'cal__week', 'aria-hidden': 'true' }, WEEK.map((w) => h('span', { text: w })));
+  const grid = h('div', { class: 'cal__grid' });
+  const todayBtn = h('button', { type: 'button', class: 'cal__today', text: 'Danas' });
+  const pop = h('div', { class: 'cal', role: 'dialog', 'aria-label': 'Kalendar' }, h('div', { class: 'cal__head' }, prev, title, next), week, grid, todayBtn);
+  const wrap = h('div', { class: 'dp' }, h('div', { class: 'dp__row' }, dIn, tIn, calBtn), pop);
+
+  const emit = () => {
+    const dt = parseD(dIn.value);
+    const t = tIn ? parseT(tIn.value || '00:00') : null;
+    dIn.classList.toggle('is-bad', !!dIn.value.trim() && !dt);
+    if (tIn) tIn.classList.toggle('is-bad', !!tIn.value.trim() && !t);
+    if (!dIn.value.trim()) { onChange(''); return; }
+    if (!dt || (tIn && !t)) return;
+    onChange(tIn ? `${isoOf(dt)}T${t}` : isoOf(dt));
+  };
+  dIn.addEventListener('input', emit);
+  if (tIn) {
+    tIn.addEventListener('input', () => {
+      const digits = tIn.value.replace(/\D/g, '').slice(0, 4);
+      if (/^\d{3,4}$/.test(digits) && !tIn.value.includes(':')) tIn.value = `${digits.slice(0, 2)}:${digits.slice(2)}`;
+      emit();
+    });
+    tIn.addEventListener('blur', () => { const t = parseT(tIn.value); if (t) { tIn.value = t; tIn.classList.remove('is-bad'); } });
+  }
+  dIn.addEventListener('blur', () => { const dt = parseD(dIn.value); if (dt) dIn.value = toShow(isoOf(dt)); });
+
+  const today = new Date();
+  let view = 'days';
+  let y = today.getFullYear();
+  let m = today.getMonth();
+  let sel = null;
+  let off = null;
+  const cell = (text, cls, onPick, label) => h('button', { type: 'button', class: `cal__cell${cls ? ` ${cls}` : ''}`, 'aria-label': label || false, onclick: onPick }, text);
+  const focusFirst = () => { const f = $('.is-sel', grid) || $('.is-today', grid) || $('.cal__cell:not(.is-out)', grid); if (f) f.focus({ preventScroll: true }); };
+  const render = (keep) => {
+    grid.className = `cal__grid${view === 'days' ? '' : ' cal__grid--wide'}`;
+    week.hidden = view !== 'days';
+    const cells = [];
+    if (view === 'years') {
+      const start = Math.floor(y / 12) * 12;
+      title.textContent = `${start} – ${start + 11}`;
+      for (let k = start; k < start + 12; k++) cells.push(cell(String(k), [sel && sel.getFullYear() === k ? 'is-sel' : '', k === today.getFullYear() ? 'is-today' : ''].join(' ').trim(), () => { y = k; view = 'months'; render(true); }));
+    } else if (view === 'months') {
+      title.textContent = String(y);
+      MONTHS.forEach((name, k) => cells.push(cell(name.slice(0, 3), sel && sel.getFullYear() === y && sel.getMonth() === k ? 'is-sel' : '', () => { m = k; view = 'days'; render(true); }, `${name} ${y}`)));
+    } else {
+      title.textContent = `${MONTHS[m]} ${y}`;
+      const lead = (new Date(y, m, 1).getDay() + 6) % 7;
+      const count = new Date(y, m + 1, 0).getDate();
+      const total = Math.ceil((lead + count) / 7) * 7;
+      for (let k = 0; k < total; k++) {
+        const dt = new Date(y, m, k - lead + 1);
+        const cls = [dt.getMonth() !== m ? 'is-out' : '', sel && dt.toDateString() === sel.toDateString() ? 'is-sel' : '', dt.toDateString() === today.toDateString() ? 'is-today' : ''].filter(Boolean).join(' ');
+        cells.push(cell(String(dt.getDate()), cls, () => pick(dt), `${dt.getDate()}. ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`));
+      }
+    }
+    grid.replaceChildren(...cells);
+    if (keep) focusFirst();
+  };
+  const pick = (dt) => {
+    dIn.value = toShow(isoOf(dt));
+    if (tIn && !tIn.value.trim()) tIn.value = '00:00';
+    emit();
+    close(true);
+  };
+  const step = (dir) => {
+    if (view === 'years') y += dir * 12;
+    else if (view === 'months') y += dir;
+    else { m += dir; if (m < 0) { m = 11; y -= 1; } if (m > 11) { m = 0; y += 1; } }
+    render(false);
+  };
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  title.addEventListener('click', () => { view = view === 'days' ? 'months' : 'years'; render(true); });
+  todayBtn.addEventListener('click', () => pick(today));
+  const isOpen = () => pop.classList.contains('is-open');
+  const open = () => {
+    sel = parseD(dIn.value);
+    const base = sel || today;
+    y = base.getFullYear(); m = base.getMonth(); view = 'days';
+    render(false);
+    pop.classList.add('is-open');
+    calBtn.setAttribute('aria-expanded', 'true');
+    off = onOutside(wrap, close);
+    requestAnimationFrame(focusFirst);
+  };
+  function close(focus) {
+    if (!isOpen()) return;
+    pop.classList.remove('is-open');
+    calBtn.setAttribute('aria-expanded', 'false');
+    if (off) { off(); off = null; }
+    if (focus) calBtn.focus({ preventScroll: true });
+  }
+  calBtn.addEventListener('click', () => (isOpen() ? close(false) : open()));
+  wrap.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+    if (!e.target.classList.contains('cal__cell')) return;
+    const all = $$('.cal__cell', grid);
+    const i = all.indexOf(e.target);
+    const cols = view === 'days' ? 7 : 4;
+    const mv = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+    if (mv && all[i + mv]) { e.preventDefault(); all[i + mv].focus({ preventScroll: true }); }
+  });
+  return wrap;
+}
+
 /* ---------- Glavni izgled ---------- */
 function renderApp() {
   const top = h('header', { class: 'top' },
@@ -259,7 +514,7 @@ function refreshBadges() {
     const badge = $('.badge', b);
     badge.hidden = !n;
     badge.textContent = n;
-    badge.title = n ? `${n} polja nemaju upisana sva tri jezika` : '';
+    badge.dataset.tip = n ? `${n} polja nemaju upisana sva tri jezika` : '';
   });
 }
 
@@ -328,12 +583,14 @@ function renderField(def, obj, key, path) {
     case 'images': return imagesField(def, obj, key, path, id, label, help, err);
     case 'pdf': return pdfField(def, obj, key, path, id, label, help, err);
     case 'select': {
-      const prevImg = h('img', { class: 'select__ico', alt: '', src: STAT_ICON_SRC[obj[key]] || '' });
-      const control = h('select', { id, onchange: (e) => { set(e.target.value); prevImg.src = STAT_ICON_SRC[e.target.value] || ''; onTitleChange(); } },
-        def.options.map(([v, l]) => h('option', { value: v, text: l })));
-      control.value = obj[key] || def.options[0][0];
-      if (!obj[key]) obj[key] = control.value;
-      const el = row(h('div', { class: 'select' }, prevImg, control));
+      if (!def.options.some(([v]) => v === obj[key])) obj[key] = def.options[0][0];
+      const control = ddSelect({ id, options: def.options, value: obj[key], iconSrc: (v) => STAT_ICON_SRC[v] || '', onChange: (v) => { set(v); onTitleChange(); } });
+      const el = row(control);
+      row.el = el;
+      return el;
+    }
+    case 'date': case 'datetime': {
+      const el = row(datePicker({ id, value: obj[key], withTime: def.type === 'datetime', onChange: (v) => { set(v); onTitleChange(); } }));
       row.el = el;
       return el;
     }
@@ -799,7 +1056,7 @@ async function save() {
 }
 
 async function logout() {
-  if (state.dirty && !window.confirm('Imate nesačuvane izmjene. Odjaviti se ipak?')) return;
+  if (state.dirty && !(await confirmDialog('Imate nesačuvane izmjene. Odjaviti se ipak?', 'Odjavi se', 'Ostani'))) return;
   try { await api('logout', { method: 'POST', body: {} }); } catch { /* svejedno */ }
   state.dirty = false;
   location.reload();
