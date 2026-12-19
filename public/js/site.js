@@ -497,24 +497,19 @@
     } else load();
   }
 
-  /* ---------- Forme (EmailJS se učitava tek kad zatreba) ---------- */
-  let ejsPromise = null;
-  const loadEmailJS = () => {
-    if (window.emailjs) return Promise.resolve(window.emailjs);
-    if (!ejsPromise) {
-      ejsPromise = new Promise((resolve, reject) => {
-        const s = d.createElement('script');
-        s.src = '/js/vendor/emailjs.min.js';
-        s.async = true;
-        s.onload = () => (window.emailjs ? resolve(window.emailjs) : reject(new Error('emailjs')));
-        s.onerror = () => { ejsPromise = null; reject(new Error('emailjs')); };
-        d.head.appendChild(s);
-      });
-    }
-    return ejsPromise;
-  };
-  const ejs = data.ejs || {};
-  const send = (params, id) => loadEmailJS().then((emailjs) => emailjs.send(ejs.service, ejs.template, params, { publicKey: ejs.key, limitRate: { id, throttle: 10000 } }));
+  /* ---------- Forme: šalju se našoj funkciji /api/posalji (mail klubu preko SMTP-a) ---------- */
+  const send = (body) => fetch('/api/posalji', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }).then(async (r) => {
+    if (r.ok) return;
+    const j = await r.json().catch(() => ({}));
+    const err = new Error(j.error || `HTTP ${r.status}`);
+    err.status = r.status;
+    err.field = j.field;
+    throw err;
+  });
 
   const msgTimers = new WeakMap();
   const say = (el, text, ok) => {
@@ -525,18 +520,165 @@
     msgTimers.set(el, setTimeout(() => { el.textContent = ''; el.className = 'form__msg'; }, 7000));
     if (animate) gsap.fromTo(el, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.35 });
   };
-  const sendError = (err) => (err && /limit|throttle|429/i.test(String(err.text || err.message || err.status)) ? M.slow : M.error);
+  const sendError = (err) => (err && err.status === 429 ? M.slow : M.error);
   const busy = (btn, on2, label) => {
     btn.setAttribute('aria-busy', String(on2));
     btn.textContent = on2 ? M.sending : label;
   };
+
+  /* ---------- Kalendar za datum rođenja (vlastiti, u stilu sajta) ----------
+     Godina → mjesec → dan; datum se i dalje može upisati rukom (DD/MM/GGGG). */
+  $$('.field--date').forEach((wrap) => {
+    const input = $('input', wrap);
+    const btn = $('.field__cal', wrap);
+    let T = {};
+    try { T = JSON.parse(wrap.dataset.cal || '{}'); } catch (_) { /* zadani tekstovi */ }
+    const months = T.months || ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
+    const days = T.days || ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+    const pad = (n) => String(n).padStart(2, '0');
+    const today = new Date();
+    const TY = today.getFullYear();
+    const MIN_Y = 1920;
+    const el = (tag, cls, attrs = {}) => { const e = d.createElement(tag); if (cls) e.className = cls; Object.entries(attrs).forEach(([k, v]) => { if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }); return e; };
+    const ICO = (dir) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    const pop = el('div', 'cal', { role: 'dialog', 'aria-modal': 'false', 'aria-label': T.open || '' });
+    const prev = el('button', 'cal__nav', { type: 'button', 'aria-label': T.prev || '‹' });
+    const next = el('button', 'cal__nav', { type: 'button', 'aria-label': T.next || '›' });
+    prev.innerHTML = ICO(-1);
+    next.innerHTML = ICO(1);
+    const title = el('button', 'cal__title', { type: 'button', 'aria-live': 'polite' });
+    const week = el('div', 'cal__week', { 'aria-hidden': 'true' });
+    days.forEach((x) => week.appendChild(el('span', '', { text: x })));
+    const grid = el('div', 'cal__grid');
+    pop.append(el('div', 'cal__head'), week, grid);
+    pop.firstChild.append(prev, title, next);
+    wrap.appendChild(pop);
+
+    let view = 'years';
+    let y = TY - 15;
+    let m = 0;
+    let sel = null; // { y, m, d } iz polja
+
+    const parse = () => {
+      const r = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(input.value.trim());
+      if (!r) return null;
+      const dt = new Date(+r[3], +r[2] - 1, +r[1]);
+      return dt.getDate() === +r[1] && dt.getMonth() === +r[2] - 1 ? { y: +r[3], m: +r[2] - 1, d: +r[1] } : null;
+    };
+    const cell = (text, cls, disabled, onPick, label) => {
+      const b = el('button', `cal__cell${cls ? ` ${cls}` : ''}`, { type: 'button', text });
+      if (label) b.setAttribute('aria-label', label);
+      if (disabled) b.disabled = true;
+      else b.addEventListener('click', onPick);
+      return b;
+    };
+    const focusFirst = () => { const f = $('.is-sel:not(:disabled)', grid) || $('.cal__cell:not(:disabled)', grid); if (f) f.focus({ preventScroll: true }); };
+
+    const render = (keepFocus) => {
+      grid.replaceChildren();
+      grid.className = `cal__grid${view === 'days' ? '' : ' cal__grid--wide'}`;
+      week.hidden = view !== 'days';
+      if (view === 'years') {
+        const start = Math.floor((y - MIN_Y) / 12) * 12 + MIN_Y;
+        title.textContent = `${start} – ${Math.min(start + 11, TY)}`;
+        title.disabled = true;
+        title.removeAttribute('aria-label');
+        prev.disabled = start <= MIN_Y;
+        next.disabled = start + 12 > TY;
+        for (let k = start; k < start + 12; k++) {
+          grid.appendChild(cell(String(k), sel && sel.y === k ? 'is-sel' : '', k > TY, () => { y = k; view = 'months'; render(true); }));
+        }
+      } else if (view === 'months') {
+        title.textContent = String(y);
+        title.disabled = false;
+        title.setAttribute('aria-label', T.year || String(y));
+        prev.disabled = y <= MIN_Y;
+        next.disabled = y >= TY;
+        months.forEach((name, k) => {
+          const future = y > TY || (y === TY && k > today.getMonth());
+          grid.appendChild(cell(name.slice(0, 3), sel && sel.y === y && sel.m === k ? 'is-sel' : '', future, () => { m = k; view = 'days'; render(true); }, `${name} ${y}`));
+        });
+      } else {
+        title.textContent = `${months[m]} ${y}`;
+        title.disabled = false;
+        title.setAttribute('aria-label', T.month || `${months[m]} ${y}`);
+        prev.disabled = y <= MIN_Y && m === 0;
+        next.disabled = y > TY || (y === TY && m >= today.getMonth());
+        const first = new Date(y, m, 1);
+        const lead = (first.getDay() + 6) % 7; // sedmica počinje ponedjeljkom
+        const count = new Date(y, m + 1, 0).getDate();
+        const prevCount = new Date(y, m, 0).getDate();
+        const total = Math.ceil((lead + count) / 7) * 7; // bez praznog reda na kraju
+        for (let k = 0; k < total; k++) {
+          const dayN = k - lead + 1;
+          let dt; let out = '';
+          if (dayN < 1) { dt = new Date(y, m - 1, prevCount + dayN); out = 'is-out'; }
+          else if (dayN > count) { dt = new Date(y, m + 1, dayN - count); out = 'is-out'; }
+          else dt = new Date(y, m, dayN);
+          const isSel = sel && sel.y === dt.getFullYear() && sel.m === dt.getMonth() && sel.d === dt.getDate();
+          const isToday = dt.toDateString() === today.toDateString();
+          const cls = [out, isSel ? 'is-sel' : '', isToday ? 'is-today' : ''].filter(Boolean).join(' ');
+          grid.appendChild(cell(String(dt.getDate()), cls, dt > today || dt.getFullYear() < MIN_Y, () => pick(dt), `${dt.getDate()}. ${months[dt.getMonth()]} ${dt.getFullYear()}`));
+        }
+      }
+      if (keepFocus) focusFirst();
+    };
+
+    const pick = (dt) => {
+      input.value = `${pad(dt.getDate())}/${pad(dt.getMonth() + 1)}/${dt.getFullYear()}`;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      close(true);
+    };
+    const step = (dir) => {
+      if (view === 'years') y += dir * 12;
+      else if (view === 'months') y += dir;
+      else { m += dir; if (m < 0) { m = 11; y -= 1; } if (m > 11) { m = 0; y += 1; } }
+      y = Math.max(MIN_Y, Math.min(TY, y));
+      render(false);
+    };
+    on(prev, 'click', () => step(-1));
+    on(next, 'click', () => step(1));
+    on(title, 'click', () => { view = view === 'days' ? 'months' : 'years'; render(true); });
+
+    const isOpen = () => pop.classList.contains('is-open');
+    function open() {
+      sel = parse();
+      if (sel) { y = sel.y; m = sel.m; view = 'days'; } else { view = 'years'; y = TY - 15; }
+      render(false);
+      pop.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(focusFirst);
+    }
+    function close(focusBtn) {
+      if (!isOpen()) return;
+      pop.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (focusBtn) btn.focus({ preventScroll: true });
+    }
+    on(btn, 'click', (e) => { e.preventDefault(); if (isOpen()) close(false); else open(); });
+    on(d, 'pointerdown', (e) => { if (isOpen() && !wrap.contains(e.target)) close(false); });
+    on(wrap, 'keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); return; }
+      // Strelice pomjeraju fokus po mreži (dani: 7 kolona, godine i mjeseci: 3).
+      if (!isOpen() || !pop.contains(d.activeElement) || !d.activeElement.classList.contains('cal__cell')) return;
+      const cols = view === 'days' ? 7 : 3;
+      const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
+      if (!move) return;
+      e.preventDefault();
+      const cells = $$('.cal__cell', grid);
+      let i = cells.indexOf(d.activeElement) + move;
+      while (cells[i] && cells[i].disabled) i += Math.sign(move);
+      if (cells[i]) cells[i].focus();
+    });
+    on(pop, 'focusout', (e) => { if (isOpen() && e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false); });
+  });
 
   const join = $('#join-form');
   if (join) {
     const f = join.elements;
     const msg = $('.form__msg', join);
     const btn = $('button[type="submit"]', join);
-    ['focusin', 'pointerenter'].forEach((ev) => on(join, ev, () => { loadEmailJS().catch(() => {}); }, { once: true }));
     on(f.name, 'input', () => { const v = f.name.value.replace(/\d/g, ''); if (v !== f.name.value) f.name.value = v; });
     on(f.birth, 'input', (e) => {
       if (e.inputType && e.inputType.startsWith('delete')) return;
@@ -578,14 +720,7 @@
       const label = btn.textContent;
       if (f.website && f.website.value) { join.reset(); return say(msg, M.sent, true); }
       busy(btn, true, label);
-      send({
-        from_name: name,
-        from_email: email,
-        number: phone,
-        date: `${m[1]}.${m[2]}.${m[3]}`,
-        message,
-        question: '',
-      }, 'join').then(() => {
+      send({ kind: 'join', name, email, phone, birth, message, website: f.website ? f.website.value : '' }).then(() => {
         join.reset();
         say(msg, M.sent, true);
       }).catch((err) => say(msg, sendError(err), false)).finally(() => busy(btn, false, label));
@@ -597,7 +732,6 @@
     const input = ask.elements.question;
     const msg = $('.form__msg', ask);
     const btn = $('button[type="submit"]', ask);
-    on(ask, 'focusin', () => { loadEmailJS().catch(() => {}); }, { once: true });
     on(input, 'input', () => input.closest('.ask__field').classList.remove('is-invalid'));
     on(ask, 'submit', (e) => {
       e.preventDefault();
@@ -607,7 +741,7 @@
       const label = btn.textContent;
       if (ask.elements.website && ask.elements.website.value) { ask.reset(); return say(msg, M.askSent, true); }
       busy(btn, true, label);
-      send({ from_name: 'N/A', from_email: 'N/A', number: 'N/A', date: 'N/A', message: 'N/A', question }, 'ask')
+      send({ kind: 'ask', question, website: ask.elements.website ? ask.elements.website.value : '' })
         .then(() => { ask.reset(); say(msg, M.askSent, true); })
         .catch((err) => say(msg, sendError(err), false))
         .finally(() => busy(btn, false, label));

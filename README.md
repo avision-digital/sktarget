@@ -4,7 +4,7 @@ Sajt kluba SK Target Travnik, na tri jezika (bosanski, engleski, njemački), s a
 
 - Statički sajt bez paketa: HTML se pravi iz `content/site.json` skriptom `scripts/build.mjs` (samo Node, bez `npm install`).
 - Animacije: GSAP, ScrollTrigger i SplitText, lokalno u `public/js/vendor/`.
-- Forme (Učlani se, Pitanje) šalju preko EmailJS-a, isti nalog kao na starom sajtu.
+- Forme (Učlani se, Pitanje) šalju mail klubu preko naše Vercel funkcije `/api/posalji` (SMTP, bez vanjskih servisa). Datum rođenja ima vlastiti kalendar (godina → mjesec → dan), a može se i upisati rukom.
 - Admin panel je na `/admin`. Sadržaj se čuva kao commit u ovaj GitHub repo, a Vercel tada sam objavi novu verziju.
 
 ## Vercel
@@ -17,12 +17,24 @@ U Vercelu, **Settings → Environment Variables**, dodati (za Production):
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | da | Lozinka za admin panel, najmanje 10 znakova. |
 | `GITHUB_TOKEN` | da | GitHub token kojim admin čuva izmjene u repo (vidi ispod). |
+| `SMTP_USER` | da, za forme | Gmail adresa s koje forme šalju mail (npr. email kluba). |
+| `SMTP_PASS` | da, za forme | Google **lozinka za aplikaciju** za taj nalog (vidi ispod), ne obična lozinka. |
+| `MAIL_TO` | ne | Kome stižu prijave i pitanja. Zadano: ista adresa kao `SMTP_USER`. |
 | `SESSION_SECRET` | ne | Dug nasumičan tekst za potpis prijave. Ako ga nema, izvodi se iz lozinke i tokena. |
 | `SITE_URL` | ne | Glavna adresa sajta, npr. `https://ssktarget.ba`. Koristi se za canonical, hreflang i sitemap. Bez nje se uzima Vercelova produkcijska adresa. |
 | `GITHUB_REPO` | ne | Zadano `avision-digital/sktarget`. |
 | `GITHUB_BRANCH` | ne | Zadano `main`. |
 
 Nakon dodavanja varijabli treba pokrenuti novi deploy (Deployments → zadnji deploy → Redeploy).
+
+### Mail za forme (SMTP_USER i SMTP_PASS)
+
+1. Na Google nalogu kluba uključite **2-Step Verification** (myaccount.google.com → Security).
+2. Otvorite https://myaccount.google.com/apppasswords, upišite naziv (npr. "Sajt") i kliknite Create.
+3. Dobijenu lozinku od 16 slova upišite u Vercel kao `SMTP_PASS`, a adresu tog naloga kao `SMTP_USER`. Zatim Redeploy.
+4. Provjera bez slanja maila: https://sktarget.vercel.app/api/posalji?provjera=1 (treba pisati "prijava uspjela").
+
+Mail stiže na `MAIL_TO` (ako ga nema, na `SMTP_USER`); kod prijave za učlanjenje "Odgovori" ide direktno osobi koja se prijavila. Najviše 5 slanja u 10 minuta s iste adrese (zaštita od spama), plus skriveno polje-mamac za botove.
 
 ### GitHub token
 
@@ -45,7 +57,7 @@ Adresa: `/admin`. Prijava lozinkom iz `ADMIN_PASSWORD`.
 - Ispod svakog tekstualnog polja su dugmad BOS / ENG / DEU za jezik tog polja (upisani jezik je zelen, trenutni žut). Izmjene se ne mogu sačuvati dok tekst nije upisan na sva tri jezika; brojač pored sekcije pokazuje koliko polja nije prevedeno.
 - Slike se same smanje i pretvore u WebP prije slanja. Galerija prima više slika odjednom (i povlačenjem mišem).
 - Bilten (PDF) se dodaje u sekciji Postavke. Dok ga nema, u footeru piše "Uskoro".
-- Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst i dodatne fotografije koje se u članku listaju strelicama). Nova objava koja još nije sačuvana može se ukloniti dugmetom „Otkaži” (u zaglavlju stavke ili „Otkaži dodavanje objave” na dnu); to važi i za ostale liste. Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
+- Vijesti: svaka vijest ima svoj članak (naslovna slika, naslov, tekst i dodatne fotografije koje se u članku listaju strelicama). Vijesti može biti najviše 15: kad dodate 16., najstarija (po datumu) se sama ukloni, a „Otkaži” je vraća dok ne sačuvate. Fotografije se brišu odmah, bez potvrde. Nova objava koja još nije sačuvana može se ukloniti dugmetom „Otkaži” (u zaglavlju stavke ili „Otkaži dodavanje objave” na dnu); to važi i za ostale liste. Dugme s okom u listi vijesti otvara pregled članka. Adresa članka se napravi sama iz naslova kad se sačuva; poslije objave je ne treba mijenjati.
 - Datum Travnik Kupa je u sekciji Postavke; odbrojavanje se samo prebaci na sljedeću godinu tri dana nakon kupa.
 - "Pregled" otvara sajt s neobjavljenim izmjenama u novom tabu.
 - "Sačuvaj" (ili Ctrl+S) pravi commit u repo; nova verzija sajta je online za otprilike minutu.

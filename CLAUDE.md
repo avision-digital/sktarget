@@ -19,6 +19,12 @@
   `prefers-reduced-motion: no-preference`; sajt mora raditi i bez JS-a.
 - Lokalno: `ADMIN_PASSWORD=... node scripts/dev.mjs` (bez `GITHUB_TOKEN` u okruženju admin
   piše u lokalne fajlove).
+- Forme: `api/posalji.js` (+ `lib/server/mail.mjs`, SMTP bez paketa) šalje mail klubu; Vercel
+  varijable SMTP_USER i SMTP_PASS (Gmail lozinka za aplikaciju), neobavezno MAIL_TO. Provjera bez
+  slanja: `/api/posalji?provjera=1`. EmailJS se više ne koristi (ni u CSP-u). Datum rođenja ima
+  vlastiti kalendar (`.field--date`, site.js): godina → mjesec → dan, budući datumi zaključani.
+- Admin: najviše 15 vijesti (schema `autoDrop: 'date'`): 16. uklanja najstariju, "Otkaži" je vraća;
+  fotografije se brišu bez "Sigurno?" (stavke liste i dalje traže potvrdu).
 - Vijesti: svaka ima svoj članak na tri jezika (`/vijesti/<adresa>`, `/english/news/<adresa>`,
   `/german/news/<adresa>`), s tekstom i fotografijama iz admina. Adresa (slug) se pravi iz
   naslova pri čuvanju i poslije se ne mijenja. Članak je širine stranice; naslovna i dodatne

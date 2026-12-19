@@ -414,7 +414,7 @@ function imagesField(def, obj, key, path, id, label, help, err) {
       h('div', { class: 'tile__tools' },
         h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': `Pomjeri fotografiju ${i + 1} lijevo`, disabled: i === 0, onclick: () => { move(list, i, -1); markDirty(); paint(); } }, icon('left')),
         h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': `Pomjeri fotografiju ${i + 1} desno`, disabled: i === list.length - 1, onclick: () => { move(list, i, 1); markDirty(); paint(); } }, icon('right')),
-        confirmButton(`Obriši fotografiju ${i + 1}`, () => { list.splice(i, 1); markDirty(); paint(); })))));
+        deleteButton(`Obriši fotografiju ${i + 1}`, () => { list.splice(i, 1); markDirty(); paint(); })))));
     addLabel.hidden = !!def.max && list.length >= def.max;
     status.textContent = list.length ? `${list.length} / ${def.max}` : 'Još nema fotografija.';
   };
@@ -573,10 +573,23 @@ function renderList(f, arr, key) {
     const bar = h('div', { class: 'list__bar' },
       h('span', { class: 'list__count', text: `${list.length} ${plural(list.length)}${f.max ? ` (najviše ${f.max})` : ''}` }),
       h('button', {
-        type: 'button', class: 'btn btn--gold btn--small', disabled: f.max && list.length >= f.max,
+        type: 'button', class: 'btn btn--gold btn--small', disabled: !!f.max && list.length >= f.max && !f.autoDrop,
         onclick: () => {
           const it = emptyItem(f.item);
-          state.fresh.set(it, { wasDirty: state.dirty, before: JSON.stringify(state.content) });
+          const fresh = { wasDirty: state.dirty, before: JSON.stringify(state.content), dropped: null, droppedAt: -1 };
+          // Puna lista (npr. 15 vijesti): najstarija (po datumu) se sama ukloni; "Otkaži" je vraća.
+          if (f.max && list.length >= f.max) {
+            if (!f.autoDrop) return;
+            const by = f.autoDrop;
+            const oldest = list.reduce((a, b) => (String(b[by] || '') < String(a[by] || '') ? b : a));
+            fresh.droppedAt = list.indexOf(oldest);
+            fresh.dropped = oldest;
+            list.splice(fresh.droppedAt, 1);
+            state.open.delete(idOf(oldest));
+            const name = (f.itemLabel && (f.itemLabel(oldest, 'bs') || '')) || '';
+            toast(`Može biti najviše ${f.max}, pa je najstarija uklonjena${name ? `: „${name.slice(0, 70)}”` : ''}. „Otkaži” je vraća.`, 'warn', 9000);
+          }
+          state.fresh.set(it, fresh);
           if (f.newFirst) list.unshift(it); else list.push(it);
           state.open.add(idOf(it));
           markDirty();
@@ -605,6 +618,7 @@ function renderList(f, arr, key) {
         const at = list.indexOf(it);
         if (at < 0) return;
         list.splice(at, 1);
+        if (fresh.dropped) list.splice(Math.min(fresh.droppedAt, list.length), 0, fresh.dropped);
         state.open.delete(id);
         state.fresh.delete(it);
         if (!fresh.wasDirty && JSON.stringify(state.content) === fresh.before) {
@@ -643,7 +657,12 @@ function renderList(f, arr, key) {
 const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'stavka' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'stavke' : 'stavki');
 function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
 
-// Dugme za brisanje traži drugi klik ("Sigurno?") umjesto skočnog prozora.
+// Brisanje slike: odmah, bez potvrde.
+function deleteButton(label, action) {
+  return h('button', { type: 'button', class: 'btn btn--icon btn--danger btn--small', 'aria-label': label, title: label, onclick: action }, icon('trash'));
+}
+
+// Dugme za brisanje stavke traži drugi klik ("Sigurno?") umjesto skočnog prozora.
 function confirmButton(label, action, small = true) {
   let armed = false;
   let timer;
@@ -699,7 +718,7 @@ function renderGallery(f, arr, key) {
       h('div', { class: 'tile__tools' },
         h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': `Pomjeri sliku ${i + 1} lijevo`, disabled: i === 0, onclick: () => { move(list, i, -1); markDirty(); paint(); } }, icon('left')),
         h('button', { type: 'button', class: 'btn btn--icon btn--small', 'aria-label': `Pomjeri sliku ${i + 1} desno`, disabled: i === list.length - 1, onclick: () => { move(list, i, 1); markDirty(); paint(); } }, icon('right')),
-        confirmButton(`Obriši sliku ${i + 1}`, () => { list.splice(i, 1); markDirty(); paint(); })))));
+        deleteButton(`Obriši sliku ${i + 1}`, () => { list.splice(i, 1); markDirty(); paint(); })))));
     count.textContent = `${list.length} slika${f.max ? ` (najviše ${f.max})` : ''}. Slike sa tamnijim okvirom vide se tek nakon "Prikaži više".`;
   }
   const count = h('p', { class: 'list__count' });
