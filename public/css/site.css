@@ -322,7 +322,6 @@ body::after {
   opacity: 0; scale: 0.85;
   transition: transform 0.65s var(--ease), width 0.65s var(--ease), opacity 0.45s, scale 0.45s var(--ease);
 }
-.nav__ind::after { content: ""; position: absolute; left: 50%; bottom: 0.2rem; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--gold); }
 .nav__ind.is-on { opacity: 1; scale: 1; }
 .nav__ind.no-move { transition: opacity 0.45s, scale 0.45s var(--ease); }
 .nav__links { position: relative; z-index: 1; }
@@ -559,6 +558,13 @@ body::after {
 .about__desc { margin-top: 1.75rem; max-width: 38rem; color: var(--soft); font-size: clamp(1rem, 1.15vw, 1.1rem); line-height: 1.8; }
 .about__desc p + p { margin-top: 1rem; }
 .about__text > .btn { margin-top: 2.25rem; }
+/* Telefon i tablet: slike zauzimaju cijelu širinu sadržaja kao i ostale sekcije
+   (tamni okvir druge slike je sjena izvan slike, pa je ne sužava). */
+@media (max-width: 999.98px) {
+  .about__media { width: min(36rem, 100%); }
+  .about__img--1 { width: 68%; }
+  .about__img--2 { width: 55%; border: 0; box-shadow: 0 0 0 0.4rem var(--bg), var(--shadow); }
+}
 @media (min-width: 1000px) {
   .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
   .about__media { margin-left: 0; }

@@ -41,7 +41,7 @@
   ekrana se odmah prikažu. Galerija se slaže u pune redove bez praznih mjesta; sponzori su u boji
   i sami klize (ispod miša sporije), mogu se ručno pomjerati (prevlačenje mišem sa zamahom, prst,
   točkić) i odmah nastave; Google mapa je bez filtera. Velika dugmad su magnetna (ne dugme u
-  navu). U navu zlatna kapsula s tačkom glatko klizi do linka aktivne sekcije (`.nav__ind`).
+  navu). U navu zlatna kapsula (bez tačke ispod linka) glatko klizi do linka aktivne sekcije (`.nav__ind`).
 - Kursor (samo miš) je meta: krug, četiri kraka koji vire iz kruga i popunjena tačka u sredini;
   sistemski kursor je sakriven osim u poljima za tekst; iznad trake za skrolanje (i dok se vuče)
   meta nestane, a kad se miš vrati, blago se pojavi. Žuta dugmad na hover postaju tamnosiva.
@@ -52,6 +52,8 @@
   Kup traje jedan dan (site.js `LIVE = DAY`): tog dana je slavlje, zatim odbrojavanje do iduće godine.
 - Hero na telefonu (do 600px): naslov clamp(2.9rem, 12.8vw, 4.5rem) uz `fitLines` (dva reda),
   dugmad 15.5rem široka i 3.1rem visoka.
+- O klubu do 1000px: slike zauzimaju cijelu širinu sadržaja (druga slika ima tamni okvir kao
+  `box-shadow`, ne `border`, da se ne suzi).
 - Česta pitanja (od 1000px): lijeva strana je iste visine kao lista pitanja, kartica
   "Postavite nam pitanje" stoji na dnu.
 - Kontakt: email i telefoni lijevo, mapa desno, ispod tanka kartica cijelom širinom
