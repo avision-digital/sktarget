@@ -34,7 +34,11 @@ Nakon dodavanja varijabli treba pokrenuti novi deploy (Deployments → zadnji de
 3. Dobijenu lozinku od 16 slova upišite u Vercel kao `SMTP_PASS`, a adresu tog naloga kao `SMTP_USER`. Zatim Redeploy.
 4. Provjera bez slanja maila: https://sktarget.vercel.app/api/posalji?provjera=1 (treba pisati "prijava uspjela").
 
-Mail stiže na `MAIL_TO` (ako ga nema, na `SMTP_USER`); kod prijave za učlanjenje "Odgovori" ide direktno osobi koja se prijavila. Najviše 5 slanja u 10 minuta s iste adrese (zaštita od spama), plus skriveno polje-mamac za botove.
+Mail stiže na `MAIL_TO` (ako ga nema, na `SMTP_USER`); kod prijave za učlanjenje "Odgovori" ide direktno osobi koja se prijavila. Zaštita od botova (bez vanjskih servisa i bez "klikni slike" provjere):
+- Server izda potpisan izazov, a browser u pozadini (dok osoba popunjava formu) izračuna mali zadatak (proof-of-work). Bot koji šalje direktno na `/api/posalji` bez toga biva odbijen.
+- Slanje prije 3 sekunde od početka popunjavanja se odbija (čovjek ne popuni formu tako brzo); svaki izazov vrijedi za jedno slanje i najviše 2 sata.
+- Skriveno polje-mamac i filter za linkove (link u imenu ili telefonu, ili više od jednog linka u poruci): takav upit tiho "uspije", ali mail se ne šalje.
+- Najviše 5 slanja u 10 minuta s iste adrese.
 
 ### GitHub token
 

@@ -1,10 +1,12 @@
 // Forme sa sajta (prijava za učlanjenje i pitanje) šalju mail klubu preko SMTP-a.
 // POST /api/posalji  { kind: 'join' | 'ask', ... }
 // GET  /api/posalji?provjera=1  provjeri postavke (prijava na SMTP) bez slanja maila.
+// GET  /api/posalji?izazov=1    izazov za zaštitu od botova (vidi ispod).
 // Vercel Environment Variables: SMTP_USER (Gmail adresa kluba), SMTP_PASS (lozinka za aplikaciju);
 // neobavezno MAIL_TO (kome ide mail; zadano je SMTP_USER), SMTP_HOST, SMTP_PORT.
 import { handler, method, send, readJson, checkOrigin, clientIp, HttpError } from '../lib/server/http.mjs';
 import { smtpConfig, smtpSend, buildMail } from '../lib/server/mail.mjs';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const EMAIL_RE = /^[^\s@<>"(),;:\\[\]]{1,64}@[^\s@<>"(),;:\\[\]]+\.[^\s@<>"(),;:\\[\]]{2,}$/;
 const clean = (v, max) => String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max);
@@ -19,6 +21,63 @@ function limited(ip) {
   hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
   return list.length > 5;
+}
+
+/* ---------- Zaštita od botova (bez vanjskih servisa) ----------
+   1. Server izda potpisan izazov (vrijeme + slučajni dio + HMAC potpis).
+   2. Browser nađe broj n tako da SHA-256("izazov:n") počinje s DIFF nula-bitova
+      (oko pola sekunde u pozadini dok osoba popunjava formu; botu svako slanje košta).
+   3. Server provjeri potpis, da je od izdavanja prošlo bar MIN_MS (čovjek ne popuni formu
+      za 3 sekunde), da izazov nije stariji od MAX_MS i da nije već iskorišten.
+   Uz to: polje-mamac, filter za linkove i ograničenje broja slanja po IP adresi. */
+const DIFF = 14;
+const MIN_MS = 3000;
+const MAX_MS = 2 * 3600 * 1000;
+const b64url = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+let localSecret = null;
+function formSecret() {
+  const e = process.env;
+  if (e.FORM_SECRET || e.SESSION_SECRET) return e.FORM_SECRET || e.SESSION_SECRET;
+  const base = `${e.ADMIN_PASSWORD || ''}|${e.SMTP_PASS || ''}|${e.GITHUB_TOKEN || ''}`;
+  if (base !== '||') return createHash('sha256').update(`ssk-form|${base}`).digest('hex');
+  return (localSecret ||= randomBytes(32).toString('hex')); // samo lokalno, bez ijedne tajne
+}
+const signPart = (payload) => b64url(createHmac('sha256', formSecret()).update(`form|${payload}`).digest()).slice(0, 22);
+function issueChallenge() {
+  const payload = `${Date.now().toString(36)}.${b64url(randomBytes(9))}`;
+  return `${payload}.${signPart(payload)}`;
+}
+const zeroBits = (buf) => { let n = 0; for (const byte of buf) { if (byte === 0) { n += 8; continue; } n += Math.clz32(byte) - 24; break; } return n; };
+const used = new Map();
+function checkChallenge(c, n) {
+  const parts = typeof c === 'string' && c.length < 80 ? c.split('.') : [];
+  if (parts.length !== 3 || !/^\d{1,12}$/.test(String(n))) return 'neispravna';
+  const [ts, rnd, sig] = parts;
+  const want = Buffer.from(signPart(`${ts}.${rnd}`));
+  const got = Buffer.from(sig);
+  if (got.length !== want.length || !timingSafeEqual(got, want)) return 'neispravna';
+  const age = Date.now() - parseInt(ts, 36);
+  if (!(age >= MIN_MS)) return 'prebrzo';
+  if (age > MAX_MS) return 'istekla';
+  if (zeroBits(createHash('sha256').update(`${c}:${n}`).digest()) < DIFF) return 'neispravna';
+  if (used.has(c)) return 'iskorištena';
+  const now = Date.now();
+  if (used.size > 5000) for (const [k, t] of used) if (now - t > MAX_MS) used.delete(k);
+  used.set(c, now);
+  return '';
+}
+// Linkovi su najčešći znak spama: u imenu, telefonu ili datumu ih nema, a u poruci najviše jedan.
+const LINK_RE = /(https?:\/\/|www\.|\[url|<a\s|\b[a-z0-9-]{2,}\.(?:com|net|org|info|xyz|top|ru|cn|io|biz|site|online|shop|click|link)\b)/gi;
+const links = (s) => (String(s).match(LINK_RE) || []).length;
+
+const challengeHits = new Map();
+function challengeLimited(ip) {
+  const now = Date.now();
+  const list = (challengeHits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  list.push(now);
+  challengeHits.set(ip, list);
+  if (challengeHits.size > 5000) challengeHits.clear();
+  return list.length > 40;
 }
 
 function birthOk(s) {
@@ -52,6 +111,10 @@ export default handler(async (req, res) => {
   method(req, 'GET', 'POST');
   if (req.method === 'GET') {
     const q = new URL(req.url, 'http://x').searchParams;
+    if (q.has('izazov')) {
+      if (challengeLimited(clientIp(req) || 'x')) throw new HttpError(429, 'Previše zahtjeva. Pokušajte ponovo za nekoliko minuta.');
+      return send(res, 200, { c: issueChallenge(), d: DIFF, min: MIN_MS });
+    }
     if (!q.has('provjera')) throw new HttpError(405, 'Metoda nije dozvoljena.');
     return send(res, 200, await diagnose());
   }
@@ -63,12 +126,14 @@ export default handler(async (req, res) => {
   if (!kind) throw new HttpError(400, 'Neispravan zahtjev.');
 
   let mail;
+  let spam = false;
   if (kind === 'join') {
     const f = { name: one(b.name, 80), email: one(b.email, 120), phone: one(b.phone, 25), birth: one(b.birth, 10), message: clean(b.message, 1500) };
     if (!f.name || !f.email || !f.phone || !f.birth) throw new HttpError(400, 'Popunite sva obavezna polja.', { body: { field: 'required' } });
     if (!EMAIL_RE.test(f.email)) throw new HttpError(400, 'Neispravan email.', { body: { field: 'email' } });
     if (!/^\+?\d{6,20}$/.test(f.phone.replace(/[\s\-/().]/g, ''))) throw new HttpError(400, 'Neispravan broj telefona.', { body: { field: 'phone' } });
     if (!birthOk(f.birth)) throw new HttpError(400, 'Neispravan datum rođenja.', { body: { field: 'birth' } });
+    spam = links(`${f.name} ${f.phone}`) > 0 || links(f.message) > 1;
     mail = {
       subject: `Nova prijava za učlanjenje: ${f.name}`,
       title: 'Nova prijava za učlanjenje (sajt)',
@@ -79,6 +144,7 @@ export default handler(async (req, res) => {
   } else {
     const question = clean(b.question, 600);
     if (!question) throw new HttpError(400, 'Upišite pitanje.', { body: { field: 'required' } });
+    spam = links(question) > 1;
     mail = {
       subject: 'Novo pitanje sa sajta',
       title: 'Novo pitanje sa sajta (Česta pitanja)',
@@ -87,6 +153,11 @@ export default handler(async (req, res) => {
     };
   }
 
+  // Provjera izazova tek poslije provjere polja, da greška u polju ne potroši izazov.
+  const bad = checkChallenge(b.c, b.n);
+  if (bad) throw new HttpError(400, `Provjera nije uspjela (${bad}).`, { body: { field: 'check', reason: bad } });
+  // Spam s linkovima: tiho "uspije", da bot ne nauči šta je odbijeno.
+  if (spam) return send(res, 200, { ok: true });
   if (limited(clientIp(req) || 'x')) throw new HttpError(429, 'Previše slanja. Pokušajte ponovo za nekoliko minuta.');
   const cfg = smtpConfig();
   const to = process.env.MAIL_TO || cfg.user;

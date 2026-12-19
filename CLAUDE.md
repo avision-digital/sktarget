@@ -23,6 +23,11 @@
   varijable SMTP_USER i SMTP_PASS (Gmail lozinka za aplikaciju), neobavezno MAIL_TO. Provjera bez
   slanja: `/api/posalji?provjera=1`. EmailJS se više ne koristi (ni u CSP-u). Datum rođenja ima
   vlastiti kalendar (`.field--date`, site.js): godina → mjesec → dan, budući datumi zaključani.
+- Zaštita formi od botova (api/posalji.js + site.js `proofFor`/`send`): `GET ?izazov=1` daje
+  HMAC-potpisan izazov (ključ FORM_SECRET, SESSION_SECRET ili izveden iz postojećih tajni),
+  browser nađe n da SHA-256("c:n") ima 14 nula-bitova i šalje `c` i `n`; server traži bar 3 s
+  od izdavanja, najviše 2 h, jednokratno (provjera tek poslije polja). Uz to polje-mamac
+  `website`, filter linkova (tiho "uspije") i 5 slanja / 10 min po IP-u. Bez vanjskih servisa.
 - Admin: najviše 15 vijesti (schema `autoDrop: 'date'`): 16. uklanja najstariju, "Otkaži" je vraća;
   fotografije se brišu bez "Sigurno?" (stavke liste i dalje traže potvrdu).
 - Nigdje nema browserovih kontrola: u adminu padajući meni ide kroz `ddSelect`, datum i datum s

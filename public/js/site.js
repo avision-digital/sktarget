@@ -498,18 +498,55 @@
   }
 
   /* ---------- Forme: šalju se našoj funkciji /api/posalji (mail klubu preko SMTP-a) ---------- */
-  const send = (body) => fetch('/api/posalji', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  }).then(async (r) => {
-    if (r.ok) return;
+  /* Zaštita od botova: server izda izazov, browser u pozadini nađe broj n tako da
+     SHA-256("izazov:n") počinje s d nula-bitova. Počinje čim osoba uđe u formu. */
+  const proofs = new WeakMap();
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const solve = async () => {
+    const r = await fetch('/api/posalji?izazov=1', { cache: 'no-store' });
+    if (!r.ok) { const e = new Error(`HTTP ${r.status}`); e.status = r.status; throw e; }
+    const { c, d, min } = await r.json();
+    const at = Date.now();
+    const enc = new TextEncoder();
+    const ok = (buf) => { const a = new Uint8Array(buf); let bits = d; for (let i = 0; bits > 0; i++, bits -= 8) { if (bits >= 8 ? a[i] !== 0 : a[i] >> (8 - bits)) return false; } return true; };
+    for (let base = 0; base < 5e7; base += 256) {
+      const batch = [];
+      for (let i = 0; i < 256; i++) batch.push(crypto.subtle.digest('SHA-256', enc.encode(`${c}:${base + i}`)));
+      const res = await Promise.all(batch);
+      for (let i = 0; i < 256; i++) if (ok(res[i])) return { c, n: base + i, ready: at + (min || 3000) + 300 };
+    }
+    throw new Error('pow');
+  };
+  const proofFor = (form) => {
+    if (!proofs.has(form)) proofs.set(form, solve().catch((e) => { proofs.delete(form); throw e; }));
+    return proofs.get(form);
+  };
+  const post = async (form, body) => {
+    const p = await proofFor(form);
+    proofs.delete(form); // svaki izazov vrijedi za jedno slanje
+    const wait = p.ready - Date.now();
+    if (wait > 0) await sleep(wait); // prebrzo slanje (manje od 3 s) server odbija
+    const r = await fetch('/api/posalji', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, c: p.c, n: p.n }),
+    });
+    if (r.ok) return null;
     const j = await r.json().catch(() => ({}));
     const err = new Error(j.error || `HTTP ${r.status}`);
     err.status = r.status;
     err.field = j.field;
-    throw err;
-  });
+    return err;
+  };
+  const send = async (form, body) => {
+    let err = await post(form, body);
+    if (err && err.field === 'check') err = await post(form, body); // istekao ili iskorišten izazov: još jednom s novim
+    if (err) throw err;
+  };
+  const warmUp = (form) => {
+    if (!form || !window.crypto || !crypto.subtle) return;
+    on(form, 'focusin', () => { proofFor(form).catch(() => {}); }, { once: true });
+  };
 
   const msgTimers = new WeakMap();
   const say = (el, text, ok) => {
@@ -675,6 +712,7 @@
   });
 
   const join = $('#join-form');
+  warmUp(join);
   if (join) {
     const f = join.elements;
     const msg = $('.form__msg', join);
@@ -720,7 +758,7 @@
       const label = btn.textContent;
       if (f.website && f.website.value) { join.reset(); return say(msg, M.sent, true); }
       busy(btn, true, label);
-      send({ kind: 'join', name, email, phone, birth, message, website: f.website ? f.website.value : '' }).then(() => {
+      send(join, { kind: 'join', name, email, phone, birth, message, website: f.website ? f.website.value : '' }).then(() => {
         join.reset();
         say(msg, M.sent, true);
       }).catch((err) => say(msg, sendError(err), false)).finally(() => busy(btn, false, label));
@@ -728,6 +766,7 @@
   }
 
   const ask = $('#ask-form');
+  warmUp(ask);
   if (ask) {
     const input = ask.elements.question;
     const msg = $('.form__msg', ask);
@@ -741,7 +780,7 @@
       const label = btn.textContent;
       if (ask.elements.website && ask.elements.website.value) { ask.reset(); return say(msg, M.askSent, true); }
       busy(btn, true, label);
-      send({ kind: 'ask', question, website: ask.elements.website ? ask.elements.website.value : '' })
+      send(ask, { kind: 'ask', question, website: ask.elements.website ? ask.elements.website.value : '' })
         .then(() => { ask.reset(); say(msg, M.askSent, true); })
         .catch((err) => say(msg, sendError(err), false))
         .finally(() => busy(btn, false, label));
