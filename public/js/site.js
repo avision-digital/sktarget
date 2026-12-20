@@ -184,7 +184,7 @@
 
   const fitAll = () => {
     fitLines($('.hero__title'), 2, 28);
-    fitLines($('.join__title'), 2, 24);
+    fitLines($('.join__title'), 3, 24);
     fitCup();
     lockJoin();
   };

@@ -656,7 +656,7 @@ body::after {
 .join__info-bg { position: absolute; z-index: -1; right: -22%; bottom: -30%; width: 75%; opacity: 0.16; }
 .join__info-bg .reticle__ring, .join__info-bg .reticle__cross { stroke: #0a0a0a; }
 .join__info-bg .reticle__dot { fill: #0a0a0a; }
-.join__title { font-family: var(--display); font-size: clamp(2rem, 3.4vw, 3.1rem); font-weight: 800; line-height: 0.92; text-transform: uppercase; text-wrap: balance; }
+.join__title { font-family: var(--display); font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 800; line-height: 0.92; text-transform: uppercase; text-wrap: balance; }
 .join__text { margin-top: 0.8rem; max-width: 34rem; font-size: 1rem; font-weight: 500; line-height: 1.55; color: rgba(10, 10, 10, 0.82); }
 .join__workshop { display: flex; gap: 0.9rem; padding: 1rem 1.1rem; border-radius: var(--r); background: #0a0a0a; color: var(--text); }
 .join__workshop-icon { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--gold); color: #0a0a0a; }
