@@ -38,6 +38,9 @@
   (na zlatnim površinama tamnu); `-webkit-tap-highlight-color: transparent` na svemu.
 - Manji ekran, manji tekst: `html` font-size 96.875% do 1000px, 93.75% do 600px, 90% do 380px
   (sve u rem-ovima se smanji); polja ostaju 16px da iOS ne zumira.
+- Google mapa u Kontaktu se učitava tek na klik "Prikaži mapu" (`[data-map-gate]`, site.js), zbog
+  privatnosti; izbor se pamti u sessionStorage `sk-map` do zatvaranja kartice. Ne vraćati
+  automatsko učitavanje. Nacrt politike privatnosti: `docs/politika-privatnosti-NACRT.md`.
 - Svaka promjena na hover i otvaranje menija/kalendara/stavki ima glatki prelaz (bez "tvrdih").
 - Header admina je uvijek u jednom redu: do 900px dugme glasi samo "Sačuvaj" (`.btn__short`),
   do 600px stanje je obojena tačka (tekst u `title`), a "Admin" pored loga se skriva.

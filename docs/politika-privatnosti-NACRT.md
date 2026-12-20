@@ -41,8 +41,8 @@ Odgovorna osoba za zaštitu podataka: **[POTVRDITI ime ili funkciju, npr. sekret
 - **Vercel Inc. (SAD):** hosting sajta. Obrađuje tehničke podatke (IP adresa, zapisi o
   pristupu) i kratko obrađuje sadržaj forme dok se mail šalje. Podaci iz forme se ne pohranjuju
   na sajtu.
-- **Google Maps:** mapa u odjeljku Kontakt učitava se s Googleovih servera. Tada Google dobija
-  vašu IP adresu i podatke o pregledniku.
+- **Google Maps:** mapa u odjeljku Kontakt učitava se tek kad kliknete "Prikaži mapu". Tek tada
+  Google dobija vašu IP adresu i podatke o pregledniku. Bez klika sajt ne kontaktira Google.
 - **[POTVRDITI]** Da li klub podatke članova prosljeđuje savezu (npr. streljačkom savezu)
   radi registracije ili licenci.
 
@@ -66,8 +66,9 @@ Sajt **ne koristi kolačiće za analitiku ni oglašavanje** i ne prati posjetioc
 | Naziv | Pružalac | Svrha | Kategorija | Trajanje |
 |---|---|---|---|---|
 | `sk-nl`, `sk-pos` (sessionStorage) | sajt kluba | pri promjeni jezika ostaje ista pozicija na stranici i ne prikazuje se ponovo uvodna animacija | neophodno (funkcionalno, na vaš zahtjev) | do zatvaranja kartice |
+| `sk-map` (sessionStorage) | sajt kluba | pamti da ste kliknuli "Prikaži mapu", pa se mapa na drugim stranicama učita sama | neophodno (funkcionalno, na vaš zahtjev) | do zatvaranja kartice |
 | `ssk_admin` (kolačić) | sajt kluba | prijava u administraciju sajta; postavlja se samo osobama koje uređuju sajt | neophodno | 12 sati |
-| Google Maps (ugrađena mapa) | Google | prikaz mape | treća strana | prema [Googleovoj politici](https://policies.google.com/technologies/cookies) |
+| Google Maps (ugrađena mapa, tek nakon klika) | Google | prikaz mape | treća strana | prema [Googleovoj politici](https://policies.google.com/technologies/cookies) |
 
 ## 7. Vaša prava
 
@@ -89,4 +90,3 @@ formi se ne čuvaju u bazi na sajtu nego se šalju direktno na email kluba.
 3. Pravila za maloljetnike (od koje dobi treba roditelj i kako se to provjerava).
 4. Da li se podaci dijele sa savezom ili drugim organizacijama.
 5. Pravni osnov za obradu i za prijenos podataka u SAD (Google, Vercel), uz pravnika.
-6. Da li ostaje automatsko učitavanje Google mape (vidi izvještaj revizije).

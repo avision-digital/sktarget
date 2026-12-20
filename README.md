@@ -5,6 +5,7 @@ Sajt kluba SK Target Travnik, na tri jezika (bosanski, engleski, njemački), s a
 - Statički sajt bez paketa: HTML se pravi iz `content/site.json` skriptom `scripts/build.mjs` (samo Node, bez `npm install`).
 - Animacije: GSAP, ScrollTrigger i SplitText, lokalno u `public/js/vendor/`.
 - Forme (Učlani se, Pitanje) šalju mail klubu preko naše Vercel funkcije `/api/posalji` (SMTP, bez vanjskih servisa). Datum rođenja ima vlastiti kalendar (godina → mjesec → dan), a može se i upisati rukom.
+- Google mapa u Kontaktu se učitava tek kad posjetilac klikne "Prikaži mapu" (privatnost: bez klika sajt ne kontaktira Google). Sajt ne koristi kolačiće ni analitiku, pa banner za kolačiće nije potreban.
 - Admin panel je na `/admin`. Sadržaj se čuva kao commit u ovaj GitHub repo, a Vercel tada sam objavi novu verziju.
 
 ## Vercel

@@ -488,13 +488,24 @@
     });
   });
 
-  /* ---------- Mapa se učitava tek kad je blizu ekrana ---------- */
+  /* ---------- Google mapa tek na klik (privatnost: do tada Google ne dobija ništa) ----------
+     Izbor se pamti do zatvaranja kartice (sessionStorage), pa se na drugim stranicama mapa sama učita. */
   const map = $('.ccard--map iframe[data-src]');
-  if (map) {
-    const load = () => { if (!map.src) map.src = map.dataset.src; };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { load(); ob.disconnect(); } }, { rootMargin: '600px 0px' }).observe(map);
-    } else load();
+  const gate = $('[data-map-gate]');
+  if (map && gate) {
+    const show = (focus) => {
+      if (!map.src) map.src = map.dataset.src;
+      map.hidden = false;
+      gate.remove();
+      if (focus) map.focus({ preventScroll: true });
+    };
+    let remembered = false;
+    try { remembered = sessionStorage.getItem('sk-map') === '1'; } catch (_) { /* privatni način */ }
+    if (remembered) show(false);
+    on($('[data-map-load]', gate), 'click', () => {
+      try { sessionStorage.setItem('sk-map', '1'); } catch (_) { /* privatni način */ }
+      show(true);
+    });
   }
 
   /* ---------- Forme: šalju se našoj funkciji /api/posalji (mail klubu preko SMTP-a) ---------- */
