@@ -726,8 +726,9 @@
       if (digits.length >= 4) out += '/' + digits.slice(4, 8);
       f.birth.value = out;
     });
-    join.querySelectorAll('input, textarea').forEach((el) => on(el, 'input', () => el.closest('.field') && el.closest('.field').classList.remove('is-invalid')));
-    const bad = (el, text) => { el.closest('.field').classList.add('is-invalid'); el.focus(); say(msg, text, false); };
+    join.querySelectorAll('input, textarea').forEach((el) => on(el, 'input', () => { if (el.closest('.field')) el.closest('.field').classList.remove('is-invalid'); el.removeAttribute('aria-invalid'); }));
+    if (msg) { msg.id = msg.id || 'join-msg'; }
+    const bad = (el, text) => { el.closest('.field').classList.add('is-invalid'); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', msg ? msg.id : ''); el.focus(); say(msg, text, false); };
 
     on(join, 'submit', (e) => {
       e.preventDefault();
@@ -771,12 +772,12 @@
     const input = ask.elements.question;
     const msg = $('.form__msg', ask);
     const btn = $('button[type="submit"]', ask);
-    on(input, 'input', () => input.closest('.ask__field').classList.remove('is-invalid'));
+    on(input, 'input', () => { input.closest('.ask__field').classList.remove('is-invalid'); input.removeAttribute('aria-invalid'); });
     on(ask, 'submit', (e) => {
       e.preventDefault();
       if (btn.getAttribute('aria-busy') === 'true') return;
       const question = input.value.trim();
-      if (!question) { input.closest('.ask__field').classList.add('is-invalid'); input.focus(); return say(msg, M.askEmpty, false); }
+      if (!question) { input.closest('.ask__field').classList.add('is-invalid'); input.setAttribute('aria-invalid', 'true'); input.focus(); return say(msg, M.askEmpty, false); }
       const label = btn.textContent;
       if (ask.elements.website && ask.elements.website.value) { ask.reset(); return say(msg, M.askSent, true); }
       busy(btn, true, label);

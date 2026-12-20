@@ -986,7 +986,7 @@ html.lb-open { overflow: hidden; }
 .footer__credit strong { color: var(--text); font-weight: 800; letter-spacing: 0.01em; transition: color 0.3s; }
 .footer__credit:hover strong { color: var(--gold); }
 .footer__credit:hover img { transform: rotate(-8deg) scale(1.08); }
-.footer__admin { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid transparent; color: rgba(255, 255, 255, 0.32); font-size: 0.75rem; font-weight: 600; transition: color 0.3s, border-color 0.3s; }
+.footer__admin { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid transparent; color: rgba(255, 255, 255, 0.5); font-size: 0.75rem; font-weight: 600; transition: color 0.3s, border-color 0.3s; }
 .footer__admin svg { width: 0.85rem; height: 0.85rem; }
 .footer__admin:hover, .footer__admin:focus-visible { color: var(--gold); border-color: rgba(255, 215, 0, 0.35); }
 @media (min-width: 600px) {

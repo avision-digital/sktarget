@@ -32,7 +32,7 @@ Nakon dodavanja varijabli treba pokrenuti novi deploy (Deployments → zadnji de
 1. Na Google nalogu kluba uključite **2-Step Verification** (myaccount.google.com → Security).
 2. Otvorite https://myaccount.google.com/apppasswords, upišite naziv (npr. "Sajt") i kliknite Create.
 3. Dobijenu lozinku od 16 slova upišite u Vercel kao `SMTP_PASS`, a adresu tog naloga kao `SMTP_USER`. Zatim Redeploy.
-4. Provjera bez slanja maila: https://sktarget.vercel.app/api/posalji?provjera=1 (treba pisati "prijava uspjela").
+4. Provjera bez slanja maila: prvo se prijavite na https://sktarget.vercel.app/admin, pa u istom pregledniku otvorite https://sktarget.vercel.app/api/posalji?provjera=1 (treba pisati "prijava uspjela"). Bez prijave adresa javlja da je provjera samo za admina.
 
 Mail stiže na `MAIL_TO` (ako ga nema, na `SMTP_USER`); kod prijave za učlanjenje "Odgovori" ide direktno osobi koja se prijavila. Zaštita od botova (bez vanjskih servisa i bez "klikni slike" provjere):
 - Server izda potpisan izazov, a browser u pozadini (dok osoba popunjava formu) izračuna mali zadatak (proof-of-work). Bot koji šalje direktno na `/api/posalji` bez toga biva odbijen.

@@ -1,11 +1,14 @@
 // Forme sa sajta (prijava za učlanjenje i pitanje) šalju mail klubu preko SMTP-a.
 // POST /api/posalji  { kind: 'join' | 'ask', ... }
-// GET  /api/posalji?provjera=1  provjeri postavke (prijava na SMTP) bez slanja maila.
+// GET  /api/posalji?provjera=1  provjeri postavke (prijava na SMTP) bez slanja maila; samo za
+//                                prijavljenog admina (inače bi svako mogao vidjeti adresu primaoca
+//                                i tjerati funkciju da se stalno prijavljuje na Gmail).
 // GET  /api/posalji?izazov=1    izazov za zaštitu od botova (vidi ispod).
 // Vercel Environment Variables: SMTP_USER (Gmail adresa kluba), SMTP_PASS (lozinka za aplikaciju);
 // neobavezno MAIL_TO (kome ide mail; zadano je SMTP_USER), SMTP_HOST, SMTP_PORT.
 import { handler, method, send, readJson, checkOrigin, clientIp, HttpError } from '../lib/server/http.mjs';
 import { smtpConfig, smtpSend, buildMail } from '../lib/server/mail.mjs';
+import { isLoggedIn } from '../lib/server/auth.mjs';
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const EMAIL_RE = /^[^\s@<>"(),;:\\[\]]{1,64}@[^\s@<>"(),;:\\[\]]+\.[^\s@<>"(),;:\\[\]]{2,}$/;
@@ -116,6 +119,7 @@ export default handler(async (req, res) => {
       return send(res, 200, { c: issueChallenge(), d: DIFF, min: MIN_MS });
     }
     if (!q.has('provjera')) throw new HttpError(405, 'Metoda nije dozvoljena.');
+    if (!isLoggedIn(req)) throw new HttpError(401, 'Provjera je samo za admina: prijavite se na /admin pa ponovo otvorite ovu adresu.');
     return send(res, 200, await diagnose());
   }
   checkOrigin(req);

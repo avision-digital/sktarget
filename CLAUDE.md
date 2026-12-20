@@ -21,7 +21,7 @@
   piše u lokalne fajlove).
 - Forme: `api/posalji.js` (+ `lib/server/mail.mjs`, SMTP bez paketa) šalje mail klubu; Vercel
   varijable SMTP_USER i SMTP_PASS (Gmail lozinka za aplikaciju), neobavezno MAIL_TO. Provjera bez
-  slanja: `/api/posalji?provjera=1`. EmailJS se više ne koristi (ni u CSP-u). Datum rođenja ima
+  slanja: `/api/posalji?provjera=1` (samo za prijavljenog admina). EmailJS se više ne koristi (ni u CSP-u). Datum rođenja ima
   vlastiti kalendar (`.field--date`, site.js): godina → mjesec → dan, budući datumi zaključani.
 - Zaštita formi od botova (api/posalji.js + site.js `proofFor`/`send`): `GET ?izazov=1` daje
   HMAC-potpisan izazov (ključ FORM_SECRET, SESSION_SECRET ili izveden iz postojećih tajni),
