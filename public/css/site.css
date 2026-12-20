@@ -1021,9 +1021,10 @@ html.lb-open { overflow: hidden; }
 }
 
 @media (max-width: 599.98px) {
-  .footer__bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-bottom: 5.5rem; }
+  .footer__bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 1.35rem; padding-block: 1.75rem 5.5rem; }
   .footer__copy, .footer__admin, .footer__credit { justify-self: center; }
-  .footer__admin { order: 3; }
+  .footer__admin { order: 2; }
+  .footer__credit { order: 3; }
   .footer__memorial { flex-wrap: wrap; justify-content: center; }
   .footer__memorial-line { flex-basis: 100%; max-width: 6rem; }
 }
