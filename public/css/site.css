@@ -736,6 +736,9 @@ input:-webkit-autofill { -webkit-text-fill-color: var(--text); -webkit-box-shado
 .form__msg:empty { display: none; }
 .form__msg.is-ok { color: var(--ok); }
 .form__msg.is-err { color: var(--err); }
+.form__note { color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
+.form__note a { color: var(--soft); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 215, 0, 0.45); text-underline-offset: 0.2em; transition: color 0.3s; }
+.form__note a:hover, .form__note a:focus-visible { color: var(--gold); }
 @media (min-width: 600px) { .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .join__grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); } }
 
@@ -998,6 +1001,8 @@ html.lb-open { overflow: hidden; }
 .footer__admin { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid transparent; color: rgba(255, 255, 255, 0.5); font-size: 0.75rem; font-weight: 600; transition: color 0.3s, border-color 0.3s; }
 .footer__admin svg { width: 0.85rem; height: 0.85rem; }
 .footer__admin:hover, .footer__admin:focus-visible { color: var(--gold); border-color: rgba(255, 215, 0, 0.35); }
+.footer__privacy { color: var(--soft); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.25); text-underline-offset: 0.2em; transition: color 0.3s, text-decoration-color 0.3s; }
+.footer__privacy:hover, .footer__privacy:focus-visible { color: var(--gold); text-decoration-color: currentColor; }
 @media (min-width: 600px) {
   .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__brand { grid-column: 1 / -1; margin-bottom: 1.25rem; }
@@ -1033,6 +1038,30 @@ html.lb-open { overflow: hidden; }
 .article__media { margin-top: clamp(2rem, 4vw, 3rem); }
 /* Tekst članka je jasno odvojen od fotografija. */
 .article__content { margin-top: clamp(2.75rem, 5.5vw, 4.5rem); }
+/* Politika privatnosti: članak s naslovima odjeljaka i tabelom kolačića. */
+.policy__body { max-width: 56rem; }
+.policy__intro { color: var(--text); font-size: clamp(1.15rem, 1.4vw, 1.3rem); line-height: 1.6; }
+.policy__body section { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.policy__body h2 { font-family: var(--display); font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; line-height: 1.05; color: var(--text); }
+.policy__body h3 { margin-top: 1.5rem; font-size: 1.05rem; font-weight: 800; color: var(--gold); }
+.policy__body section > * + * { margin-top: 0.9rem; }
+.policy__body h3 + * { margin-top: 0.5rem; }
+.policy__body a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(255, 215, 0, 0.5); text-underline-offset: 0.2em; overflow-wrap: anywhere; transition: color 0.3s; }
+.policy__body a:hover, .policy__body a:focus-visible { color: var(--gold); }
+.policy__table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.policy__table:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.policy__table table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.5; }
+.policy__table th, .policy__table td { padding: 0.85rem 1rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.policy__table thead th { border-top: 0; color: var(--gold); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.policy__table tbody th { color: var(--text); font-weight: 700; }
+@media (max-width: 699.98px) {
+  .policy__table { overflow: visible; }
+  .policy__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .policy__table tr { display: block; padding: 0.4rem 0; border-top: 1px solid var(--line); }
+  .policy__table tbody tr:first-child { border-top: 0; }
+  .policy__table th, .policy__table td { display: block; border: 0; padding: 0.3rem 1rem; }
+  .policy__table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+}
 /* Fotografije članka: naslovna + ostale u traci, strelice, brojač i sličice ispod. */
 .slider { position: relative; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: #0c0c0c; box-shadow: var(--shadow); }
 .slider__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }

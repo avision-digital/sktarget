@@ -40,7 +40,13 @@
   (sve u rem-ovima se smanji); polja ostaju 16px da iOS ne zumira.
 - Google mapa u Kontaktu se učitava tek na klik "Prikaži mapu" (`[data-map-gate]`, site.js), zbog
   privatnosti; izbor se pamti u sessionStorage `sk-map` do zatvaranja kartice. Ne vraćati
-  automatsko učitavanje. Nacrt politike privatnosti: `docs/politika-privatnosti-NACRT.md`.
+  automatsko učitavanje.
+- Politika privatnosti: `/privatnost`, `/english/privacy`, `/german/datenschutz`. Tekst je u
+  `lib/privacy.mjs` (sva tri jezika, datum `PRIVACY_UPDATED`), ne u adminu; link je u footeru i
+  ispod forme Učlani se. Kad se doda kolačić, servis ili nova forma, ažurirati i tu stranicu.
+- Članstvo: treninzi od 11 godina (provjera u site.js i api/posalji.js, ne mijenjati). Za dijete
+  mlađe od 16 prijavu šalje roditelj; mlađi od 18 prije učlanjenja donose pisanu saglasnost
+  roditelja i rodni list (napomena ispod forme, FAQ i politika privatnosti).
 - Svaka promjena na hover i otvaranje menija/kalendara/stavki ima glatki prelaz (bez "tvrdih").
 - Header admina je uvijek u jednom redu: do 900px dugme glasi samo "Sačuvaj" (`.btn__short`),
   do 600px stanje je obojena tačka (tekst u `title`), a "Admin" pored loga se skriva.

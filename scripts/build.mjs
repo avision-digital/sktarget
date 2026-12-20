@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderPage, renderArticle, renderNotFound, newsEntries, articlePath, BOOT_SCRIPT, sarajevoToUtc } from '../lib/render.mjs';
 import { LANGS, UI } from '../lib/i18n.mjs';
+import { renderPrivacy, PRIVACY_UPDATED } from '../lib/privacy.mjs';
 import { validateContent, collectFiles, describePath, ValidationError } from '../lib/schema.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -71,6 +72,12 @@ async function main() {
       await writeFile(file, renderArticle(content, lang, entry, opts));
     }
   }
+  // Politika privatnosti na svakom jeziku (/privatnost, /english/privacy, /german/datenschutz).
+  for (const [lang, L] of Object.entries(LANGS)) {
+    const file = path.join(DIST, `${L.privacy.slice(1)}.html`);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, renderPrivacy(content, lang, opts));
+  }
   await writeFile(path.join(DIST, '404.html'), renderNotFound(opts));
 
   const robots = ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /api/'];
@@ -84,7 +91,7 @@ async function main() {
       const alts = Object.entries(LANGS).map(([k, l]) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${siteUrl}${pathFor(k)}"/>`).join('\n');
       return Object.keys(LANGS).map((k) => `  <url>\n    <loc>${siteUrl}${pathFor(k)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${pathFor('bs')}"/>\n  </url>`).join('\n');
     };
-    const urls = [group((k) => LANGS[k].path, today), ...news.map((e) => group((k) => articlePath(k, e.slug), e.n.date || today))].join('\n');
+    const urls = [group((k) => LANGS[k].path, today), ...news.map((e) => group((k) => articlePath(k, e.slug), e.n.date || today)), group((k) => LANGS[k].privacy, PRIVACY_UPDATED)].join('\n');
     await writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
   }
 
