@@ -687,6 +687,14 @@ body::after {
 /* Datum rođenja: vlastiti kalendar (dugme u polju, iskačući panel u stilu sajta). */
 .field--date > label { display: block; position: relative; }
 .field--date input { padding-right: 3.6rem; }
+.field--date { container-type: inline-size; }
+/* Natpis ne ide preko ikonice kalendara; format datuma je sitniji i skriva se kad je polje usko. */
+.field--date .field__label { right: 3.4rem; }
+.field__fmt { font-size: 0.86em; letter-spacing: 0.02em; opacity: 0.85; }
+@container (max-width: 18.5rem) { .field__fmt { display: none; } }
+/* Kad je polje aktivno, natpis ide gore bez formata, a format se vidi blijedo u samom polju. */
+.field--date input:focus + .field__label .field__fmt, .field--date input:not(:placeholder-shown) + .field__label .field__fmt { display: none; }
+.field--date input:focus::placeholder { color: rgba(255, 255, 255, 0.32); }
 .field__cal { position: absolute; right: 0.55rem; top: 50%; translate: 0 -50%; z-index: 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; color: var(--muted); transition: color 0.25s, background-color 0.25s; }
 .field__cal svg { width: 1.2rem; height: 1.2rem; }
 .field__cal:hover, .field__cal[aria-expanded="true"] { color: #0a0a0a; background: var(--gold); }
