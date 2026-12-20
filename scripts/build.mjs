@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderPage, renderArticle, renderNotFound, newsEntries, articlePath, BOOT_SCRIPT, sarajevoToUtc } from '../lib/render.mjs';
 import { LANGS, UI } from '../lib/i18n.mjs';
-import { renderPrivacy, PRIVACY_UPDATED } from '../lib/privacy.mjs';
+import { renderPrivacy } from '../lib/privacy.mjs';
 import { validateContent, collectFiles, describePath, ValidationError } from '../lib/schema.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -57,7 +57,7 @@ async function main() {
   // Admin dobija iste module kao build, da pregled i provjera budu isti kao na sajtu.
   await mkdir(path.join(DIST, 'admin/lib'), { recursive: true });
   await cp(path.join(ROOT, 'admin'), path.join(DIST, 'admin'), { recursive: true });
-  for (const f of ['render.mjs', 'i18n.mjs', 'schema.mjs']) await cp(path.join(ROOT, 'lib', f), path.join(DIST, 'admin/lib', f));
+  for (const f of ['render.mjs', 'i18n.mjs', 'schema.mjs', 'privacy.mjs']) await cp(path.join(ROOT, 'lib', f), path.join(DIST, 'admin/lib', f));
 
   for (const [lang, L] of Object.entries(LANGS)) {
     const file = L.path === '/' ? 'index.html' : `${L.path.slice(1)}.html`;
@@ -91,7 +91,7 @@ async function main() {
       const alts = Object.entries(LANGS).map(([k, l]) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${siteUrl}${pathFor(k)}"/>`).join('\n');
       return Object.keys(LANGS).map((k) => `  <url>\n    <loc>${siteUrl}${pathFor(k)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${pathFor('bs')}"/>\n  </url>`).join('\n');
     };
-    const urls = [group((k) => LANGS[k].path, today), ...news.map((e) => group((k) => articlePath(k, e.slug), e.n.date || today)), group((k) => LANGS[k].privacy, PRIVACY_UPDATED)].join('\n');
+    const urls = [group((k) => LANGS[k].path, today), ...news.map((e) => group((k) => articlePath(k, e.slug), e.n.date || today)), group((k) => LANGS[k].privacy, content.privacy.updated || today)].join('\n');
     await writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
   }
 

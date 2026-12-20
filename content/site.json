@@ -607,5 +607,215 @@
       "en": "In memory of the late Nedžad Šanta",
       "de": "Zum Gedenken an den verstorbenen Nedžad Šanta"
     }
+  },
+  "privacy": {
+    "updated": "2026-12-20",
+    "intro": {
+      "bs": "Ovdje piše koje lične podatke Streljački klub Target prikuplja preko ovog sajta, zašto, koliko dugo ih čuva i koja prava imate.",
+      "en": "This page explains which personal data Shooting Club Target collects through this website, why, how long it is kept and what rights you have.",
+      "de": "Hier steht, welche personenbezogenen Daten der Schützenverein Target über diese Website erhebt, wozu, wie lange sie gespeichert werden und welche Rechte Sie haben."
+    },
+    "sections": [
+      {
+        "title": {
+          "bs": "Ko je odgovoran za vaše podatke",
+          "en": "Who is responsible for your data",
+          "de": "Verantwortlich für Ihre Daten"
+        },
+        "text": {
+          "bs": "Streljački klub Target, Pirota bb, 72270 Travnik, Bosna i Hercegovina.\n\nEmail: streljackiklub.target@gmail.com\n\nOsoba zadužena za zaštitu ličnih podataka: Amila Repak.",
+          "en": "Streljački klub Target (Shooting Club Target), Pirota bb, 72270 Travnik, Bosnia and Herzegovina.\n\nEmail: streljackiklub.target@gmail.com\n\nPerson responsible for data protection: Amila Repak.",
+          "de": "Streljački klub Target (Schützenverein Target), Pirota bb, 72270 Travnik, Bosnien und Herzegowina.\n\nE-Mail: streljackiklub.target@gmail.com\n\nZuständig für den Datenschutz: Amila Repak."
+        },
+        "cookies": "ne"
+      },
+      {
+        "title": {
+          "bs": "Koje podatke prikupljamo i zašto",
+          "en": "What data we collect and why",
+          "de": "Welche Daten wir erheben und wozu"
+        },
+        "text": {
+          "bs": "## Prijava za učlanjenje\n\n- ime i prezime\n- email adresa\n- broj telefona\n- datum rođenja\n- napomena, ako je upišete\n\nOve podatke koristimo samo da vas kontaktiramo u vezi s učlanjenjem, treninzima ili radionicom \"Sigurnosno rukovanje oružjem\". Obrađujemo ih na vaš zahtjev, jer ste sami poslali prijavu. Datum rođenja tražimo jer članstvo i treninzi zavise od uzrasta.\n\n## Maloljetnici\n\n- Treninzi su dostupni od 11 godina.\n- Za dijete mlađe od 16 godina prijavu šalje roditelj ili staratelj.\n- Za sve mlađe od 18 godina, prije učlanjenja roditelj ili staratelj potpisuje pisanu saglasnost i donosi rodni list djeteta.\n\n## Pitanje (Česta pitanja)\n\nForma za pitanje šalje samo tekst pitanja, bez imena i kontakta. Molimo da u pitanje ne upisujete lične podatke.\n\n## Tehnički podaci pri posjeti\n\nPri svakoj posjeti server obrađuje vašu IP adresu, vrijeme pristupa i podatke o pregledniku. To je potrebno da sajt radi i da bude zaštićen od zloupotrebe (npr. ograničenje broja slanja forme s jedne adrese). Te podatke ne koristimo za praćenje ni za oglašavanje.",
+          "en": "## Membership application\n\n- first and last name\n- email address\n- phone number\n- date of birth\n- a note, if you write one\n\nWe use this data only to contact you about membership, training or the \"Safe Firearm Handling\" workshop. We process it at your request, because you sent the application yourself. We ask for your date of birth because membership and training depend on age.\n\n## Minors\n\n- Training is available from the age of 11.\n- For a child under 16, the application is sent by a parent or guardian.\n- For everyone under 18, a parent or guardian signs a written consent and brings the child's birth certificate before membership.\n\n## Question (FAQ)\n\nThe question form sends only the text of your question, without a name or contact details. Please do not include personal data in your question.\n\n## Technical data when visiting\n\nOn every visit the server processes your IP address, time of access and browser details. This is needed for the website to work and to protect it from abuse (for example, limiting how often a form can be sent from one address). We do not use this data for tracking or advertising.",
+          "de": "## Mitgliedsanmeldung\n\n- Vor- und Nachname\n- E-Mail-Adresse\n- Telefonnummer\n- Geburtsdatum\n- eine Anmerkung, falls Sie eine schreiben\n\nDiese Daten nutzen wir nur, um Sie wegen der Mitgliedschaft, des Trainings oder des Workshops „Sicherer Umgang mit Waffen“ zu kontaktieren. Wir verarbeiten sie auf Ihre Anfrage, weil Sie die Anmeldung selbst gesendet haben. Das Geburtsdatum fragen wir ab, weil Mitgliedschaft und Training vom Alter abhängen.\n\n## Minderjährige\n\n- Das Training ist ab 11 Jahren möglich.\n- Für ein Kind unter 16 Jahren sendet ein Elternteil oder Erziehungsberechtigter die Anmeldung.\n- Für alle unter 18 Jahren unterschreibt ein Elternteil oder Erziehungsberechtigter vor der Mitgliedschaft eine schriftliche Einwilligung und bringt die Geburtsurkunde des Kindes mit.\n\n## Frage (Häufige Fragen)\n\nDas Frageformular sendet nur den Text Ihrer Frage, ohne Namen oder Kontaktdaten. Bitte schreiben Sie keine personenbezogenen Daten in Ihre Frage.\n\n## Technische Daten beim Besuch\n\nBei jedem Besuch verarbeitet der Server Ihre IP-Adresse, die Zugriffszeit und Angaben zum Browser. Das ist nötig, damit die Website funktioniert und vor Missbrauch geschützt ist (z. B. Begrenzung, wie oft ein Formular von einer Adresse gesendet werden kann). Wir nutzen diese Daten nicht für Tracking oder Werbung."
+        },
+        "cookies": "ne"
+      },
+      {
+        "title": {
+          "bs": "Kome se podaci prosljeđuju",
+          "en": "Who receives the data",
+          "de": "Wer die Daten erhält"
+        },
+        "text": {
+          "bs": "- Google (Gmail): poruke iz formi stižu kao email u sandučić kluba kod Googlea.\n- Vercel Inc.: hosting sajta. Obrađuje tehničke podatke i kratko sadržaj forme dok se email šalje. Podaci iz formi se ne pohranjuju na sajtu.\n- Google Maps: mapa u odjeljku Kontakt učitava se s Googleovih servera kad dođete do tog dijela stranice. Google tada dobija vašu IP adresu i podatke o pregledniku i može postaviti svoje kolačiće.\n\nPodatke iz formi na sajtu ne šaljemo savezu ni drugim organizacijama. Ako kao član kluba učestvujete na takmičenjima, klub savezu dostavlja potrebne podatke u okviru članstva; to se ne radi preko ovog sajta.\n\nVaše podatke ne prodajemo i ne koristimo za oglašavanje.",
+          "en": "- Google (Gmail): form messages arrive as email in the club's Google mailbox.\n- Vercel Inc.: website hosting. It processes technical data and briefly the form content while the email is sent. Form data is not stored on the website.\n- Google Maps: the map in the Contact section loads from Google servers when you reach that part of the page. Google then receives your IP address and browser details and may set its own cookies.\n\nWe do not send data from the website forms to any federation or other organisation. If you take part in competitions as a club member, the club provides the necessary data to the federation as part of membership; this is not done through this website.\n\nWe do not sell your data or use it for advertising.",
+          "de": "- Google (Gmail): Nachrichten aus den Formularen kommen als E-Mail im Postfach des Vereins bei Google an.\n- Vercel Inc.: Hosting der Website. Verarbeitet technische Daten und kurz den Formularinhalt, während die E-Mail gesendet wird. Formulardaten werden auf der Website nicht gespeichert.\n- Google Maps: Die Karte im Bereich Kontakt wird von Google-Servern geladen, sobald Sie diesen Teil der Seite erreichen. Google erhält dann Ihre IP-Adresse und Angaben zum Browser und kann eigene Cookies setzen.\n\nDaten aus den Formularen der Website geben wir nicht an einen Verband oder andere Organisationen weiter. Wenn Sie als Vereinsmitglied an Wettkämpfen teilnehmen, übermittelt der Verein dem Verband die nötigen Daten im Rahmen der Mitgliedschaft; das geschieht nicht über diese Website.\n\nWir verkaufen Ihre Daten nicht und nutzen sie nicht für Werbung."
+        },
+        "cookies": "ne"
+      },
+      {
+        "title": {
+          "bs": "Prijenos podataka van Bosne i Hercegovine",
+          "en": "Transfers outside Bosnia and Herzegovina",
+          "de": "Übermittlung außerhalb von Bosnien und Herzegowina"
+        },
+        "text": {
+          "bs": "Google i Vercel mogu obrađivati podatke i van Bosne i Hercegovine, uključujući Evropsku uniju i SAD, u skladu sa svojim pravilima o zaštiti podataka.",
+          "en": "Google and Vercel may process data outside Bosnia and Herzegovina, including in the European Union and the USA, in line with their own data protection rules.",
+          "de": "Google und Vercel können Daten auch außerhalb von Bosnien und Herzegowina verarbeiten, auch in der Europäischen Union und in den USA, gemäß ihren eigenen Datenschutzregeln."
+        },
+        "cookies": "ne"
+      },
+      {
+        "title": {
+          "bs": "Koliko dugo čuvamo podatke",
+          "en": "How long we keep data",
+          "de": "Wie lange wir Daten speichern"
+        },
+        "text": {
+          "bs": "- Prijave osoba koje ne postanu članovi brišemo najkasnije 12 mjeseci nakon prijema.\n- Podatke članova čuvamo u evidenciji članstva dok traje članstvo.\n- Pitanja iz forme čuvamo dok ne odgovorimo, a najduže 12 mjeseci.\n- Tehničke zapise čuva hosting provajder kratko, prema svojim pravilima.",
+          "en": "- Applications from people who do not become members are deleted no later than 12 months after receipt.\n- Members' data is kept in the membership records for as long as the membership lasts.\n- Questions are kept until we answer them, and for no more than 12 months.\n- Technical logs are kept briefly by the hosting provider under its own rules.",
+          "de": "- Anmeldungen von Personen, die nicht Mitglied werden, löschen wir spätestens 12 Monate nach Eingang.\n- Daten von Mitgliedern bewahren wir in der Mitgliederverwaltung auf, solange die Mitgliedschaft besteht.\n- Fragen bewahren wir auf, bis wir sie beantwortet haben, höchstens 12 Monate.\n- Technische Protokolle speichert der Hosting-Anbieter kurzzeitig nach seinen eigenen Regeln."
+        },
+        "cookies": "ne"
+      },
+      {
+        "title": {
+          "bs": "Kolačići i slične tehnologije",
+          "en": "Cookies and similar technologies",
+          "de": "Cookies und ähnliche Technologien"
+        },
+        "text": {
+          "bs": "Sajt ne koristi kolačiće za analitiku ni oglašavanje i ne prati posjetioce. Koristi se samo sljedeće:",
+          "en": "The website does not use cookies for analytics or advertising and does not track visitors. Only the following is used:",
+          "de": "Die Website verwendet keine Cookies für Analyse oder Werbung und verfolgt keine Besucher. Verwendet wird nur Folgendes:"
+        },
+        "cookies": "da"
+      },
+      {
+        "title": {
+          "bs": "Vaša prava",
+          "en": "Your rights",
+          "de": "Ihre Rechte"
+        },
+        "text": {
+          "bs": "Možete zatražiti uvid u svoje podatke, njihovu ispravku ili brisanje, ograničenje obrade i uložiti prigovor na obradu. Zahtjev pošaljite na streljackiklub.target@gmail.com. Odgovaramo bez odgađanja, najkasnije u roku od 30 dana.\n\nPritužbu možete podnijeti i Agenciji za zaštitu ličnih podataka u Bosni i Hercegovini (https://azlp.ba).",
+          "en": "You can request access to your data, its correction or deletion, restriction of processing, and object to processing. Send your request to streljackiklub.target@gmail.com. We reply without delay and within 30 days at the latest.\n\nYou can also file a complaint with the Personal Data Protection Agency of Bosnia and Herzegovina (https://azlp.ba).",
+          "de": "Sie können Auskunft über Ihre Daten, deren Berichtigung oder Löschung und die Einschränkung der Verarbeitung verlangen sowie der Verarbeitung widersprechen. Senden Sie Ihre Anfrage an streljackiklub.target@gmail.com. Wir antworten unverzüglich, spätestens innerhalb von 30 Tagen.\n\nSie können sich auch bei der Agentur für den Schutz personenbezogener Daten in Bosnien und Herzegowina beschweren (https://azlp.ba)."
+        },
+        "cookies": "ne"
+      },
+      {
+        "title": {
+          "bs": "Sigurnost",
+          "en": "Security",
+          "de": "Sicherheit"
+        },
+        "text": {
+          "bs": "Sajt radi isključivo preko sigurne veze (HTTPS). Forme su zaštićene od automatskog slanja, a podaci iz njih se ne čuvaju u bazi na sajtu nego se šalju direktno na email kluba.",
+          "en": "The website runs only over a secure connection (HTTPS). The forms are protected against automated submissions, and their data is not stored in a database on the website but sent directly to the club's email.",
+          "de": "Die Website läuft ausschließlich über eine sichere Verbindung (HTTPS). Die Formulare sind gegen automatisches Absenden geschützt, und ihre Daten werden nicht in einer Datenbank auf der Website gespeichert, sondern direkt an die E-Mail des Vereins gesendet."
+        },
+        "cookies": "ne"
+      },
+      {
+        "title": {
+          "bs": "Izmjene",
+          "en": "Changes",
+          "de": "Änderungen"
+        },
+        "text": {
+          "bs": "Ako promijenimo način obrade podataka, ažuriramo ovu stranicu i datum posljednje izmjene.",
+          "en": "If we change how we process data, we will update this page and the date of the last update.",
+          "de": "Wenn wir die Verarbeitung von Daten ändern, aktualisieren wir diese Seite und das Datum der letzten Änderung."
+        },
+        "cookies": "ne"
+      }
+    ],
+    "cookies": [
+      {
+        "name": {
+          "bs": "sk-nl, sk-pos (sessionStorage)",
+          "en": "sk-nl, sk-pos (sessionStorage)",
+          "de": "sk-nl, sk-pos (sessionStorage)"
+        },
+        "provider": {
+          "bs": "ovaj sajt",
+          "en": "this website",
+          "de": "diese Website"
+        },
+        "purpose": {
+          "bs": "pri promjeni jezika ostaje ista pozicija na stranici i ne ponavlja se uvodna animacija",
+          "en": "keeps your position on the page and skips the intro animation when you switch language",
+          "de": "beim Sprachwechsel bleibt die Position auf der Seite erhalten und die Einleitungsanimation entfällt"
+        },
+        "kind": {
+          "bs": "neophodno",
+          "en": "necessary",
+          "de": "notwendig"
+        },
+        "duration": {
+          "bs": "do zatvaranja kartice",
+          "en": "until the tab is closed",
+          "de": "bis der Tab geschlossen wird"
+        }
+      },
+      {
+        "name": {
+          "bs": "ssk_admin (kolačić)",
+          "en": "ssk_admin (cookie)",
+          "de": "ssk_admin (Cookie)"
+        },
+        "provider": {
+          "bs": "ovaj sajt",
+          "en": "this website",
+          "de": "diese Website"
+        },
+        "purpose": {
+          "bs": "prijava u administraciju; dobijaju ga samo osobe koje uređuju sajt",
+          "en": "login to the site administration; only set for people who edit the website",
+          "de": "Anmeldung in der Verwaltung; nur für Personen, die die Website bearbeiten"
+        },
+        "kind": {
+          "bs": "neophodno",
+          "en": "necessary",
+          "de": "notwendig"
+        },
+        "duration": {
+          "bs": "12 sati",
+          "en": "12 hours",
+          "de": "12 Stunden"
+        }
+      },
+      {
+        "name": {
+          "bs": "Google Maps",
+          "en": "Google Maps",
+          "de": "Google Maps"
+        },
+        "provider": {
+          "bs": "Google",
+          "en": "Google",
+          "de": "Google"
+        },
+        "purpose": {
+          "bs": "prikaz mape u odjeljku Kontakt",
+          "en": "shows the map in the Contact section",
+          "de": "Anzeige der Karte im Bereich Kontakt"
+        },
+        "kind": {
+          "bs": "treća strana",
+          "en": "third party",
+          "de": "Drittanbieter"
+        },
+        "duration": {
+          "bs": "prema pravilima Googlea (https://policies.google.com/technologies/cookies)",
+          "en": "according to Google's rules (https://policies.google.com/technologies/cookies)",
+          "de": "nach den Regeln von Google (https://policies.google.com/technologies/cookies)"
+        }
+      }
+    ]
   }
 }

@@ -1,6 +1,7 @@
 // Admin panel SK Target: uređivanje sadržaja sajta na tri jezika, slike, galerija, pregled i objava.
 import { SCHEMA, CONTENT_LANGS, validateContent, describePath, ValidationError, collectFiles, newsSlugs, slugify } from './lib/schema.mjs';
 import { renderPage, renderArticle, newsEntries, sarajevoToUtc } from './lib/render.mjs';
+import { renderPrivacy } from './lib/privacy.mjs';
 
 /* ---------- Stanje ---------- */
 const state = {
@@ -57,6 +58,7 @@ const ICONS = {
   handshake: '<path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L15 11M3 11l4-4 3 1 3-2 8 6-3 3"/><path d="m7 7-4 4 6 6 2-2"/>',
   phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/>',
   layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/>',
   up: '<path d="m6 15 6-6 6 6"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -520,6 +522,7 @@ function refreshBadges() {
 
 /* ---------- Sekcija ---------- */
 function renderSection(key) {
+  currentListRefresh = null;
   const f = SCHEMA.fields[key];
   const value = state.content[key];
   const head = h('header', { class: 'main__head' },
@@ -586,6 +589,13 @@ function renderField(def, obj, key, path) {
       if (!def.options.some(([v]) => v === obj[key])) obj[key] = def.options[0][0];
       const control = ddSelect({ id, options: def.options, value: obj[key], iconSrc: (v) => STAT_ICON_SRC[v] || '', onChange: (v) => { set(v); onTitleChange(); } });
       const el = row(control);
+      row.el = el;
+      return el;
+    }
+    case 'list': {
+      // Lista unutar sekcije (npr. odjeljci politike privatnosti).
+      if (!Array.isArray(obj[key])) obj[key] = [];
+      const el = h('div', { class: 'field field--list', dataset: { path } }, h('p', { class: 'label', text: def.label }), help, renderList(def, obj[key], path), err);
       row.el = el;
       return el;
     }
@@ -813,7 +823,7 @@ function emptyItem(fields) {
     if (def.type === 'i18n') it[k] = { bs: '', en: '', de: '' };
     else if (def.type === 'select') it[k] = def.options[0][0];
     else if (def.type === 'date') it[k] = new Date().toISOString().slice(0, 10);
-    else if (def.type === 'images') it[k] = [];
+    else if (def.type === 'images' || def.type === 'list') it[k] = [];
     else it[k] = '';
   }
   return it;
@@ -907,7 +917,9 @@ function renderList(f, arr, key) {
     wrap.replaceChildren(bar, h('ol', { class: 'items' }, items));
     titles.forEach((fn) => fn());
   };
-  currentListRefresh = () => titles.forEach((fn) => fn());
+  // Više lista na istoj sekciji (npr. odjeljci i kolačići): svaka osvježava svoje naslove.
+  const prevRefresh = currentListRefresh;
+  currentListRefresh = () => { if (prevRefresh) prevRefresh(); titles.forEach((fn) => fn()); };
   paint();
   return wrap;
 }
@@ -1069,7 +1081,8 @@ function preview() {
   let html;
   try {
     const c = state.content;
-    html = renderPage(c, state.lang, previewOpts(c));
+    // U sekciji Politika privatnosti pregled pokazuje tu stranicu.
+    html = state.section === 'privacy' ? renderPrivacy(c, state.lang, previewOpts(c)) : renderPage(c, state.lang, previewOpts(c));
   } catch (e) {
     toast('Pregled nije moguć dok nisu popunjena sva obavezna polja.', 'err');
     return;

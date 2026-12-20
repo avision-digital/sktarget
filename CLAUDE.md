@@ -38,12 +38,15 @@
   (na zlatnim površinama tamnu); `-webkit-tap-highlight-color: transparent` na svemu.
 - Manji ekran, manji tekst: `html` font-size 96.875% do 1000px, 93.75% do 600px, 90% do 380px
   (sve u rem-ovima se smanji); polja ostaju 16px da iOS ne zumira.
-- Google mapa u Kontaktu se učitava tek na klik "Prikaži mapu" (`[data-map-gate]`, site.js), zbog
-  privatnosti; izbor se pamti u sessionStorage `sk-map` do zatvaranja kartice. Ne vraćati
-  automatsko učitavanje.
-- Politika privatnosti: `/privatnost`, `/english/privacy`, `/german/datenschutz`. Tekst je u
-  `lib/privacy.mjs` (sva tri jezika, datum `PRIVACY_UPDATED`), ne u adminu; link je u footeru i
-  ispod forme Učlani se. Kad se doda kolačić, servis ili nova forma, ažurirati i tu stranicu.
+- Google mapa u Kontaktu se prikazuje uvijek, bez klika (klub tako želi): iframe se učita sam
+  kad je blizu ekrana (IntersectionObserver u site.js). Politika privatnosti to navodi (Google
+  dobija IP i može postaviti kolačiće); ako se mapa promijeni, ažurirati i politiku.
+- Politika privatnosti: `/privatnost`, `/english/privacy`, `/german/datenschutz`. Tekst se uređuje
+  u adminu (sekcija "Politika privatnosti", `content/site.json` → `privacy`: datum izmjene, uvod,
+  odjeljci i tabela kolačića); `lib/privacy.mjs` ima samo natpise i izgled. U tekstu odjeljka
+  "## " je podnaslov, "- " stavka liste, a email i https:// linkovi postaju klikabilni. Admin
+  podržava listu unutar sekcije (`type: 'list'` u polju objekta). Link je u footeru i ispod
+  forme Učlani se. Kad se doda kolačić, servis ili nova forma, ažurirati i politiku.
 - Članstvo: treninzi od 11 godina (provjera u site.js i api/posalji.js, ne mijenjati). Za dijete
   mlađe od 16 prijavu šalje roditelj; mlađi od 18 prije učlanjenja donose pisanu saglasnost
   roditelja i rodni list (napomena ispod forme, FAQ i politika privatnosti).
