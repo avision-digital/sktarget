@@ -609,7 +609,7 @@
     }
   },
   "privacy": {
-    "updated": "2026-12-20",
+    "updated": "2026-12-21",
     "intro": {
       "bs": "Ovdje piše koje lične podatke Streljački klub Target prikuplja preko ovog sajta, zašto, koliko dugo ih čuva i koja prava imate.",
       "en": "This page explains which personal data Shooting Club Target collects through this website, why, how long it is kept and what rights you have.",
@@ -623,9 +623,9 @@
           "de": "Verantwortlich für Ihre Daten"
         },
         "text": {
-          "bs": "Streljački klub Target, Pirota bb, 72270 Travnik, Bosna i Hercegovina.\n\nEmail: streljackiklub.target@gmail.com\n\nOsoba zadužena za zaštitu ličnih podataka: Amila Repak.",
-          "en": "Streljački klub Target (Shooting Club Target), Pirota bb, 72270 Travnik, Bosnia and Herzegovina.\n\nEmail: streljackiklub.target@gmail.com\n\nPerson responsible for data protection: Amila Repak.",
-          "de": "Streljački klub Target (Schützenverein Target), Pirota bb, 72270 Travnik, Bosnien und Herzegowina.\n\nE-Mail: streljackiklub.target@gmail.com\n\nZuständig für den Datenschutz: Amila Repak."
+          "bs": "Streljački klub Target, Pirota bb, 72270 Travnik, Bosna i Hercegovina.\n\nID broj: 4236629140008\n\nEmail: streljackiklub.target@gmail.com\n\nOsoba zadužena za zaštitu ličnih podataka: Amila Repak.",
+          "en": "Streljački klub Target (Shooting Club Target), Pirota bb, 72270 Travnik, Bosnia and Herzegovina.\n\nID number: 4236629140008\n\nEmail: streljackiklub.target@gmail.com\n\nPerson responsible for data protection: Amila Repak.",
+          "de": "Streljački klub Target (Schützenverein Target), Pirota bb, 72270 Travnik, Bosnien und Herzegowina.\n\nID-Nummer: 4236629140008\n\nE-Mail: streljackiklub.target@gmail.com\n\nZuständig für den Datenschutz: Amila Repak."
         },
         "cookies": "ne"
       },
