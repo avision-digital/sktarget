@@ -287,7 +287,7 @@ body::after {
 .nav__bar {
   position: relative;
   z-index: 1;
-  max-width: calc(var(--max) - 2 * var(--pad) + 3rem);
+  max-width: calc(var(--max) - 2 * var(--pad));
   margin-inline: auto;
   height: 4.25rem;
   display: flex;
