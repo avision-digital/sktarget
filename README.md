@@ -9,6 +9,17 @@ Sajt kluba SK Target Travnik, na tri jezika (bosanski, engleski, njemački), s a
 - Politika privatnosti je na `/privatnost` (EN `/english/privacy`, DE `/german/datenschutz`); tekst se uređuje u adminu, sekcija "Politika privatnosti".
 - Admin panel je na `/admin`. Sadržaj se čuva kao commit u ovaj GitHub repo, a Vercel tada sam objavi novu verziju.
 
+## Domena sktarget.ba
+
+Glavna adresa je **https://sktarget.ba** (bez www); `www.sktarget.ba` i `sktarget.vercel.app` se trajno (301) preusmjeravaju na nju.
+
+1. Vercel → projekat sktarget → **Settings → Domains → Add Domain** → `sktarget.ba` → izabrati da se `www.sktarget.ba` preusmjerava na `sktarget.ba`.
+2. Kod registrara domene (DNS zona za sktarget.ba) upisati zapise koje Vercel prikaže, obično:
+   - `A` za `@` (sama domena): `76.76.21.21`
+   - `CNAME` za `www`: `cname.vercel-dns.com`
+   Postojeće A/AAAA zapise za `@` i `www` (parking stranica registrara) obrisati. MX zapise za mail ne dirati.
+3. Kad Vercel kod obje domene pokaže "Valid Configuration", HTTPS certifikat se napravi sam. Zatim Redeploy, da canonical, sitemap i hreflang dobiju novu adresu (build uzima `SITE_URL`, a bez nje Vercelovu produkcijsku domenu).
+
 ## Vercel
 
 Projekat je već povezan s ovim repoom. Svaki push na `main` se objavljuje sam. Postavke iz `vercel.json` (build komanda, folder `dist`, sigurnosna zaglavlja) ne treba dirati u Vercelu.
@@ -23,7 +34,7 @@ U Vercelu, **Settings → Environment Variables**, dodati (za Production):
 | `SMTP_PASS` | da, za forme | Google **lozinka za aplikaciju** za taj nalog (vidi ispod), ne obična lozinka. |
 | `MAIL_TO` | ne | Kome stižu prijave i pitanja. Zadano: ista adresa kao `SMTP_USER`. |
 | `SESSION_SECRET` | ne | Dug nasumičan tekst za potpis prijave. Ako ga nema, izvodi se iz lozinke i tokena. |
-| `SITE_URL` | ne | Glavna adresa sajta, npr. `https://ssktarget.ba`. Koristi se za canonical, hreflang i sitemap. Bez nje se uzima Vercelova produkcijska adresa. |
+| `SITE_URL` | ne | Glavna adresa sajta, npr. `https://sktarget.ba`. Koristi se za canonical, hreflang i sitemap. Bez nje se uzima Vercelova produkcijska adresa. |
 | `GITHUB_REPO` | ne | Zadano `avision-digital/sktarget`. |
 | `GITHUB_BRANCH` | ne | Zadano `main`. |
 
@@ -34,7 +45,7 @@ Nakon dodavanja varijabli treba pokrenuti novi deploy (Deployments → zadnji de
 1. Na Google nalogu kluba uključite **2-Step Verification** (myaccount.google.com → Security).
 2. Otvorite https://myaccount.google.com/apppasswords, upišite naziv (npr. "Sajt") i kliknite Create.
 3. Dobijenu lozinku od 16 slova upišite u Vercel kao `SMTP_PASS`, a adresu tog naloga kao `SMTP_USER`. Zatim Redeploy.
-4. Provjera bez slanja maila: prvo se prijavite na https://sktarget.vercel.app/admin, pa u istom pregledniku otvorite https://sktarget.vercel.app/api/posalji?provjera=1 (treba pisati "prijava uspjela"). Bez prijave adresa javlja da je provjera samo za admina.
+4. Provjera bez slanja maila: prvo se prijavite na https://sktarget.ba/admin, pa u istom pregledniku otvorite https://sktarget.ba/api/posalji?provjera=1 (treba pisati "prijava uspjela"). Bez prijave adresa javlja da je provjera samo za admina.
 
 Mail stiže na `MAIL_TO` (ako ga nema, na `SMTP_USER`); kod prijave za učlanjenje "Odgovori" ide direktno osobi koja se prijavila. Zaštita od botova (bez vanjskih servisa i bez "klikni slike" provjere):
 - Server izda potpisan izazov, a browser u pozadini (dok osoba popunjava formu) izračuna mali zadatak (proof-of-work). Bot koji šalje direktno na `/api/posalji` bez toga biva odbijen.

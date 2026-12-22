@@ -4,6 +4,10 @@
 - Naziv kluba je samo "SK Target" (puni: "SK Target Travnik"), nigdje "SSK" ni
   "Sportski streljački klub". Logo kluba (slika) ostaje kakav jeste.
 - Repo: avision-digital/sktarget, hosting Vercel (push na `main` se sam objavi).
+- Domena: glavna adresa je https://sktarget.ba (bez www); www i sktarget.vercel.app idu na nju
+  (301). Canonical, hreflang, sitemap i security.txt uzimaju adresu iz `SITE_URL` ili Vercelove
+  produkcijske domene (build.mjs). Preusmjerenje sa sktarget.vercel.app je u `vercel.json`
+  (dodati tek kad sktarget.ba radi, inače sajt prestane raditi).
 - Sajt je statički, bez paketa: `node scripts/build.mjs` pravi `dist/` iz `content/site.json`
   (šablon `lib/render.mjs`, tekstovi `lib/i18n.mjs`, pravila sadržaja `lib/schema.mjs`).
 - Svaki tekst postoji na tri jezika (bs, en, de); izmjena teksta ide u sve tri verzije.

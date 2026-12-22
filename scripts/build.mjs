@@ -84,6 +84,13 @@ async function main() {
   if (siteUrl) robots.push('', `Sitemap: ${siteUrl}/sitemap.xml`);
   await writeFile(path.join(DIST, 'robots.txt'), robots.join('\n') + '\n');
 
+  // security.txt: kome se javlja sigurnosni problem na sajtu (RFC 9116). Vrijedi godinu dana od builda.
+  const expires = new Date(Date.now() + 365 * 24 * 3600 * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const sec = [`Contact: mailto:${content.settings.email}`, `Expires: ${expires}`, 'Preferred-Languages: bs, en, de'];
+  if (siteUrl) sec.push(`Canonical: ${siteUrl}/.well-known/security.txt`);
+  await mkdir(path.join(DIST, '.well-known'), { recursive: true });
+  await writeFile(path.join(DIST, '.well-known/security.txt'), sec.join('\n') + '\n');
+
   if (siteUrl) {
     const today = new Date().toISOString().slice(0, 10);
     // Grupa stranica (početna ili jedan članak) na tri jezika, sa hreflang vezama.
