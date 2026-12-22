@@ -540,11 +540,11 @@ body::after {
 /* Telefon: veći naslov i brojevi; naslov site.js smanji tačno koliko treba da svaki red stane,
    a brojevi i nazivi prate širinu svoje kartice (i trocifreni broj dana stane). */
 @media (max-width: 599.98px) {
-  .cup__title { font-size: 6.5rem; }
+  .cup__title { font-size: 4.2rem; }
   .cup__list { gap: 0.45rem; }
   .cup__unit { padding-inline: 0.15rem; }
-  .cup__num { font-size: min(3.8rem, 62cqi); }
-  .cup__label { font-size: min(0.85rem, 16cqi); letter-spacing: 0.1em; white-space: nowrap; }
+  .cup__num { font-size: min(3.2rem, 52cqi); }
+  .cup__label { font-size: min(0.78rem, 14cqi); letter-spacing: 0.1em; white-space: nowrap; }
 }
 @media (min-width: 1000px) {
   .cup__inner { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(3rem, 6vw, 6rem); }
