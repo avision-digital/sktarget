@@ -773,19 +773,92 @@
     const msg = $('.form__msg', ask);
     const btn = $('button[type="submit"]', ask);
     on(input, 'input', () => { input.closest('.ask__field').classList.remove('is-invalid'); input.removeAttribute('aria-invalid'); });
+    const dlg = $('.askdlg');
+    const cform = $('#ask-contact');
+    let openDlg = null;
+    if (msg) msg.id = msg.id || 'ask-msg';
+    const askBad = () => { input.closest('.ask__field').classList.add('is-invalid'); input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', msg ? msg.id : ''); input.focus(); };
     on(ask, 'submit', (e) => {
       e.preventDefault();
-      if (btn.getAttribute('aria-busy') === 'true') return;
       const question = input.value.trim();
-      if (!question) { input.closest('.ask__field').classList.add('is-invalid'); input.setAttribute('aria-invalid', 'true'); input.focus(); return say(msg, M.askEmpty, false); }
-      const label = btn.textContent;
+      if (!question) { askBad(); return say(msg, M.askEmpty, false); }
       if (ask.elements.website && ask.elements.website.value) { ask.reset(); return say(msg, M.askSent, true); }
-      busy(btn, true, label);
-      send(ask, { kind: 'ask', question, website: ask.elements.website ? ask.elements.website.value : '' })
-        .then(() => { ask.reset(); say(msg, M.askSent, true); })
-        .catch((err) => say(msg, sendError(err), false))
-        .finally(() => busy(btn, false, label));
+      if (openDlg) openDlg(question);
     });
+
+    /* Drugi korak: prozor za kontakt (ime i email ili telefon), jer bez kontakta klub ne može odgovoriti.
+       Fokus ostaje u prozoru, Esc ili klik pored zatvara. */
+    if (dlg && cform) {
+      const cf = cform.elements;
+      const cmsg = $('.form__msg', cform);
+      const cbtn = $('button[type="submit"]', cform);
+      const qBox = $('[data-askdlg-q]', dlg);
+      const panel = $('.askdlg__panel', dlg);
+      const outside = [$('main'), $('header.nav'), $('footer'), $('.to-top'), $('.skip')].filter(Boolean);
+      cmsg.id = 'askdlg-msg';
+      let question = '';
+      const clearBad = (el) => { const fl = el.closest('.field'); if (fl) fl.classList.remove('is-invalid'); el.removeAttribute('aria-invalid'); };
+      const cbad = (el, text) => { const fl = el.closest('.field'); if (fl) fl.classList.add('is-invalid'); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', cmsg.id); el.focus(); say(cmsg, text, false); };
+      $$('input', cform).forEach((el) => on(el, 'input', () => {
+        clearBad(el);
+        // Email i telefon su "jedno od dva": upis u jedno skida grešku i s drugog.
+        if (el === cf.email || el === cf.phone) [cf.email, cf.phone].forEach(clearBad);
+      }));
+      on(cf.name, 'input', () => { const v = cf.name.value.replace(/\d/g, ''); if (v !== cf.name.value) cf.name.value = v; });
+      const busyNow = () => cbtn.getAttribute('aria-busy') === 'true';
+      openDlg = (q) => {
+        question = q;
+        qBox.textContent = q;
+        dlg.hidden = false;
+        root.classList.add('lb-open');
+        outside.forEach((el) => { el.inert = true; });
+        if (animate) {
+          gsap.fromTo(dlg, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+          gsap.fromTo(panel, { y: 24, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: 'power3.out' });
+        }
+        (!cf.name.value ? cf.name : !cf.email.value && !cf.phone.value ? cf.email : cbtn).focus();
+      };
+      const closeDlg = (sent) => {
+        const done = () => {
+          dlg.hidden = true;
+          root.classList.remove('lb-open');
+          outside.forEach((el) => { el.inert = false; });
+          input.focus({ preventScroll: true });
+          if (sent) say(msg, M.askSent, true);
+        };
+        if (animate) gsap.to(dlg, { opacity: 0, duration: 0.25, onComplete: done }); else done();
+      };
+      on($('[data-askdlg-close]', dlg), 'click', () => { if (!busyNow()) closeDlg(false); });
+      on(dlg, 'click', (e) => { if (e.target === dlg && !busyNow()) closeDlg(false); });
+      on(d, 'keydown', (e) => {
+        if (dlg.hidden) return;
+        if (e.key === 'Escape') { if (!busyNow()) closeDlg(false); }
+        else if (e.key === 'Tab') {
+          const f = $$('a[href], button, input', dlg).filter((el) => !el.disabled && el.offsetParent !== null);
+          const first = f[0];
+          const last = f[f.length - 1];
+          if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      on(cform, 'submit', (e) => {
+        e.preventDefault();
+        if (busyNow()) return;
+        const name = cf.name.value.trim();
+        const email = cf.email.value.trim();
+        const phone = cf.phone.value.trim();
+        if (!name) return cbad(cf.name, M.askName);
+        if (!email && !phone) { cf.phone.closest('.field').classList.add('is-invalid'); return cbad(cf.email, M.askContact); }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return cbad(cf.email, M.email);
+        if (phone && !/^\+?\d{6,20}$/.test(phone.replace(/[\s\-/().]/g, ''))) return cbad(cf.phone, M.phone);
+        const label = cbtn.textContent;
+        busy(cbtn, true, label);
+        send(ask, { kind: 'ask', question, name, email, phone, website: ask.elements.website ? ask.elements.website.value : '' })
+          .then(() => { ask.reset(); cform.reset(); closeDlg(true); })
+          .catch((err) => say(cmsg, sendError(err), false))
+          .finally(() => busy(cbtn, false, label));
+      });
+    }
   }
 
   /* ---------- Brojači u statistici ---------- */

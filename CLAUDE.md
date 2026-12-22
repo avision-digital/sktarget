@@ -82,6 +82,9 @@
   `box-shadow`, ne `border`, da se ne suzi).
 - Česta pitanja (od 1000px): lijeva strana je iste visine kao lista pitanja, kartica
   "Postavite nam pitanje" stoji na dnu.
+- Pitanje se šalje u dva koraka: "Pošalji" otvara prozor za kontakt (`.askdlg`, `#ask-contact`):
+  ime i email ili telefon (bar jedno). Server (`api/posalji.js`, kind "ask") odbija pitanje bez
+  kontakta; Reply-To je email pošiljaoca ako ga je upisao.
 - Kontakt: email i telefoni lijevo, mapa desno, ispod tanka kartica cijelom širinom
   (lokacija, radno vrijeme, dugme za Google Maps).
 - Učlani se: lijevi okvir zadrži visinu kad se poruka razvuče, poruka ne može biti niža od

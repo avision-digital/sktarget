@@ -146,14 +146,19 @@ export default handler(async (req, res) => {
       note: 'Odgovorite direktno na ovaj email: odgovor ide osobi koja se prijavila.',
     };
   } else {
-    const question = clean(b.question, 600);
-    if (!question) throw new HttpError(400, 'Upišite pitanje.', { body: { field: 'required' } });
-    spam = links(question) > 1;
+    const f = { question: clean(b.question, 600), name: one(b.name, 80), email: one(b.email, 120), phone: one(b.phone, 25) };
+    if (!f.question) throw new HttpError(400, 'Upišite pitanje.', { body: { field: 'required' } });
+    // Bez kontakta klub ne može odgovoriti: ime i bar jedno od email / telefon.
+    if (!f.name || (!f.email && !f.phone)) throw new HttpError(400, 'Upišite ime i email ili broj telefona.', { body: { field: 'required' } });
+    if (f.email && !EMAIL_RE.test(f.email)) throw new HttpError(400, 'Neispravan email.', { body: { field: 'email' } });
+    if (f.phone && !/^\+?\d{6,20}$/.test(f.phone.replace(/[\s\-/().]/g, ''))) throw new HttpError(400, 'Neispravan broj telefona.', { body: { field: 'phone' } });
+    spam = links(`${f.name} ${f.phone}`) > 0 || links(f.question) > 1;
     mail = {
-      subject: 'Novo pitanje sa sajta',
+      subject: `Novo pitanje sa sajta: ${f.name}`,
       title: 'Novo pitanje sa sajta (Česta pitanja)',
-      rows: [['Pitanje', question], ['Poslano', when()]],
-      note: 'Pitanje je poslano anonimno, bez kontakta pošiljaoca.',
+      rows: [['Pitanje', f.question], ['Ime i prezime', f.name], ['Email', f.email], ['Telefon', f.phone], ['Poslano', when()]],
+      replyTo: f.email ? { name: f.name, email: f.email } : undefined,
+      note: f.email ? 'Odgovorite direktno na ovaj email: odgovor ide osobi koja je postavila pitanje.' : 'Osoba je ostavila samo broj telefona: odgovorite pozivom ili porukom.',
     };
   }
 
