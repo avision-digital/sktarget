@@ -11,7 +11,7 @@ Sajt kluba SK Target Travnik, na tri jezika (bosanski, engleski, njemački), s a
 
 ## Domena sktarget.ba
 
-Glavna adresa je **https://sktarget.ba** (bez www); `www.sktarget.ba` i `sktarget.vercel.app` se trajno (301) preusmjeravaju na nju.
+Glavna adresa je **https://sktarget.ba** (bez www); `www.sktarget.ba` se trajno preusmjerava na nju. Adresa `sktarget.vercel.app` je uklonjena iz projekta.
 
 1. Vercel → projekat sktarget → **Settings → Domains → Add Domain** → `sktarget.ba` → izabrati da se `www.sktarget.ba` preusmjerava na `sktarget.ba`.
 2. DNS je kod Globalhosta (global.ba → Domene → sktarget.ba → DNS Management), nameserveri ostaju njihovi. Upisano je:
@@ -20,7 +20,6 @@ Glavna adresa je **https://sktarget.ba** (bez www); `www.sktarget.ba` i `sktarge
    - `MX` `sktarget.ba` → `mail.sktarget.ba` i `A` `mail.sktarget.ba` → `185.99.0.241` (mail ostaje na Globalhostu)
    Panel ne dozvoljava da se CNAME u istom snimanju zamijeni A zapisom istog imena: prvo obrisati i snimiti, pa dodati.
 3. HTTPS certifikat Vercel pravi sam kad su obje domene zelene. Canonical, sitemap i hreflang uzimaju `SITE_URL`, a na Vercelu bez nje https://sktarget.ba.
-4. `sktarget.vercel.app` se trajno preusmjerava na sktarget.ba (`vercel.json`).
 
 ## Vercel
 

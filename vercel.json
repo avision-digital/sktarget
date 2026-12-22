@@ -7,17 +7,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "sktarget.vercel.app"
-        }
-      ],
-      "destination": "https://sktarget.ba/:path*",
-      "permanent": true
-    },
-    {
       "source": "/index",
       "destination": "/",
       "permanent": true

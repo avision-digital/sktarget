@@ -5,8 +5,8 @@
   "Sportski streljački klub". Logo kluba (slika) ostaje kakav jeste.
 - Repo: avision-digital/sktarget, hosting Vercel (push na `main` se sam objavi).
 - Domena: glavna adresa je https://sktarget.ba (bez www). DNS je kod Globalhosta (A @ i CNAME www
-  prema Vercelu, mail ostaje na Globalhostu). www se preusmjerava u Vercel Domains, a
-  sktarget.vercel.app u `vercel.json` (trajno). Canonical, hreflang, sitemap i security.txt
+  prema Vercelu, mail ostaje na Globalhostu). www se preusmjerava u Vercel Domains;
+  sktarget.vercel.app je uklonjen iz projekta (korisnik ga ne želi vratiti). Canonical, hreflang, sitemap i security.txt
   uzimaju `SITE_URL`, a na Vercelu bez nje https://sktarget.ba (build.mjs).
 - Sajt je statički, bez paketa: `node scripts/build.mjs` pravi `dist/` iz `content/site.json`
   (šablon `lib/render.mjs`, tekstovi `lib/i18n.mjs`, pravila sadržaja `lib/schema.mjs`).
