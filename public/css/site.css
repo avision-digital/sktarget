@@ -515,20 +515,21 @@ body::after {
 /* ---------- Odbrojavanje do kupa ---------- */
 .cup { position: relative; overflow: hidden; padding-block: clamp(2.25rem, 4.5vw, 3.75rem); background: radial-gradient(60% 120% at 0% 50%, rgba(255, 215, 0, 0.1), transparent 60%), var(--bg-2); border-block: 1px solid var(--line); }
 .cup__inner { display: grid; gap: 2.5rem; align-items: center; }
+.cup__inner > * { min-width: 0; }
 .cup__title { margin: 0.9rem 0 0; font-family: var(--display); font-size: clamp(3rem, 6.4vw, 6.5rem); font-weight: 800; line-height: 0.88; text-transform: uppercase; }
 /* "Travnik" sam u svom redu i žut; ostatak iste veličine ispod, uvijek u jednom redu (site.js smanji ako ne stane). */
 .cup__first { display: block; width: fit-content; white-space: nowrap; color: var(--gold); }
 .cup__rest { display: block; width: fit-content; white-space: nowrap; }
 .cup__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
 .cup__unit {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; container-type: inline-size;
   display: flex; flex-direction: column; align-items: center;
   padding: clamp(1rem, 2.5vw, 1.75rem) 0.25rem clamp(0.9rem, 2vw, 1.4rem);
   border-radius: var(--r); border: 1px solid var(--line);
   background: linear-gradient(180deg, #171717, #101010);
 }
 .cup__unit::before { content: ""; position: absolute; left: 18%; right: 18%; top: 0; height: 2px; border-radius: 2px; background: var(--gold); }
-.cup__num { display: block; font-family: var(--display); font-size: clamp(2.3rem, 8vw, 5.25rem); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.cup__num { display: block; font-family: var(--display); font-size: min(clamp(2.3rem, 8vw, 5.25rem), 56cqi); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; }
 .cup__label { margin-top: 0.6rem; font-size: clamp(0.62rem, 1.1vw, 0.78rem); font-weight: 700; letter-spacing: 0.18em; color: var(--muted); }
 .cup__live { display: flex; justify-content: center; gap: 1.2rem; font-size: clamp(2.6rem, 6vw, 4rem); }
 .cup__live span { display: inline-block; animation: bob 1.6s ease-in-out infinite alternate; }
@@ -536,6 +537,15 @@ body::after {
 .cup__live span:nth-child(3) { animation-delay: 0.4s; }
 @keyframes bob { to { transform: translateY(-0.5rem) rotate(6deg); } }
 .cup.is-live .cup__list { display: none; }
+/* Telefon: veći naslov i brojevi; naslov site.js smanji tačno koliko treba da svaki red stane,
+   a brojevi i nazivi prate širinu svoje kartice (i trocifreni broj dana stane). */
+@media (max-width: 599.98px) {
+  .cup__title { font-size: 6.5rem; }
+  .cup__list { gap: 0.45rem; }
+  .cup__unit { padding-inline: 0.15rem; }
+  .cup__num { font-size: min(3.8rem, 62cqi); }
+  .cup__label { font-size: min(0.85rem, 16cqi); letter-spacing: 0.1em; white-space: nowrap; }
+}
 @media (min-width: 1000px) {
   .cup__inner { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(3rem, 6vw, 6rem); }
 }
@@ -957,15 +967,19 @@ html.lb-open { overflow: hidden; }
 .ccard--phones { grid-area: phones; }
 .ccard--place { grid-area: place; }
 .phones { width: 100%; }
-.phones li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
-.phones li:last-child { border-bottom: 0; padding-bottom: 0; }
+.phones li { border-bottom: 1px solid var(--line); }
+.phones li:last-child { border-bottom: 0; }
+/* Cijeli red (broj i ime) je link za poziv. */
+.phones__row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; padding: 0.8rem 0; border-radius: 0.5rem; }
+.phones li:last-child .phones__row { padding-bottom: 0; }
 .phones__num { font-family: var(--display); font-size: clamp(1.45rem, 2.2vw, 1.85rem); font-weight: 800; line-height: 1.1; transition: color 0.3s; }
-.phones__num:hover { color: var(--gold); }
-.phones__role { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+.phones__row:hover .phones__num, .phones__row:focus-visible .phones__num { color: var(--gold); }
+.phones__row:hover .phones__role { color: var(--soft); }
+.phones__role { color: var(--muted); font-size: 0.9rem; font-weight: 600; transition: color 0.3s; }
 /* Telefon: broj i ime uvijek u istom redu; slova prate širinu kartice. */
 @media (max-width: 599.98px) {
   .phones { container-type: inline-size; }
-  .phones li { flex-wrap: nowrap; gap: 0.6rem; }
+  .phones__row { flex-wrap: nowrap; gap: 0.6rem; }
   .phones__num { flex: none; white-space: nowrap; font-size: min(1.45rem, 6cqi); }
   .phones__role { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: min(0.9rem, 3.55cqi); }
 }
