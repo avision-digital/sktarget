@@ -779,6 +779,11 @@ input:-webkit-autofill { -webkit-text-fill-color: var(--text); -webkit-box-shado
 .quote__text { max-width: 58rem; margin-inline: auto; font-family: var(--display); font-size: clamp(2.1rem, 4.6vw, 4.25rem); font-weight: 600; line-height: 1.02; text-wrap: balance; }
 .quote__author { display: inline-flex; align-items: center; gap: 0.9rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
 .quote__line { width: 2.5rem; height: 1px; background: var(--gold); }
+/* Telefon: ime autora uvijek u jednom redu (manja slova i razmak umjesto prelamanja). */
+@media (max-width: 599.98px) {
+  .quote__author { white-space: nowrap; gap: 0.6rem; font-size: clamp(0.58rem, 2.85vw, 0.82rem); letter-spacing: 0.1em; }
+  .quote__line { width: 1.5rem; flex: none; }
+}
 
 /* ---------- Galerija: redovi iste visine koji se uvijek popune (bez praznih mjesta) ---------- */
 .gallery__grid {
