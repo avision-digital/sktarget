@@ -992,13 +992,13 @@
 
     const showLoader = loader && root.classList.contains('show-loader');
     if (showLoader && getComputedStyle(loader).visibility !== 'hidden') {
-      // CSS crta metu, pogodak i logo (gotovo oko 2,25 s od početka učitavanja); logo se zadrži,
-      // pa loader odlazi gore oko 3 s.
+      // CSS crta metu, pogodak i logo (gotovo oko 1,8 s od početka učitavanja); logo se zadrži,
+      // pa loader odlazi gore oko 2,3 s.
       loader.style.animation = 'none';
-      const left = Math.max(0, 3 - performance.now() / 1000);
+      const left = Math.max(0, 2.3 - performance.now() / 1000);
       gsap.timeline({ delay: left })
-        .to('.loader__stage', { scale: 0.92, autoAlpha: 0, duration: 0.45, ease: 'power2.in' })
-        .to(loader, { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '-=0.1')
+        .to('.loader__stage', { scale: 0.92, autoAlpha: 0, duration: 0.4, ease: 'power2.in' })
+        .to(loader, { yPercent: -100, duration: 0.85, ease: 'power4.inOut' }, '-=0.1')
         .call(removeLoader)
         .add(intro(), '-=0.35');
     } else {
