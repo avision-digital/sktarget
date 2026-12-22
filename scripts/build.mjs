@@ -16,7 +16,8 @@ const exists = (p) => readFile(p).then(() => true, () => false);
 const sha256 = (s, enc = 'hex') => createHash('sha256').update(s).digest(enc);
 
 function siteUrlFromEnv() {
-  const raw = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
+  // Na Vercelu je glavna adresa uvijek domena kluba (i za preview, da Google vidi samo nju).
+  const raw = process.env.SITE_URL || (process.env.VERCEL ? 'https://sktarget.ba' : '');
   if (!raw) return '';
   try { const u = new URL(raw); return u.origin; } catch { return ''; }
 }

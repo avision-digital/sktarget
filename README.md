@@ -14,11 +14,13 @@ Sajt kluba SK Target Travnik, na tri jezika (bosanski, engleski, njemački), s a
 Glavna adresa je **https://sktarget.ba** (bez www); `www.sktarget.ba` i `sktarget.vercel.app` se trajno (301) preusmjeravaju na nju.
 
 1. Vercel → projekat sktarget → **Settings → Domains → Add Domain** → `sktarget.ba` → izabrati da se `www.sktarget.ba` preusmjerava na `sktarget.ba`.
-2. Kod registrara domene (DNS zona za sktarget.ba) upisati zapise koje Vercel prikaže, obično:
-   - `A` za `@` (sama domena): `76.76.21.21`
-   - `CNAME` za `www`: `cname.vercel-dns.com`
-   Postojeće A/AAAA zapise za `@` i `www` (parking stranica registrara) obrisati. MX zapise za mail ne dirati.
-3. Kad Vercel kod obje domene pokaže "Valid Configuration", HTTPS certifikat se napravi sam. Zatim Redeploy, da canonical, sitemap i hreflang dobiju novu adresu (build uzima `SITE_URL`, a bez nje Vercelovu produkcijsku domenu).
+2. DNS je kod Globalhosta (global.ba → Domene → sktarget.ba → DNS Management), nameserveri ostaju njihovi. Upisano je:
+   - `A` `sktarget.ba` → `216.198.79.1` (Vercel)
+   - `CNAME` `www.sktarget.ba` → `c561b47d9571c97d.vercel-dns-017.com` (Vercel)
+   - `MX` `sktarget.ba` → `mail.sktarget.ba` i `A` `mail.sktarget.ba` → `185.99.0.241` (mail ostaje na Globalhostu)
+   Panel ne dozvoljava da se CNAME u istom snimanju zamijeni A zapisom istog imena: prvo obrisati i snimiti, pa dodati.
+3. HTTPS certifikat Vercel pravi sam kad su obje domene zelene. Canonical, sitemap i hreflang uzimaju `SITE_URL`, a na Vercelu bez nje https://sktarget.ba.
+4. `sktarget.vercel.app` se trajno preusmjerava na sktarget.ba (`vercel.json`).
 
 ## Vercel
 
@@ -34,7 +36,7 @@ U Vercelu, **Settings → Environment Variables**, dodati (za Production):
 | `SMTP_PASS` | da, za forme | Google **lozinka za aplikaciju** za taj nalog (vidi ispod), ne obična lozinka. |
 | `MAIL_TO` | ne | Kome stižu prijave i pitanja. Zadano: ista adresa kao `SMTP_USER`. |
 | `SESSION_SECRET` | ne | Dug nasumičan tekst za potpis prijave. Ako ga nema, izvodi se iz lozinke i tokena. |
-| `SITE_URL` | ne | Glavna adresa sajta, npr. `https://sktarget.ba`. Koristi se za canonical, hreflang i sitemap. Bez nje se uzima Vercelova produkcijska adresa. |
+| `SITE_URL` | ne | Glavna adresa sajta, npr. `https://sktarget.ba`. Koristi se za canonical, hreflang i sitemap. Na Vercelu je bez nje https://sktarget.ba. |
 | `GITHUB_REPO` | ne | Zadano `avision-digital/sktarget`. |
 | `GITHUB_BRANCH` | ne | Zadano `main`. |
 
