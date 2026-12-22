@@ -382,6 +382,8 @@
   if (grid && moreBtn) {
     on(moreBtn, 'click', () => {
       const open = !grid.classList.contains('is-expanded');
+      // Kod "Prikaži manje" dugme ostaje na istom mjestu na ekranu (stranica se ne spusti do footera).
+      const btnTop = moreBtn.getBoundingClientRect().top;
       grid.classList.toggle('is-expanded', open);
       moreBtn.setAttribute('aria-expanded', String(open));
       moreBtn.textContent = open ? M.showLess : M.showMore;
@@ -391,7 +393,9 @@
         const first = $('a', extra[0]);
         if (first) first.focus({ preventScroll: true });
       } else {
-        grid.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        const top = Math.max(0, window.scrollY + moreBtn.getBoundingClientRect().top - Math.min(btnTop, window.innerHeight * 0.7));
+        window.scrollTo({ top, behavior: 'instant' });
+        moreBtn.focus({ preventScroll: true });
       }
       if (animate) window.ScrollTrigger.refresh();
     });
