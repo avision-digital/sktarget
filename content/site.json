@@ -81,151 +81,443 @@
   ],
   "news": [
     {
-      "image": "assets/img/news/n7.webp",
-      "date": "2026-02-13",
+      "image": "assets/img/news/fb/tesanj-open-2026-01.webp",
+      "date": "2026-12-14",
       "title": {
-        "bs": "PROSLAVA I SVEČANOST",
-        "en": "CELEBRATION AND CEREMONY",
-        "de": "FEIER UND FESTAKT"
+        "bs": "TEŠANJ OPEN 2026",
+        "en": "TEŠANJ OPEN 2026",
+        "de": "TEŠANJ OPEN 2026"
       },
       "text": {
-        "bs": "U Travniku održana otvorena svečana akademija povodom 10. godišnjice postojanja SK Target.",
-        "en": "An open ceremonial academy marking the 10th anniversary of SK Target was held in Travnik.",
-        "de": "In Travnik fand eine öffentliche Festakademie zum 10-jährigen Bestehen des SK Target statt."
+        "bs": "Na Tešanj Openu, posljednjem takmičenju u godini, naša ekipa osvojila je 5. mjesto, a Darian Pašić bronzu.",
+        "en": "At Tešanj Open, the last competition of the year, our team took 5th place and Darian Pašić won bronze.",
+        "de": "Beim Tešanj Open, dem letzten Wettkampf des Jahres, belegte unser Team den 5. Platz und Darian Pašić gewann Bronze."
       },
       "body": {
-        "bs": "",
-        "en": "",
-        "de": ""
+        "bs": "Naši strijelci nastupili su na posljednjem ovogodišnjem takmičenju, Tešanj Openu, i ostvarili zapažene rezultate.\n\nU jakoj konkurenciji TARGET TEAM TRAVNIK osvojio je 5. mjesto u ekipnom plasmanu, a pojedinačno su se istakli:\n\n- Darian Pašić – 3. mjesto\n- Luka Radić – 5. mjesto\n\nČestitamo svim našim strijelcima na nastupu i ostvarenim rezultatima! Domaćinu zahvaljujemo na gostoprimstvu, odličnoj organizaciji i lijepom druženju.\n\nGodinu završavamo ponosni na naš tim, uz još jedno vrijedno takmičarsko iskustvo i motivaciju za nove uspjehe!",
+        "en": "Our shooters competed at Tešanj Open, the last competition of the year, and achieved notable results.\n\nIn strong competition, TARGET TEAM TRAVNIK took 5th place in the team ranking, and individually the standouts were:\n\n- Darian Pašić – 3rd place\n- Luka Radić – 5th place\n\nCongratulations to all our shooters on their performance and results! We thank the host for their hospitality, excellent organisation and a great time together.\n\nWe end the year proud of our team, with another valuable competition experience and motivation for new successes!",
+        "de": "Unsere Schützen traten beim Tešanj Open, dem letzten Wettkampf des Jahres, an und erzielten beachtliche Ergebnisse.\n\nIn starker Konkurrenz belegte TARGET TEAM TRAVNIK den 5. Platz in der Mannschaftswertung, in der Einzelwertung zeichneten sich aus:\n\n- Darian Pašić – 3. Platz\n- Luka Radić – 5. Platz\n\nWir gratulieren allen unseren Schützen zu ihrem Auftritt und ihren Ergebnissen! Dem Gastgeber danken wir für die Gastfreundschaft, die hervorragende Organisation und das schöne Beisammensein.\n\nWir beenden das Jahr stolz auf unser Team, mit einer weiteren wertvollen Wettkampferfahrung und Motivation für neue Erfolge!"
       },
-      "images": [],
-      "slug": "svecana-akademija-10-godina"
+      "images": [
+        "assets/img/news/fb/tesanj-open-2026-02.webp",
+        "assets/img/news/fb/tesanj-open-2026-03.webp",
+        "assets/img/news/fb/tesanj-open-2026-04.webp",
+        "assets/img/news/fb/tesanj-open-2026-05.webp",
+        "assets/img/news/fb/tesanj-open-2026-06.webp",
+        "assets/img/news/fb/tesanj-open-2026-07.webp",
+        "assets/img/news/fb/tesanj-open-2026-08.webp",
+        "assets/img/news/fb/tesanj-open-2026-09.webp",
+        "assets/img/news/fb/tesanj-open-2026-10.webp"
+      ],
+      "slug": "tesanj-open-2026"
     },
     {
-      "image": "assets/img/news/n6.webp",
-      "date": "2026-02-12",
+      "image": "assets/img/news/fb/turnir-dan-drzavnosti-2026-01.webp",
+      "date": "2026-11-24",
       "title": {
-        "bs": "NAJAVA DOGAĐAJA",
-        "en": "EVENT ANNOUNCEMENT",
-        "de": "VERANSTALTUNGSANKÜNDIGUNG"
+        "bs": "TURNIR ZA ŠKOLE",
+        "en": "SCHOOL TOURNAMENT",
+        "de": "SCHULTURNIER"
       },
       "text": {
-        "bs": "SK Target organizuje svečanu akademiju povodom 10. godišnjice postojanja.",
-        "en": "SK Target is organizing a solemn academy on the occasion of the 10th anniversary.",
-        "de": "Der SK Target organisiert eine feierliche Akademie anlässlich des 10-jährigen Bestehens."
+        "bs": "U našoj streljani održan je tradicionalni turnir vazdušnom puškom za učenike osnovnih i srednjih škola povodom Dana državnosti BiH.",
+        "en": "Our shooting range hosted the traditional air rifle tournament for primary and secondary school pupils on the occasion of BiH Statehood Day.",
+        "de": "In unserem Schießstand fand anlässlich des Staatsfeiertags von BiH das traditionelle Luftgewehrturnier für Grund- und Mittelschüler statt."
       },
       "body": {
-        "bs": "",
-        "en": "",
-        "de": ""
+        "bs": "U ponedjeljak, 23. novembra 2026. godine, u našoj streljani održan je tradicionalni turnir u sportskom streljaštvu vazdušnom puškom za učenice i učenike osnovnih i srednjih škola s područja općine Travnik, povodom Dana državnosti Bosne i Hercegovine.\n\nMladi strijelci su se takmičili u četiri pojedinačne kategorije te ekipnoj konkurenciji, pokazavši veliku želju, koncentraciju i sportski duh.\n\nZahvaljujemo se svim učenicima, učenicama i njihovim nastavnicima na odzivu, fer-pleju i odličnom druženju.\n\nČestitamo najuspješnijima i radujemo se novim susretima!",
+        "en": "On Monday, 23 November 2026, our shooting range hosted the traditional air rifle tournament for primary and secondary school pupils from the Municipality of Travnik, on the occasion of the Statehood Day of Bosnia and Herzegovina.\n\nThe young shooters competed in four individual categories and a team competition, showing great determination, concentration and sporting spirit.\n\nWe thank all the pupils and their teachers for taking part, for their fair play and for a great time together.\n\nCongratulations to the most successful competitors, and we look forward to seeing everyone again!",
+        "de": "Am Montag, dem 23. November 2026, fand in unserem Schießstand anlässlich des Staatsfeiertags von Bosnien und Herzegowina das traditionelle Luftgewehrturnier für Schülerinnen und Schüler der Grund- und Mittelschulen der Gemeinde Travnik statt.\n\nDie jungen Schützen traten in vier Einzelkategorien und einem Mannschaftswettbewerb an und zeigten großen Ehrgeiz, Konzentration und Sportsgeist.\n\nWir danken allen Schülerinnen, Schülern und ihren Lehrkräften für die Teilnahme, das faire Spiel und das schöne Beisammensein.\n\nHerzlichen Glückwunsch an die Besten, wir freuen uns auf ein Wiedersehen!"
       },
-      "images": [],
-      "slug": "najava-svecane-akademije"
+      "images": [
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-02.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-03.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-04.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-05.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-06.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-07.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-08.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-09.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-10.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-11.webp",
+        "assets/img/news/fb/turnir-dan-drzavnosti-2026-12.webp"
+      ],
+      "slug": "turnir-dan-drzavnosti-2026"
     },
     {
-      "image": "assets/img/news/n5.webp",
-      "date": "2026-02-10",
+      "image": "assets/img/news/fb/jubilej-ssk-vitez-01.webp",
+      "date": "2026-11-16",
       "title": {
-        "bs": "NOVI USPJEH",
-        "en": "NEW SUCCESS",
-        "de": "NEUER ERFOLG"
+        "bs": "JUBILEJ SSK VITEZ",
+        "en": "SSK VITEZ ANNIVERSARY",
+        "de": "JUBILÄUM SSK VITEZ"
       },
       "text": {
-        "bs": "Targetovci uzeli vrijedne nagrade na izboru sportista 2025. godine općine Travnik.",
-        "en": "Target members received valuable awards at the 2025 Athlete of the Year selection in Travnik municipality.",
-        "de": "Target-Mitglieder erhielten wertvolle Preise bei der Sportlerwahl 2025 der Gemeinde Travnik."
+        "bs": "Predsjednica Amila Repak i trenerica Zilka Kasumović prisustvovale su obilježavanju jubileja Streljačko-streličarskog kluba Vitez.",
+        "en": "President Amila Repak and coach Zilka Kasumović attended the anniversary celebration of the Vitez Shooting and Archery Club.",
+        "de": "Präsidentin Amila Repak und Trainerin Zilka Kasumović nahmen an der Jubiläumsfeier des Schützen- und Bogenschützenvereins Vitez teil."
       },
       "body": {
-        "bs": "",
-        "en": "",
-        "de": ""
+        "bs": "Dana 11. 11. 2026. godine predsjednica kluba Amila Repak i trenerica Zilka Kasumović prisustvovale su obilježavanju jubileja postojanja Streljačko-streličarskog kluba Vitez iz Viteza.\n\nOvom prilikom zahvaljujemo se Dominiku Gariću i upravi kluba Vitez na srdačnom pozivu i gostoprimstvu.\n\nŽelimo vam još mnogo uspješnih godina rada, sportskih rezultata, osvojenih medalja, novih generacija strijelaca, ali i lijepih druženja i prijateljstava koja čine naš sport posebnim.\n\nNeka vas i u godinama koje dolaze prate zajedništvo, entuzijazam, predanost i ljubav prema streljaštvu. Nastavite vrijedno graditi svoju priču i biti primjer kako se trudom, radom i zajedničkim ciljevima čuvaju i razvijaju sportske vrijednosti.\n\nPosebno nam je drago što kroz ovakva druženja njegujemo prijateljstva među klubovima, jer streljaštvo nije samo sport i takmičenje, ono je i poštovanje, podrška i zajedništvo.\n\nSretno u daljem radu i još mnogo lijepih jubileja!",
+        "en": "On 11 November 2026, club president Amila Repak and coach Zilka Kasumović attended the anniversary celebration of the Vitez Shooting and Archery Club from Vitez.\n\nWe thank Dominik Garić and the board of the Vitez club for their warm invitation and hospitality.\n\nWe wish you many more successful years of work, sporting results, medals won and new generations of shooters, as well as the friendships and good times that make our sport special.\n\nMay togetherness, enthusiasm, dedication and love for shooting stay with you in the years to come. Keep building your story and setting an example of how effort, work and shared goals preserve and develop sporting values.\n\nWe are especially glad that occasions like this strengthen the friendship between clubs, because shooting is not only sport and competition, it is also respect, support and togetherness.\n\nGood luck in your future work and many more happy anniversaries!",
+        "de": "Am 11. November 2026 nahmen Vereinspräsidentin Amila Repak und Trainerin Zilka Kasumović an der Jubiläumsfeier des Schützen- und Bogenschützenvereins Vitez teil.\n\nWir danken Dominik Garić und dem Vorstand des Vereins Vitez für die herzliche Einladung und Gastfreundschaft.\n\nWir wünschen euch noch viele erfolgreiche Jahre, sportliche Ergebnisse, gewonnene Medaillen und neue Generationen von Schützen, aber auch schöne Begegnungen und Freundschaften, die unseren Sport so besonders machen.\n\nMögen euch Zusammenhalt, Begeisterung, Hingabe und die Liebe zum Schießsport auch in den kommenden Jahren begleiten. Schreibt eure Geschichte weiter und seid ein Vorbild dafür, wie man mit Fleiß, Arbeit und gemeinsamen Zielen sportliche Werte bewahrt und weiterentwickelt.\n\nBesonders freut uns, dass solche Begegnungen die Freundschaft zwischen den Vereinen pflegen, denn Schießsport ist nicht nur Sport und Wettkampf, sondern auch Respekt, Unterstützung und Zusammenhalt.\n\nViel Erfolg für die Zukunft und noch viele schöne Jubiläen!"
       },
-      "images": [],
-      "slug": "izbor-sportista-2025"
+      "images": [
+        "assets/img/news/fb/jubilej-ssk-vitez-02.webp"
+      ],
+      "slug": "jubilej-ssk-vitez"
     },
     {
-      "image": "assets/img/news/n4.webp",
-      "date": "2026-02-09",
+      "image": "assets/img/news/fb/liga-sbk-2026-titule-01.webp",
+      "date": "2026-11-15",
       "title": {
-        "bs": "REPORTAŽA",
-        "en": "REPORTAGE",
-        "de": "REPORTAGE"
+        "bs": "DVIJE TITULE PRVAKA LIGE",
+        "en": "TWO LEAGUE TITLES",
+        "de": "ZWEI LIGATITEL"
       },
       "text": {
-        "bs": "Uoči početka nove takmičarske sezone Kanal 6 je snimio kratku reportažu o našem klubu.",
-        "en": "On the eve of the new competition season, Channel 6 filmed a short report about our club.",
-        "de": "Vor Beginn der neuen Wettkampfsaison drehte Kanal 6 eine kurze Reportage über unseren Verein."
+        "bs": "SK Target osvojio je dvije ekipne titule i oba priznanja za najuspješnije strijelce Lige SBK/KSB u serijskoj zračnoj pušci.",
+        "en": "SK Target won two team titles and both awards for the best shooters of the SBK/KSB League in sport air rifle.",
+        "de": "Der SK Target gewann zwei Mannschaftstitel und beide Auszeichnungen für die besten Schützen der SBK/KSB-Liga im Luftgewehr."
       },
       "body": {
-        "bs": "",
-        "en": "",
-        "de": ""
+        "bs": "U Travniku je 15. novembra 2026. godine održano završno, III kolo Lige Srednjobosanskog kantona u streljaštvu serijskom zračnom puškom. Takmičenje je organizovao Streljački savez Srednjobosanskog kantona/Kantona Središnja Bosna, a domaćin je bio SK Target Travnik. Prema izvještaju tehničkog delegata, završnica je okupila devet klubova, uz 113 evidentiranih nastupa. Takmičenje je održano u osam partija na 14 streljačkih mjesta.\n\nSK Target završio je sezonu na ekipnom postolju u sve četiri uzrasne kategorije. Juniorska i seniorska ekipa osvojile su titule prvaka Lige, dok su kadetska i pionirska ekipa zauzele druga mjesta. Posebno tijesan bio je konačni poredak kadetskih ekipa, u kojem je našu ekipu od prvog mjesta dijelio samo jedan bod.\n\nKonačni ekipni plasman, sezona 2026:\n\n- Juniori i juniorke – 1. mjesto, 28 bodova\n- Seniori i seniorke – 1. mjesto, 28 bodova\n- Kadeti i kadetkinje – 2. mjesto, 28 bodova\n- Pioniri i pionirke – 2. mjesto, 27 bodova\n\nOba pojedinačna priznanja za najuspješnije strijelce sezone pripala su članovima našeg kluba. Šerif Suljić, pobjednik u konkurenciji seniora, proglašen je najuspješnijim strijelcem Lige. Iman Zukić, pobjednica u konkurenciji kadetkinja, proglašena je najuspješnijom strijelkinjom Lige. Treću pojedinačnu titulu za SK Target osvojio je Darian Pašić u juniorskoj konkurenciji.\n\nPojedinačni plasmani među prvih pet:\n\n- Pioniri – 2. Reuf Hadžijusufović (318 krugova)\n- Pionirke – 2. Sumejja Kasumović (295 krugova)\n- Kadeti – 4. Josip Kolenda (339 krugova) i 5. Tarik Pezić (335 krugova)\n- Kadetkinje – 1. Iman Zukić (362 kruga) i 5. Ema Dogan (321 krug)\n- Juniori – 1. Darian Pašić (371 krug), 2. Vedad Hujdur (347 krugova) i 4. Luka Radić (336 krugova)\n- Seniori – 1. Šerif Suljić (358 krugova)\n- Seniorke – 2. Amila Repak (336 krugova)\n\nTehnički delegat takmičenja bio je Adem Buljina iz SSK Strijelac Busovača, a glavna linijska sutkinja Zilka Kasumović iz SK Target. Mete je ocjenjivala komisija koju su činili licencirani sudija Munever Suljić, Melika Sefer i Iman Zukić.\n\nNa završetku takmičenja dodijeljene su medalje, pehari i priznanja najuspješnijim pojedincima i ekipama.\n\nČestitamo našim strijelcima i strijelkinjama na rezultatima koje su ostvarili tokom cijele sezone. Hvala Streljačkom savezu SBK/KSB, klubovima, sudijama i svima koji su pomogli da završno kolo održimo u Travniku. Svim učesnicima čestitamo na plasmanima i želimo uspješnu narednu sezonu!",
+        "en": "On 15 November 2026, Travnik hosted the final, third round of the Central Bosnia Canton League in sport air rifle. The competition was organised by the Shooting Federation of Central Bosnia Canton, with SK Target Travnik as host. According to the technical delegate's report, the final brought together nine clubs and 113 recorded starts. The competition was held in eight relays on 14 firing points.\n\nSK Target finished the season on the team podium in all four age categories. The junior and senior teams won the League titles, while the cadet and youth teams took second place. The final cadet standings were especially close, with just one point separating our team from first place.\n\nFinal team standings, 2026 season:\n\n- Juniors (men and women) – 1st place, 28 points\n- Seniors (men and women) – 1st place, 28 points\n- Cadets (boys and girls) – 2nd place, 28 points\n- Youth (boys and girls) – 2nd place, 27 points\n\nBoth individual awards for the best shooters of the season went to members of our club. Šerif Suljić, winner of the senior men's category, was named the best male shooter of the League. Iman Zukić, winner of the cadet girls' category, was named the best female shooter of the League. Darian Pašić won a third individual title for SK Target in the junior category.\n\nIndividual top-five placings:\n\n- Youth boys – 2. Reuf Hadžijusufović (318 points)\n- Youth girls – 2. Sumejja Kasumović (295 points)\n- Cadet boys – 4. Josip Kolenda (339 points) and 5. Tarik Pezić (335 points)\n- Cadet girls – 1. Iman Zukić (362 points) and 5. Ema Dogan (321 points)\n- Junior men – 1. Darian Pašić (371 points), 2. Vedad Hujdur (347 points) and 4. Luka Radić (336 points)\n- Senior men – 1. Šerif Suljić (358 points)\n- Senior women – 2. Amila Repak (336 points)\n\nThe technical delegate was Adem Buljina from SSK Strijelac Busovača, and the chief range officer was Zilka Kasumović from SK Target. Targets were scored by a commission made up of licensed judge Munever Suljić, Melika Sefer and Iman Zukić.\n\nAt the end of the competition, medals, trophies and awards were presented to the most successful individuals and teams.\n\nCongratulations to our shooters on the results they achieved throughout the season. Thanks to the SBK/KSB Shooting Federation, the clubs, the judges and everyone who helped us host the final round in Travnik. Congratulations to all participants, and we wish everyone a successful next season!",
+        "de": "Am 15. November 2026 fand in Travnik die abschließende, dritte Runde der Liga des Kantons Zentralbosnien im Luftgewehrschießen statt. Organisiert wurde der Wettkampf vom Schützenverband des Kantons Zentralbosnien, Gastgeber war der SK Target Travnik. Laut Bericht des technischen Delegierten nahmen am Finale neun Vereine mit 113 Starts teil. Geschossen wurde in acht Durchgängen an 14 Ständen.\n\nDer SK Target beendete die Saison in allen vier Altersklassen auf dem Mannschaftspodest. Die Junioren- und die Seniorenmannschaft wurden Ligameister, die Kadetten- und die Jugendmannschaft belegten jeweils den zweiten Platz. Besonders knapp war die Endwertung der Kadetten: Nur ein Punkt trennte unser Team vom ersten Platz.\n\nMannschaftswertung, Saison 2026:\n\n- Junioren und Juniorinnen – 1. Platz, 28 Punkte\n- Senioren und Seniorinnen – 1. Platz, 28 Punkte\n- Kadetten und Kadettinnen – 2. Platz, 28 Punkte\n- Jugend (Jungen und Mädchen) – 2. Platz, 27 Punkte\n\nBeide Einzelauszeichnungen für die besten Schützen der Saison gingen an Mitglieder unseres Vereins. Šerif Suljić, Sieger bei den Senioren, wurde zum besten Schützen der Liga gekürt. Iman Zukić, Siegerin bei den Kadettinnen, wurde zur besten Schützin der Liga gekürt. Einen dritten Einzeltitel für den SK Target holte Darian Pašić bei den Junioren.\n\nEinzelplatzierungen unter den ersten fünf:\n\n- Jugend, Jungen – 2. Reuf Hadžijusufović (318 Ringe)\n- Jugend, Mädchen – 2. Sumejja Kasumović (295 Ringe)\n- Kadetten – 4. Josip Kolenda (339 Ringe) und 5. Tarik Pezić (335 Ringe)\n- Kadettinnen – 1. Iman Zukić (362 Ringe) und 5. Ema Dogan (321 Ringe)\n- Junioren – 1. Darian Pašić (371 Ringe), 2. Vedad Hujdur (347 Ringe) und 4. Luka Radić (336 Ringe)\n- Senioren – 1. Šerif Suljić (358 Ringe)\n- Seniorinnen – 2. Amila Repak (336 Ringe)\n\nTechnischer Delegierter war Adem Buljina vom SSK Strijelac Busovača, Hauptschießleiterin Zilka Kasumović vom SK Target. Die Scheiben wertete eine Kommission aus dem lizenzierten Kampfrichter Munever Suljić, Melika Sefer und Iman Zukić aus.\n\nZum Abschluss wurden Medaillen, Pokale und Auszeichnungen an die erfolgreichsten Einzelschützen und Mannschaften verliehen.\n\nWir gratulieren unseren Schützinnen und Schützen zu den Ergebnissen der gesamten Saison. Danke an den Schützenverband SBK/KSB, die Vereine, die Kampfrichter und alle, die geholfen haben, die Finalrunde in Travnik auszutragen. Allen Teilnehmern gratulieren wir zu ihren Platzierungen und wünschen eine erfolgreiche nächste Saison!"
       },
-      "images": [],
-      "slug": "reportaza-kanal-6"
+      "images": [
+        "assets/img/news/fb/liga-sbk-2026-titule-02.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-03.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-04.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-05.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-06.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-07.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-08.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-09.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-10.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-11.webp",
+        "assets/img/news/fb/liga-sbk-2026-titule-12.webp"
+      ],
+      "slug": "liga-sbk-2026-titule"
     },
     {
-      "image": "assets/img/news/n3.webp",
-      "date": "2026-02-07",
+      "image": "assets/img/news/fb/kup-bih-2026-01.webp",
+      "date": "2026-11-08",
       "title": {
-        "bs": "PONOVNI POČETAK",
-        "en": "NEW BEGINNING",
-        "de": "NEUANFANG"
+        "bs": "KUP BOSNE I HERCEGOVINE",
+        "en": "BOSNIA AND HERZEGOVINA CUP",
+        "de": "POKAL VON BOSNIEN UND HERZEGOWINA"
       },
       "text": {
-        "bs": "Target se ponovo okupio nakon kratke pauze i pred početak nove takmičarske sezone.",
-        "en": "Target gathered again after a short break and before the start of the new competition season.",
-        "de": "Target versammelte sich nach einer kurzen Pause und vor Beginn der neuen Wettkampfsaison wieder."
+        "bs": "Na KUP-u BiH u Sarajevu naša mlada ekipa u disciplini zračni pištolj osvojila je 6. mjesto među najboljim ekipama u državi.",
+        "en": "At the BiH Cup in Sarajevo, our young air pistol team took 6th place among the best teams in the country.",
+        "de": "Beim BiH-Pokal in Sarajevo belegte unser junges Luftpistolen-Team den 6. Platz unter den besten Mannschaften des Landes."
       },
       "body": {
-        "bs": "",
-        "en": "",
-        "de": ""
+        "bs": "U nedjelju, 8. 11. 2026. godine, u dvorani „Goran Čengić“ na Grbavici u Sarajevu održan je KUP Bosne i Hercegovine u streljaštvu, na kojem je naš klub nastupio s muškom ekipom u disciplini zračni pištolj i muškom ekipom u disciplini zračna puška.\n\nNažalost, zbog bolesti jednog od naših strijelaca, koji je u posljednji trenutak morao otkazati nastup, ekipa u disciplini puška ostala je bez ekipnog plasmana.\n\nNaša veoma mlada ekipa u disciplini pištolj ostvarila je odličan rezultat, osvojivši 6. mjesto u konkurenciji najboljih ekipa Bosne i Hercegovine.\n\nZahvaljujemo se domaćinu na gostoprimstvu i odličnoj organizaciji, uz želje za mnogo uspjeha u daljem radu.",
+        "en": "On Sunday, 8 November 2026, the \"Goran Čengić\" hall at Grbavica in Sarajevo hosted the Bosnia and Herzegovina Shooting Cup, where our club competed with a men's air pistol team and a men's air rifle team.\n\nUnfortunately, one of our shooters fell ill and had to withdraw at the last minute, so the rifle team was left without a team ranking.\n\nOur very young pistol team achieved an excellent result, taking 6th place among the best teams in Bosnia and Herzegovina.\n\nWe thank the host for their hospitality and excellent organisation and wish them every success in their future work.",
+        "de": "Am Sonntag, dem 8. November 2026, fand in der Halle „Goran Čengić“ auf der Grbavica in Sarajevo der Pokal von Bosnien und Herzegowina im Sportschießen statt. Unser Verein trat mit einer Herrenmannschaft in der Luftpistole und einer Herrenmannschaft im Luftgewehr an.\n\nLeider musste einer unserer Schützen krankheitsbedingt im letzten Moment absagen, sodass die Gewehrmannschaft ohne Mannschaftswertung blieb.\n\nUnsere sehr junge Pistolenmannschaft erzielte ein ausgezeichnetes Ergebnis und belegte den 6. Platz unter den besten Mannschaften von Bosnien und Herzegowina.\n\nWir danken dem Gastgeber für die Gastfreundschaft und die hervorragende Organisation und wünschen weiterhin viel Erfolg."
       },
-      "images": [],
-      "slug": "ponovni-pocetak-sezone"
+      "images": [
+        "assets/img/news/fb/kup-bih-2026-02.webp",
+        "assets/img/news/fb/kup-bih-2026-03.webp",
+        "assets/img/news/fb/kup-bih-2026-04.webp",
+        "assets/img/news/fb/kup-bih-2026-05.webp",
+        "assets/img/news/fb/kup-bih-2026-06.webp",
+        "assets/img/news/fb/kup-bih-2026-07.webp",
+        "assets/img/news/fb/kup-bih-2026-08.webp",
+        "assets/img/news/fb/kup-bih-2026-09.webp"
+      ],
+      "slug": "kup-bih-2026"
     },
     {
-      "image": "assets/img/news/n2.webp",
-      "date": "2026-01-24",
+      "image": "assets/img/news/fb/prvenstvo-fbih-travnik-2026-01.webp",
+      "date": "2026-11-03",
       "title": {
-        "bs": "NOVO RUKOVODSTVO",
-        "en": "NEW LEADERSHIP",
-        "de": "NEUE FÜHRUNG"
+        "bs": "PRVENSTVO FBiH U TRAVNIKU",
+        "en": "FBIH CHAMPIONSHIP IN TRAVNIK",
+        "de": "FBIH-MEISTERSCHAFT IN TRAVNIK"
       },
       "text": {
-        "bs": "Target ulazi u novu eru! Nakon 10 godina imamo novu predsjednicu i potpredsjednika kluba.",
-        "en": "Target enters a new era! After 10 years we have a new club president and vice president.",
-        "de": "Target beginnt eine neue Ära! Nach 10 Jahren haben wir eine neue Vereinspräsidentin und einen neuen Vizepräsidenten."
+        "bs": "Bili smo domaćini Prvenstva FBiH u serijskoj vazdušnoj pušci uz 16 klubova, a kadeti su osvojili prvo mjesto.",
+        "en": "We hosted the FBiH Championship in sport air rifle with 16 clubs taking part, and our cadets took first place.",
+        "de": "Wir waren Gastgeber der FBiH-Meisterschaft im Luftgewehr mit 16 Vereinen, und unsere Kadetten holten den ersten Platz."
       },
       "body": {
-        "bs": "",
-        "en": "",
-        "de": ""
+        "bs": "U nedjelju, 1. novembra, bili smo ponosni domaćini Prvenstva Federacije BiH u disciplini serijska vazdušna puška otvorenog nišana.\n\nTakmičenje je održano u dva dana uz učešće čak 16 klubova, a naši strijelci su ostvarili fantastične rezultate.\n\nEkipni plasmani:\n\n- Kadeti – 1. mjesto\n- Juniori – 2. mjesto\n- Seniorke – 3. mjesto\n- Pioniri – 5. mjesto\n- Kadetkinje – 5. mjesto\n\nPojedinačni plasmani:\n\n- Kadeti: Darian Pašić (1. mjesto), Andrej Vujčić (3. mjesto), Tarik Pezić (4. mjesto)\n- Juniori: Vedad Hujdur (2. mjesto)\n- Seniorke: Iman Zukić (2. mjesto)\n\nOve godine naš tradicionalni Memorijalni turnir „Peco – Kanafija – Šanta“ odlučili smo održati u sklopu ovog takmičenja, te je dio svečane dodjele bio posvećen našim legendama i njihovim porodicama.\n\nOvom prilikom podijeljen je i tradicionalni prelazni pehar Kupa Travnik. Pehar su odbranili prošlogodišnji prvaci, SK Tešanj, te pehar ostaje u Tešnju. Iskrene čestitke sportskim prijateljima iz Tešnja!\n\nZahvaljujemo se svim klubovima na dolasku i radujemo se narednoj godini u kojoj nastavljamo ovu lijepu tradiciju.",
+        "en": "On Sunday, 1 November, we were the proud hosts of the Federation of BiH Championship in sport air rifle with open sights.\n\nThe competition was held over two days with as many as 16 clubs taking part, and our shooters achieved fantastic results.\n\nTeam placings:\n\n- Cadets – 1st place\n- Juniors – 2nd place\n- Senior women – 3rd place\n- Youth – 5th place\n- Cadet girls – 5th place\n\nIndividual placings:\n\n- Cadets: Darian Pašić (1st place), Andrej Vujčić (3rd place), Tarik Pezić (4th place)\n- Juniors: Vedad Hujdur (2nd place)\n- Senior women: Iman Zukić (2nd place)\n\nThis year we decided to hold our traditional \"Peco – Kanafija – Šanta\" Memorial Tournament as part of this competition, and part of the award ceremony was dedicated to our legends and their families.\n\nThe traditional Travnik Cup challenge trophy was also presented. It was successfully defended by last year's champions, SK Tešanj, so the trophy stays in Tešanj. Sincere congratulations to our sporting friends from Tešanj!\n\nWe thank all the clubs for coming and look forward to next year, when we will continue this fine tradition.",
+        "de": "Am Sonntag, dem 1. November, waren wir stolze Gastgeber der Meisterschaft der Föderation BiH im Luftgewehr mit offener Visierung.\n\nDer Wettkampf fand an zwei Tagen mit ganzen 16 Vereinen statt, und unsere Schützen erzielten fantastische Ergebnisse.\n\nMannschaftsplatzierungen:\n\n- Kadetten – 1. Platz\n- Junioren – 2. Platz\n- Seniorinnen – 3. Platz\n- Jugend – 5. Platz\n- Kadettinnen – 5. Platz\n\nEinzelplatzierungen:\n\n- Kadetten: Darian Pašić (1. Platz), Andrej Vujčić (3. Platz), Tarik Pezić (4. Platz)\n- Junioren: Vedad Hujdur (2. Platz)\n- Seniorinnen: Iman Zukić (2. Platz)\n\nIn diesem Jahr haben wir unser traditionelles Gedenkturnier „Peco – Kanafija – Šanta“ im Rahmen dieses Wettkampfs ausgetragen, und ein Teil der Siegerehrung war unseren Legenden und ihren Familien gewidmet.\n\nAußerdem wurde der traditionelle Wanderpokal des Travnik Cups vergeben. Die Vorjahressieger vom SK Tešanj haben ihn verteidigt, der Pokal bleibt also in Tešanj. Herzlichen Glückwunsch an unsere Sportfreunde aus Tešanj!\n\nWir danken allen Vereinen für ihr Kommen und freuen uns auf das nächste Jahr, in dem wir diese schöne Tradition fortsetzen."
       },
-      "images": [],
-      "slug": "novo-rukovodstvo-kluba"
+      "images": [
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-02.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-03.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-04.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-05.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-06.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-07.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-08.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-09.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-10.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-11.webp",
+        "assets/img/news/fb/prvenstvo-fbih-travnik-2026-12.webp"
+      ],
+      "slug": "prvenstvo-fbih-travnik-2026"
     },
     {
-      "image": "assets/img/news/n1.webp",
-      "date": "2026-01-18",
+      "image": "assets/img/news/fb/prvenstvo-fbih-u-znak-sjecanja-01.webp",
+      "date": "2026-10-30",
       "title": {
-        "bs": "GODIŠNJI ODMOR",
-        "en": "ANNUAL VACATION",
-        "de": "JAHRESURLAUB"
+        "bs": "U ZNAK SJEĆANJA",
+        "en": "IN MEMORY",
+        "de": "ZUM GEDENKEN"
       },
       "text": {
-        "bs": "I ove godine Targetovci su se družili na 4. tradicionalnom zimskom kampu na Vlašiću.",
-        "en": "This year too, Target members gathered at the 4th traditional winter camp on Vlašić.",
-        "de": "Auch dieses Jahr trafen sich die Target-Mitglieder beim 4. traditionellen Wintercamp auf Vlašić."
+        "bs": "SK Target je domaćin 5. Prvenstva FBiH u sportskom streljaštvu, koje se održava u znak sjećanja na Mirsada, Elvedina i Nedžada.",
+        "en": "SK Target is hosting the 5th FBiH Sport Shooting Championship, held in memory of Mirsad, Elvedin and Nedžad.",
+        "de": "Der SK Target richtet die 5. FBiH-Meisterschaft im Sportschießen aus, die im Gedenken an Mirsad, Elvedin und Nedžad stattfindet."
       },
       "body": {
-        "bs": "",
-        "en": "",
-        "de": ""
+        "bs": "SK Target Travnik bit će domaćin 5. Prvenstva Federacije Bosne i Hercegovine u sportskom streljaštvu, koje će se održati 1. novembra 2026. godine na našem strelištu u Travniku.\n\nOvogodišnje prvenstvo održava se u znak sjećanja na preminule članove uprave kluba i naše prijatelje:\n\n- Mirsada Pecu (1958–2020)\n- Elvedina Kanafiju (1965–2020)\n- Nedžada Šantu (1967–2024)\n\nPrethodnih godina klub je organizovao memorijalni turnir „Peco – Kanafija – Šanta“. Ove godine tradiciju čuvanja uspomene na njih nastavljamo kroz domaćinstvo Prvenstva Federacije BiH.\n\nOvo takmičenje prilika je da se prisjetimo njihovog doprinosa radu i razvoju kluba, zajedničkih trenutaka i prijateljstva koje su gradili među članovima.\n\nS poštovanjem i zahvalnošću čuvamo uspomenu na Mirsada, Elvedina i Nedžada, kao i na njihov doprinos historiji SK Target Travnik.\n\nSponzor takmičenja je BH Telecom.",
+        "en": "SK Target Travnik will host the 5th Championship of the Federation of Bosnia and Herzegovina in sport shooting, to be held on 1 November 2026 at our shooting range in Travnik.\n\nThis year's championship is held in memory of late members of the club's board and our friends:\n\n- Mirsad Peco (1958–2020)\n- Elvedin Kanafija (1965–2020)\n- Nedžad Šanta (1967–2024)\n\nIn previous years the club organised the \"Peco – Kanafija – Šanta\" memorial tournament. This year we continue the tradition of honouring their memory by hosting the Federation of BiH Championship.\n\nThis competition is a chance to remember their contribution to the work and growth of the club, the moments we shared and the friendships they built among our members.\n\nWith respect and gratitude, we cherish the memory of Mirsad, Elvedin and Nedžad and their contribution to the history of SK Target Travnik.\n\nThe competition is sponsored by BH Telecom.",
+        "de": "Der SK Target Travnik ist Gastgeber der 5. Meisterschaft der Föderation Bosnien und Herzegowina im Sportschießen, die am 1. November 2026 auf unserem Schießstand in Travnik stattfindet.\n\nDie diesjährige Meisterschaft findet im Gedenken an verstorbene Vorstandsmitglieder des Vereins und unsere Freunde statt:\n\n- Mirsad Peco (1958–2020)\n- Elvedin Kanafija (1965–2020)\n- Nedžad Šanta (1967–2024)\n\nIn den vergangenen Jahren veranstaltete der Verein das Gedenkturnier „Peco – Kanafija – Šanta“. In diesem Jahr setzen wir die Tradition, ihr Andenken zu bewahren, mit der Ausrichtung der Meisterschaft der Föderation BiH fort.\n\nDieser Wettkampf ist eine Gelegenheit, an ihren Beitrag zur Arbeit und Entwicklung des Vereins, an gemeinsame Momente und an die Freundschaften zu erinnern, die sie unter den Mitgliedern aufgebaut haben.\n\nMit Respekt und Dankbarkeit bewahren wir das Andenken an Mirsad, Elvedin und Nedžad und ihren Beitrag zur Geschichte des SK Target Travnik.\n\nSponsor des Wettkampfs ist BH Telecom."
       },
-      "images": [],
-      "slug": "zimski-kamp-vlasic"
+      "images": [
+        "assets/img/news/fb/prvenstvo-fbih-u-znak-sjecanja-02.webp"
+      ],
+      "slug": "prvenstvo-fbih-u-znak-sjecanja"
+    },
+    {
+      "image": "assets/img/news/fb/prvenstvo-sbk-4-pehara-01.webp",
+      "date": "2026-10-25",
+      "title": {
+        "bs": "ČETIRI PEHARA",
+        "en": "FOUR TROPHIES",
+        "de": "VIER POKALE"
+      },
+      "text": {
+        "bs": "Sa Prvenstva SBK za seniore u Novom Travniku vraćamo se s četiri pehara: muška ekipa na pušci osvojila je prvo mjesto.",
+        "en": "We return from the SBK Senior Championship in Novi Travnik with four trophies, including first place for the men's rifle team.",
+        "de": "Von der SBK-Seniorenmeisterschaft in Novi Travnik kehren wir mit vier Pokalen zurück, darunter Platz eins für die Herren im Gewehr."
+      },
+      "body": {
+        "bs": "U nedjelju, 25. oktobra, učestvovali smo na Prvenstvu SBK za seniore u Novom Travniku u disciplinama standardna puška i pištolj.\n\nKući se vraćamo s čak četiri osvojena pehara:\n\n- Muška ekipa (puška) – 1. mjesto\n- Ženska ekipa (puška) – 2. mjesto\n- Muška ekipa (pištolj) – 3. mjesto\n- Ženska ekipa (pištolj) – 3. mjesto\n\nPrezadovoljni smo ostvarenim rezultatima, formom i borbenošću naših strijelaca u obje discipline. Veliko hvala domaćinu na odličnoj organizaciji takmičenja i gostoprimstvu!\n\nIdemo dalje u nove pobjede!",
+        "en": "On Sunday, 25 October, we competed at the Central Bosnia Canton Senior Championship in Novi Travnik in standard rifle and pistol.\n\nWe return home with no fewer than four trophies:\n\n- Men's team (rifle) – 1st place\n- Women's team (rifle) – 2nd place\n- Men's team (pistol) – 3rd place\n- Women's team (pistol) – 3rd place\n\nWe are delighted with the results, the form and the fighting spirit of our shooters in both disciplines. Many thanks to the host for the excellent organisation and hospitality!\n\nOn to new victories!",
+        "de": "Am Sonntag, dem 25. Oktober, nahmen wir an der Seniorenmeisterschaft des Kantons Zentralbosnien in Novi Travnik in den Disziplinen Standardgewehr und Pistole teil.\n\nWir kehren mit ganzen vier Pokalen nach Hause zurück:\n\n- Herrenmannschaft (Gewehr) – 1. Platz\n- Damenmannschaft (Gewehr) – 2. Platz\n- Herrenmannschaft (Pistole) – 3. Platz\n- Damenmannschaft (Pistole) – 3. Platz\n\nWir sind überaus zufrieden mit den Ergebnissen, der Form und dem Kampfgeist unserer Schützen in beiden Disziplinen. Ein großes Dankeschön an den Gastgeber für die hervorragende Organisation und Gastfreundschaft!\n\nAuf zu neuen Siegen!"
+      },
+      "images": [
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-02.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-03.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-04.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-05.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-06.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-07.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-08.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-09.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-10.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-11.webp",
+        "assets/img/news/fb/prvenstvo-sbk-4-pehara-12.webp"
+      ],
+      "slug": "prvenstvo-sbk-4-pehara"
+    },
+    {
+      "image": "assets/img/news/fb/prvenstvo-bih-u16-u18-2026-01.webp",
+      "date": "2026-10-20",
+      "title": {
+        "bs": "PRVENSTVO BiH U16/U18",
+        "en": "BIH CHAMPIONSHIP U16/U18",
+        "de": "BIH-MEISTERSCHAFT U16/U18"
+      },
+      "text": {
+        "bs": "Na Prvenstvu BiH U16/U18 u Sarajevu ekipa na pušci osvojila je srebro, a ekipa na pištolju bronzu.",
+        "en": "At the BiH U16/U18 Championship in Sarajevo, our rifle team won silver and our pistol team won bronze.",
+        "de": "Bei der BiH-Meisterschaft U16/U18 in Sarajevo gewann unser Gewehrteam Silber und unser Pistolenteam Bronze."
+      },
+      "body": {
+        "bs": "U nedjelju, 18. oktobra, učestvovali smo na Prvenstvu Bosne i Hercegovine U16/U18, koje je održano u streljani na Grbavici u Sarajevu u disciplinama vazdušna puška (AR) i vazdušni pištolj (AP).\n\nOvo su fantastični uspjesi naših ekipa u izuzetno jakoj konkurenciji na državnom nivou:\n\n- Ekipa na pušci (AR) – 2. mjesto\n- Ekipa na pištolju (AP) – 3. mjesto\n\nU izuzetno teškoj i masovnoj konkurenciji momci na pušci odradili su odličan posao i donijeli kući srebrnu medalju.\n\nBronzom na pištolju smo prezadovoljni, s obzirom na to da su naši momci relativno novi u ovoj disciplini, a izborili su se za sam vrh na državnom nivou.\n\nČestitamo našim strijelcima na borbenosti, trudu i sjajnom predstavljanju kluba. Nastavljamo sa jakim treninzima i idemo dalje prema novim medaljama!",
+        "en": "On Sunday, 18 October, we competed at the Bosnia and Herzegovina U16/U18 Championship, held at the Grbavica shooting range in Sarajevo in air rifle (AR) and air pistol (AP).\n\nThese are fantastic achievements for our teams in very strong national competition:\n\n- Rifle team (AR) – 2nd place\n- Pistol team (AP) – 3rd place\n\nIn an extremely tough and large field, the boys on the rifle did an excellent job and brought home the silver medal.\n\nWe are delighted with the pistol bronze, given that our boys are relatively new to this discipline and still fought their way to the very top at national level.\n\nCongratulations to our shooters on their fighting spirit, effort and excellent representation of the club. We continue with hard training and move on towards new medals!",
+        "de": "Am Sonntag, dem 18. Oktober, nahmen wir an der Meisterschaft von Bosnien und Herzegowina U16/U18 teil, die im Schießstand auf der Grbavica in Sarajevo in den Disziplinen Luftgewehr (AR) und Luftpistole (AP) ausgetragen wurde.\n\nDas sind fantastische Erfolge unserer Mannschaften in sehr starker Konkurrenz auf nationaler Ebene:\n\n- Gewehrmannschaft (AR) – 2. Platz\n- Pistolenmannschaft (AP) – 3. Platz\n\nIn einem äußerst schweren und großen Teilnehmerfeld haben die Jungs am Gewehr hervorragende Arbeit geleistet und die Silbermedaille nach Hause gebracht.\n\nÜber die Bronzemedaille mit der Pistole freuen wir uns besonders, da unsere Jungs in dieser Disziplin noch relativ neu sind und sich trotzdem bis an die nationale Spitze gekämpft haben.\n\nWir gratulieren unseren Schützen zu ihrem Kampfgeist, ihrem Einsatz und der tollen Vertretung des Vereins. Wir trainieren weiter hart und streben nach neuen Medaillen!"
+      },
+      "images": [
+        "assets/img/news/fb/prvenstvo-bih-u16-u18-2026-02.webp",
+        "assets/img/news/fb/prvenstvo-bih-u16-u18-2026-03.webp",
+        "assets/img/news/fb/prvenstvo-bih-u16-u18-2026-04.webp",
+        "assets/img/news/fb/prvenstvo-bih-u16-u18-2026-05.webp",
+        "assets/img/news/fb/prvenstvo-bih-u16-u18-2026-06.webp",
+        "assets/img/news/fb/prvenstvo-bih-u16-u18-2026-07.webp",
+        "assets/img/news/fb/prvenstvo-bih-u16-u18-2026-08.webp"
+      ],
+      "slug": "prvenstvo-bih-u16-u18-2026"
+    },
+    {
+      "image": "assets/img/news/fb/prvenstvo-fbih-visoko-2026-01.webp",
+      "date": "2026-10-12",
+      "title": {
+        "bs": "PRVENSTVO FBiH U VISOKOM",
+        "en": "FBIH CHAMPIONSHIP IN VISOKO",
+        "de": "FBIH-MEISTERSCHAFT IN VISOKO"
+      },
+      "text": {
+        "bs": "Na Prvenstvu FBiH u Visokom ostali smo bez medalja jer muška ekipa nije bila kompletna, a djevojke su zauzele 6. mjesto.",
+        "en": "At the FBiH Championship in Visoko we went without medals because the men's team was incomplete, while the women took 6th place.",
+        "de": "Bei der FBiH-Meisterschaft in Visoko blieben wir ohne Medaille, da die Herrenmannschaft unvollständig war; die Damen wurden Sechste."
+      },
+      "body": {
+        "bs": "Na Prvenstvu Federacije BiH, održanom 11. 10. 2026. u Visokom, naši strijelci su ovoga puta ostali bez medalja, pehara i diploma, ali svako takmičenje nosi svoje lekcije i situacije na koje se ne može uticati.\n\nNažalost, jutro pred polazak, zbog privatnih i nepredviđenih problema, jedan strijelac nije bio u mogućnosti da krene za Visoko.\n\nZbog njegovog izostanka nismo imali kompletnu mušku ekipu, čime smo ostali bez ekipnog plasmana u obje kategorije, ali i bez dva pehara koja bismo sigurno osvojili.\n\nŽenska ekipa zauzela je 6. mjesto.\n\nGlavu gore, nastavljamo sa radom i treninzima i ne smijemo dopustiti da situacije na koje ne možemo uticati utiču na nas.",
+        "en": "At the Federation of BiH Championship, held on 11 October 2026 in Visoko, our shooters went home without medals, trophies or diplomas this time, but every competition brings its own lessons and situations beyond anyone's control.\n\nUnfortunately, on the morning of departure, one of our shooters was unable to travel to Visoko due to unforeseen personal circumstances.\n\nWithout him we did not have a complete men's team, which cost us a team ranking in both categories and two trophies we would surely have won.\n\nThe women's team took 6th place.\n\nHeads up: we carry on working and training, and we will not let situations we cannot control affect us.",
+        "de": "Bei der Meisterschaft der Föderation BiH am 11. Oktober 2026 in Visoko blieben unsere Schützen diesmal ohne Medaillen, Pokale und Urkunden, doch jeder Wettkampf bringt seine Lehren und Situationen mit sich, die man nicht beeinflussen kann.\n\nLeider konnte einer unserer Schützen am Morgen der Abreise wegen unvorhergesehener privater Gründe nicht nach Visoko fahren.\n\nOhne ihn hatten wir keine vollständige Herrenmannschaft und blieben damit in beiden Kategorien ohne Mannschaftswertung und ohne zwei Pokale, die wir sicher gewonnen hätten.\n\nDie Damenmannschaft belegte den 6. Platz.\n\nKopf hoch: Wir arbeiten und trainieren weiter und lassen nicht zu, dass uns Dinge beeinflussen, die wir nicht ändern können."
+      },
+      "images": [
+        "assets/img/news/fb/prvenstvo-fbih-visoko-2026-02.webp",
+        "assets/img/news/fb/prvenstvo-fbih-visoko-2026-03.webp",
+        "assets/img/news/fb/prvenstvo-fbih-visoko-2026-04.webp",
+        "assets/img/news/fb/prvenstvo-fbih-visoko-2026-05.webp",
+        "assets/img/news/fb/prvenstvo-fbih-visoko-2026-06.webp",
+        "assets/img/news/fb/prvenstvo-fbih-visoko-2026-07.webp"
+      ],
+      "slug": "prvenstvo-fbih-visoko-2026"
+    },
+    {
+      "image": "assets/img/news/fb/nova-oprema-walther-01.webp",
+      "date": "2026-10-10",
+      "title": {
+        "bs": "NOVA OPREMA",
+        "en": "NEW EQUIPMENT",
+        "de": "NEUE AUSRÜSTUNG"
+      },
+      "text": {
+        "bs": "Nabavili smo novo vrhunsko oružje: zračnu pušku Walther LG500 ITEC i zračni pištolj LP500.",
+        "en": "We have acquired new top-class equipment: a Walther LG500 ITEC air rifle and an LP500 air pistol.",
+        "de": "Wir haben neue Spitzenausrüstung angeschafft: ein Walther-Luftgewehr LG500 ITEC und eine Luftpistole LP500."
+      },
+      "body": {
+        "bs": "Nabavili smo novo vrhunsko oružje: zračnu pušku Walther LG500 ITEC i zračni pištolj LP500.\n\nProjekat je realizovan uz pomoć Streljačkog saveza Bosne i Hercegovine, a podržali su ga Općina Travnik i načelnik općine dr. sc. Kenan Dautović, te Vlada SBK i premijer Tahir Lendo.\n\nNajiskrenije se zahvaljujemo na podršci, a našim strijelcima želimo puno pogodaka i uspjeha.",
+        "en": "We have acquired new top-class equipment: a Walther LG500 ITEC air rifle and an LP500 air pistol.\n\nThe project was carried out with the help of the Shooting Federation of Bosnia and Herzegovina and supported by the Municipality of Travnik and its mayor, Dr. Kenan Dautović, as well as the Government of Central Bosnia Canton and Prime Minister Tahir Lendo.\n\nWe sincerely thank everyone for their support and wish our shooters many hits and much success.",
+        "de": "Wir haben neue Spitzenausrüstung angeschafft: ein Walther-Luftgewehr LG500 ITEC und eine Luftpistole LP500.\n\nDas Projekt wurde mit Hilfe des Schützenverbands von Bosnien und Herzegowina umgesetzt und von der Gemeinde Travnik und ihrem Bürgermeister Dr. Kenan Dautović sowie der Regierung des Kantons Zentralbosnien und Premierminister Tahir Lendo unterstützt.\n\nWir danken herzlich für die Unterstützung und wünschen unseren Schützen viele Treffer und viel Erfolg."
+      },
+      "images": [
+        "assets/img/news/fb/nova-oprema-walther-02.webp",
+        "assets/img/news/fb/nova-oprema-walther-03.webp",
+        "assets/img/news/fb/nova-oprema-walther-04.webp"
+      ],
+      "slug": "nova-oprema-walther"
+    },
+    {
+      "image": "assets/img/news/fb/kerim-celenka-evropsko-prvenstvo-01.webp",
+      "date": "2026-09-28",
+      "title": {
+        "bs": "EVROPSKO PRVENSTVO",
+        "en": "EUROPEAN CHAMPIONSHIP",
+        "de": "EUROPAMEISTERSCHAFT"
+      },
+      "text": {
+        "bs": "Kerim Čelenka sjajno je predstavljao klub i državu na Evropskom prvenstvu za gluhe i nagluhe u Novom Sadu.",
+        "en": "Kerim Čelenka represented our club and country superbly at the European Deaf Shooting Championship in Novi Sad.",
+        "de": "Kerim Čelenka vertrat Verein und Land hervorragend bei der Europameisterschaft der Gehörlosen in Novi Sad."
+      },
+      "body": {
+        "bs": "Dana 22. septembra naš strijelac Kerim Čelenka nastupio je na Evropskom prvenstvu u streljaštvu vazdušnom puškom za gluhe i nagluhe, koje je održano u Novom Sadu, kao član reprezentacije Bosne i Hercegovine.\n\nKerim je ostvario odličan rezultat zauzevši 14. mjesto u muškoj konkurenciji u kvalifikacijama. S tim plasmanom osigurao je i plasman u polufinale u miksu zajedno sa Samrom Čengić, međutim, spletom okolnosti ona je diskvalifikovana zbog neispravnosti puške.\n\nIpak, izuzetno smo ponosni na našeg Kerima! S obzirom na to da je standardnu pušku i kompletno streljačko odijelo prvi put uzeo u ruke prije samo dva mjeseca, ovo je fantastičan uspjeh.\n\nProbio je led, stekao vrijedno iskustvo i odlično predstavljao našu državu i naš klub. Kerime, svaka čast, idemo samo naprijed!",
+        "en": "On 22 September, our shooter Kerim Čelenka competed at the European Deaf Air Rifle Championship in Novi Sad as a member of the Bosnia and Herzegovina national team.\n\nKerim achieved an excellent result, finishing 14th in the men's qualification. That placing also earned him a place in the mixed-team semi-final with Samra Čengić, but due to unfortunate circumstances she was disqualified because of a faulty rifle.\n\nEven so, we are extremely proud of Kerim! Considering that he picked up a standard rifle and a full shooting suit for the first time only two months ago, this is a fantastic achievement.\n\nHe broke the ice, gained valuable experience and represented our country and our club superbly. Well done, Kerim, onwards and upwards!",
+        "de": "Am 22. September trat unser Schütze Kerim Čelenka als Mitglied der Nationalmannschaft von Bosnien und Herzegowina bei der Europameisterschaft der Gehörlosen im Luftgewehrschießen in Novi Sad an.\n\nKerim erzielte ein ausgezeichnetes Ergebnis und belegte in der Qualifikation der Herren den 14. Platz. Damit sicherte er sich gemeinsam mit Samra Čengić auch den Einzug ins Mixed-Halbfinale, doch sie wurde wegen eines defekten Gewehrs unglücklich disqualifiziert.\n\nTrotzdem sind wir unglaublich stolz auf Kerim! Wenn man bedenkt, dass er das Standardgewehr und den kompletten Schießanzug erst vor zwei Monaten zum ersten Mal in die Hand genommen hat, ist das ein fantastischer Erfolg.\n\nEr hat das Eis gebrochen, wertvolle Erfahrung gesammelt und unser Land und unseren Verein hervorragend vertreten. Bravo, Kerim, es geht nur nach vorne!"
+      },
+      "images": [
+        "assets/img/news/fb/kerim-celenka-evropsko-prvenstvo-02.webp",
+        "assets/img/news/fb/kerim-celenka-evropsko-prvenstvo-03.webp",
+        "assets/img/news/fb/kerim-celenka-evropsko-prvenstvo-04.webp",
+        "assets/img/news/fb/kerim-celenka-evropsko-prvenstvo-05.webp",
+        "assets/img/news/fb/kerim-celenka-evropsko-prvenstvo-06.webp",
+        "assets/img/news/fb/kerim-celenka-evropsko-prvenstvo-07.webp"
+      ],
+      "slug": "kerim-celenka-evropsko-prvenstvo"
+    },
+    {
+      "image": "assets/img/news/fb/memorijal-edin-ramic-bugojno-01.webp",
+      "date": "2026-09-28",
+      "title": {
+        "bs": "MEMORIJAL „EDIN RAMIĆ“",
+        "en": "\"EDIN RAMIĆ\" MEMORIAL",
+        "de": "GEDENKTURNIER „EDIN RAMIĆ“"
+      },
+      "text": {
+        "bs": "Naša mlada ekipa nastupila je na memorijalnom turniru „Edin Ramić“ u Bugojnu, uz svečano otvorenje nove streljane.",
+        "en": "Our young team competed at the \"Edin Ramić\" memorial tournament in Bugojno, which also marked the opening of a new shooting range.",
+        "de": "Unser junges Team trat beim Gedenkturnier „Edin Ramić“ in Bugojno an, verbunden mit der feierlichen Eröffnung eines neuen Schießstands."
+      },
+      "body": {
+        "bs": "Naša mlada ekipa Vedad Kavazović, Ali Smajić i Andrej Vujčić, predvođena trenerom Muneverom, nastupila je 20. septembra na memorijalnom turniru „Edin Ramić“ u Bugojnu, čiji je domaćin bio US „Kalin“.\n\nIako veoma mladi, naši strijelci bili su na visini zadatka, pokazali borbenost, odgovornost i lijepo predstavili naš klub.\n\nPoseban značaj ovom danu dalo je svečano otvorenje nove streljane, prostora koji će prije svega biti mjesto za djecu i mlade. Uz mnogo rada, truda, volje i zalaganja stvoreni su uslovi u kojima će nove generacije imati priliku da uče, treniraju, napreduju, druže se, stvaraju nova prijateljstva i zajedno grade svoje sportske rezultate.\n\nJer streljana nije samo mjesto za trening i takmičenje, ona je mjesto gdje se odrasta, uči disciplina, grade prijateljstva i stvaraju uspomene.\n\nVeliko hvala domaćinima, Streljačkom klubu – udruženju strijelaca „Kalin“ Bugojno, na prekrasnom danu, gostoprimstvu i odličnoj atmosferi. Želimo vam mnogo sreće, uspjeha i lijepih sportskih priča u vašoj novoj streljani!",
+        "en": "Our young team of Vedad Kavazović, Ali Smajić and Andrej Vujčić, led by coach Munever, competed on 20 September at the \"Edin Ramić\" memorial tournament in Bugojno, hosted by US \"Kalin\".\n\nAlthough very young, our shooters rose to the occasion, showed fighting spirit and responsibility, and represented our club well.\n\nThe day was made even more special by the opening of a new shooting range, a place above all for children and young people. Through a lot of work, effort, will and commitment, conditions have been created in which new generations can learn, train, progress, spend time together, make new friends and build their sporting results together.\n\nBecause a shooting range is not only a place for training and competition: it is where you grow up, learn discipline, build friendships and create memories.\n\nMany thanks to our hosts, the \"Kalin\" Bugojno shooting club and association, for a wonderful day, their hospitality and a great atmosphere. We wish you much luck, success and many great sporting stories in your new range!",
+        "de": "Unser junges Team mit Vedad Kavazović, Ali Smajić und Andrej Vujčić trat unter der Leitung von Trainer Munever am 20. September beim Gedenkturnier „Edin Ramić“ in Bugojno an, Gastgeber war der Schützenverein „Kalin“.\n\nObwohl noch sehr jung, waren unsere Schützen der Aufgabe gewachsen, zeigten Kampfgeist und Verantwortung und haben unseren Verein toll vertreten.\n\nBesondere Bedeutung bekam der Tag durch die feierliche Eröffnung eines neuen Schießstands, der vor allem ein Ort für Kinder und Jugendliche sein wird. Mit viel Arbeit, Mühe, Willen und Einsatz wurden Bedingungen geschaffen, unter denen neue Generationen lernen, trainieren, Fortschritte machen, Zeit miteinander verbringen, Freundschaften schließen und gemeinsam ihre sportlichen Erfolge aufbauen können.\n\nDenn ein Schießstand ist nicht nur ein Ort für Training und Wettkampf: Hier wird man erwachsen, lernt Disziplin, schließt Freundschaften und sammelt Erinnerungen.\n\nEin großes Dankeschön an die Gastgeber, den Schützenverein „Kalin“ Bugojno, für einen wunderschönen Tag, die Gastfreundschaft und die tolle Atmosphäre. Wir wünschen euch viel Glück, Erfolg und viele schöne Sportgeschichten in eurem neuen Schießstand!"
+      },
+      "images": [
+        "assets/img/news/fb/memorijal-edin-ramic-bugojno-02.webp",
+        "assets/img/news/fb/memorijal-edin-ramic-bugojno-03.webp",
+        "assets/img/news/fb/memorijal-edin-ramic-bugojno-04.webp",
+        "assets/img/news/fb/memorijal-edin-ramic-bugojno-05.webp"
+      ],
+      "slug": "memorijal-edin-ramic-bugojno"
+    },
+    {
+      "image": "assets/img/news/fb/premijer-liga-trebinje-01.webp",
+      "date": "2026-09-28",
+      "title": {
+        "bs": "PREMIJER LIGA U TREBINJU",
+        "en": "PREMIER LEAGUE IN TREBINJE",
+        "de": "PREMIER LEAGUE IN TREBINJE"
+      },
+      "text": {
+        "bs": "Na IV kolu Premijer lige BiH u Trebinju muška ekipa zauzela je visoko 4. mjesto, a djevojke 7. mjesto.",
+        "en": "At the fourth round of the BiH Premier League in Trebinje, our men's team finished a strong 4th and the women 7th.",
+        "de": "In der vierten Runde der BiH Premier League in Trebinje belegte unsere Herrenmannschaft einen starken 4. Platz, die Damen den 7."
+      },
+      "body": {
+        "bs": "U Trebinju je od 18. do 20. septembra održano IV kolo Premijer lige Bosne i Hercegovine za seniore, seniorke, juniore i juniorke u disciplinama standard puška i pištolj.\n\nNaši strijelci ostvarili su zapažene rezultate. Muška ekipa zauzela je visoko 4. mjesto, dok su naše djevojke zauzele 7. mjesto.\n\nRed, rad i disciplina. Imamo veoma mladu ekipu pred kojom je još mnogo rada, truda, treninga i zalaganja.\n\nPored sportskih obaveza, našli smo vremena i za druženje, šetnju i upoznavanje Trebinja, Grada Sunca.\n\nOsmijesi, dobra atmosfera i zajedništvo još jednom su pokazali da smo jedan tim i jedno srce.\n\nNastavljamo dalje sa radom, treninzima i stvaranjem jedne lijepe priče o streljaštvu.",
+        "en": "From 18 to 20 September, Trebinje hosted the fourth round of the Bosnia and Herzegovina Premier League for senior and junior men and women in standard rifle and pistol.\n\nOur shooters achieved notable results. The men's team finished a strong 4th place, while our women took 7th place.\n\nOrder, work and discipline. We have a very young team with a lot of work, effort, training and commitment still ahead.\n\nBesides our sporting duties, we also found time to spend together, take a walk and get to know Trebinje, the City of the Sun.\n\nSmiles, a good atmosphere and togetherness showed once again that we are one team with one heart.\n\nWe carry on with our work, our training and with writing a beautiful story about shooting.",
+        "de": "Vom 18. bis 20. September fand in Trebinje die vierte Runde der Premier League von Bosnien und Herzegowina für Senioren, Seniorinnen, Junioren und Juniorinnen in den Disziplinen Standardgewehr und Pistole statt.\n\nUnsere Schützen erzielten beachtliche Ergebnisse. Die Herrenmannschaft belegte einen starken 4. Platz, unsere Damen den 7. Platz.\n\nOrdnung, Arbeit und Disziplin. Wir haben ein sehr junges Team, vor dem noch viel Arbeit, Mühe, Training und Einsatz liegen.\n\nNeben den sportlichen Pflichten fanden wir auch Zeit für Geselligkeit, einen Spaziergang und ein Kennenlernen von Trebinje, der Stadt der Sonne.\n\nLächeln, gute Stimmung und Zusammenhalt haben einmal mehr gezeigt, dass wir ein Team mit einem Herzen sind.\n\nWir machen weiter mit unserer Arbeit, dem Training und einer schönen Geschichte über den Schießsport."
+      },
+      "images": [
+        "assets/img/news/fb/premijer-liga-trebinje-02.webp",
+        "assets/img/news/fb/premijer-liga-trebinje-03.webp",
+        "assets/img/news/fb/premijer-liga-trebinje-04.webp",
+        "assets/img/news/fb/premijer-liga-trebinje-05.webp",
+        "assets/img/news/fb/premijer-liga-trebinje-06.webp",
+        "assets/img/news/fb/premijer-liga-trebinje-07.webp",
+        "assets/img/news/fb/premijer-liga-trebinje-08.webp",
+        "assets/img/news/fb/premijer-liga-trebinje-09.webp",
+        "assets/img/news/fb/premijer-liga-trebinje-10.webp"
+      ],
+      "slug": "premijer-liga-trebinje"
+    },
+    {
+      "image": "assets/img/news/fb/prvaci-bosne-i-hercegovine-01.webp",
+      "date": "2026-09-28",
+      "title": {
+        "bs": "PRVACI BOSNE I HERCEGOVINE",
+        "en": "CHAMPIONS OF BOSNIA AND HERZEGOVINA",
+        "de": "MEISTER VON BOSNIEN UND HERZEGOWINA"
+      },
+      "text": {
+        "bs": "Luka Radić, Darian Pašić i Šerif Suljić osvojili su ekipno prvo mjesto u Premijer ligi kadeta U16 i U18: naši strijelci su prvaci BiH!",
+        "en": "Luka Radić, Darian Pašić and Šerif Suljić won the team title in the U16/U18 cadet Premier League: our shooters are champions of BiH!",
+        "de": "Luka Radić, Darian Pašić und Šerif Suljić gewannen die Mannschaftswertung der Kadetten-Premier-League U16/U18: unsere Schützen sind Meister von BiH!"
+      },
+      "body": {
+        "bs": "Naši Luka Radić, Darian Pašić i Šerif Suljić osvojili su ekipno prvo mjesto u disciplini standardna puška u Premijer ligi kadeta U16 i U18. Strijelci Streljačkog kluba „Target“ Travnik su prvaci Bosne i Hercegovine! Naši dječaci su najbolja ekipa u državi i teško je riječima opisati koliko smo ponosni na njih.\n\nTitula je potvrđena nakon finalnog kola Premijer lige, održanog 27. septembra 2026. godine na strelištu SK „Željezničar“ u Sarajevu. Luka je ostvario i odličan pojedinačni rezultat, osvojivši peto mjesto u Bosni i Hercegovini.\n\nOva titula za nas ima posebno značenje. Nakon samo deset godina postojanja kluba, naši mladi strijelci popeli su se na vrh države. Iza njih stoje godine upornosti, rada i zalaganja, ali i treneri i članovi uprave koji svoje vrijeme, znanje i energiju volonterski posvećuju klubu. Svaki trening, svako putovanje i svaki sat uložen u našu djecu dio su ovog uspjeha.\n\nRazloga za ponos imamo još. Naši mladi pištoljaši Josip, Tarik i Andrej osvojili su ekipno drugo mjesto i postali viceprvaci Bosne i Hercegovine. Ovo im je tek prva godina nastupa u disciplini pištolj, a već su pokazali koliko mogu.\n\nPonosni smo i na Sumejju, Nahlu i Iman, koje su u jakoj konkurenciji osvojile peto ekipno mjesto. Njihov trud i napredak jednako su važan dio priče našeg kluba.\n\nStrijelce su tokom sezone predvodili trener Fetah Habibović u disciplini puška i trenerica Amila Repak u disciplini pištolj. Hvala njima, cijeloj upravi i svim roditeljima koji su bili uz našu djecu. Ova titula je i plod vaše nesebične podrške.\n\nDragi naši šampioni, učinili ste nas neizmjerno ponosnim. Čestitamo vam od srca! Dostojno ste predstavili svoj klub i Travnik.",
+        "en": "Our Luka Radić, Darian Pašić and Šerif Suljić won first place as a team in standard rifle in the U16 and U18 cadet Premier League. The shooters of SK \"Target\" Travnik are champions of Bosnia and Herzegovina! Our boys are the best team in the country, and words can hardly describe how proud we are of them.\n\nThe title was confirmed after the final round of the Premier League, held on 27 September 2026 at the SK \"Željezničar\" range in Sarajevo. Luka also achieved an excellent individual result, finishing fifth in Bosnia and Herzegovina.\n\nThis title has a special meaning for us. After just ten years of the club's existence, our young shooters have reached the top of the country. Behind them are years of persistence, work and commitment, as well as coaches and board members who volunteer their time, knowledge and energy to the club. Every training session, every trip and every hour invested in our children is part of this success.\n\nWe have even more reasons to be proud. Our young pistol shooters Josip, Tarik and Andrej took second place as a team and became vice-champions of Bosnia and Herzegovina. This is only their first year competing in pistol, and they have already shown what they can do.\n\nWe are also proud of Sumejja, Nahla and Iman, who took fifth place as a team in strong competition. Their effort and progress are an equally important part of our club's story.\n\nThroughout the season the shooters were led by coach Fetah Habibović in rifle and coach Amila Repak in pistol. Thanks to them, the whole board and all the parents who stood by our children. This title is also the fruit of your selfless support.\n\nDear champions, you have made us immensely proud. Heartfelt congratulations! You have represented your club and Travnik with honour.",
+        "de": "Unsere Luka Radić, Darian Pašić und Šerif Suljić gewannen im Standardgewehr die Mannschaftswertung der Kadetten-Premier-League U16 und U18. Die Schützen des SK „Target“ Travnik sind Meister von Bosnien und Herzegowina! Unsere Jungs sind die beste Mannschaft des Landes, und es ist kaum in Worte zu fassen, wie stolz wir auf sie sind.\n\nDer Titel wurde nach der Finalrunde der Premier League am 27. September 2026 auf dem Schießstand des SK „Željezničar“ in Sarajevo bestätigt. Luka erzielte zudem ein ausgezeichnetes Einzelergebnis und wurde Fünfter in Bosnien und Herzegowina.\n\nDieser Titel hat für uns eine besondere Bedeutung. Nach nur zehn Jahren Vereinsgeschichte haben unsere jungen Schützen die Spitze des Landes erreicht. Dahinter stehen Jahre der Beharrlichkeit, Arbeit und des Einsatzes, aber auch Trainer und Vorstandsmitglieder, die dem Verein ehrenamtlich ihre Zeit, ihr Wissen und ihre Energie widmen. Jedes Training, jede Reise und jede Stunde, die in unsere Kinder investiert wurde, ist Teil dieses Erfolgs.\n\nUnd wir haben noch mehr Grund zum Stolz. Unsere jungen Pistolenschützen Josip, Tarik und Andrej belegten in der Mannschaftswertung den zweiten Platz und wurden Vizemeister von Bosnien und Herzegowina. Es ist erst ihr erstes Jahr in der Disziplin Pistole, und schon haben sie gezeigt, was sie können.\n\nStolz sind wir auch auf Sumejja, Nahla und Iman, die in starker Konkurrenz den fünften Mannschaftsplatz erreichten. Ihr Einsatz und ihre Fortschritte sind ein ebenso wichtiger Teil der Geschichte unseres Vereins.\n\nDurch die Saison führten die Schützen Trainer Fetah Habibović im Gewehr und Trainerin Amila Repak in der Pistole. Danke an sie, den gesamten Vorstand und alle Eltern, die unseren Kindern zur Seite standen. Dieser Titel ist auch die Frucht eurer selbstlosen Unterstützung.\n\nLiebe Meister, ihr habt uns unendlich stolz gemacht. Von Herzen herzlichen Glückwunsch! Ihr habt euren Verein und Travnik würdig vertreten."
+      },
+      "images": [
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-02.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-03.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-04.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-05.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-06.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-07.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-08.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-09.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-10.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-11.webp",
+        "assets/img/news/fb/prvaci-bosne-i-hercegovine-12.webp"
+      ],
+      "slug": "prvaci-bosne-i-hercegovine"
     }
   ],
   "join": {
