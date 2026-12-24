@@ -1064,7 +1064,9 @@ html.lb-open { overflow: hidden; }
 .footer__credit { justify-self: end; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--muted); transition: color 0.3s; }
 .footer__credit img { width: auto; height: 1.2rem; margin-left: 0.1rem; transition: transform 0.5s var(--ease); }
 .footer__credit strong { color: var(--text); font-weight: 800; letter-spacing: 0.01em; transition: color 0.3s; }
-.footer__credit:hover strong { color: var(--gold); }
+/* Na hover tekst i ime agencije su bijeli. */
+.footer__credit:hover, .footer__credit:focus-visible { color: #fff; }
+.footer__credit:hover strong, .footer__credit:focus-visible strong { color: #fff; }
 /* Na hover se ispod imena agencije iscrta linija slijeva nadesno. */
 .footer__credit strong { position: relative; }
 .footer__credit strong::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.2em; height: 2px; border-radius: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left center; transition: transform 0.5s var(--ease); }
