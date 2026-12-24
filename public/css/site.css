@@ -1072,7 +1072,11 @@ html.lb-open { overflow: hidden; }
 .footer__credit strong::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.2em; height: 2px; border-radius: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left center; transition: transform 0.5s var(--ease); }
 .footer__credit:hover strong::after, .footer__credit:focus-visible strong::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .footer__credit strong::after { transition: none; } }
-.footer__credit:hover img { transform: rotate(-8deg) scale(1.08); }
+.footer__credit:hover img { transform: translateY(-5px) rotate(-8deg) scale(1.08); }
+/* Ime agencije se odigne zajedno s logom. */
+.footer__credit strong { display: inline-block; transition: color 0.3s, transform 0.5s var(--ease); }
+.footer__credit:hover strong { transform: translateY(-5px); }
+@media (prefers-reduced-motion: reduce) { .footer__credit strong, .footer__credit img { transition: none; } }
 .footer__admin { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid transparent; color: rgba(255, 255, 255, 0.5); font-size: 0.75rem; font-weight: 600; transition: color 0.3s, border-color 0.3s; }
 .footer__admin svg { width: 0.85rem; height: 0.85rem; }
 .footer__admin:hover, .footer__admin:focus-visible { color: var(--gold); border-color: rgba(255, 215, 0, 0.35); }
