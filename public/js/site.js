@@ -1122,9 +1122,10 @@
       cursor.className = 'cursor';
       cursor.setAttribute('aria-hidden', 'true');
       d.body.appendChild(cursor);
-      // Meta prati miš bez kašnjenja (zamjenjuje sistemski kursor, pa mora biti precizna).
-      const setX = gsap.quickSetter(cursor, 'x', 'px');
-      const setY = gsap.quickSetter(cursor, 'y', 'px');
+      // Meta prati miš s malim, mekim kašnjenjem; pri prvom pokretu odmah stane pod miš.
+      const toX = gsap.quickTo(cursor, 'x', { duration: 0.16, ease: 'power3.out' });
+      const toY = gsap.quickTo(cursor, 'y', { duration: 0.16, ease: 'power3.out' });
+      let placed = false;
       const HOT = 'a, button, label, summary, [role="button"], .gallery__link';
       const TEXT = 'input:not([type=checkbox]):not([type=radio]), textarea, [contenteditable]';
       // Iznad trake za skrolanje (i dok se ona vuče) meta nestane, a kad se miš vrati, blago se pojavi.
@@ -1132,7 +1133,8 @@
       const onBar = (e) => e.clientX >= root.clientWidth || e.clientY >= root.clientHeight;
       on(d, 'pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
-        setX(e.clientX); setY(e.clientY);
+        if (!placed) { gsap.set(cursor, { x: e.clientX, y: e.clientY }); toX(e.clientX, e.clientX); toY(e.clientY, e.clientY); placed = true; }
+        else { toX(e.clientX); toY(e.clientY); }
         cursor.classList.toggle('is-away', barDrag || onBar(e));
         cursor.classList.add('is-on');
         root.classList.add('has-cursor');
@@ -1143,7 +1145,7 @@
       on(d, 'pointerdown', (e) => { if (onBar(e)) barDrag = true; cursor.classList.add('is-down'); });
       on(window, 'pointerup', (e) => { barDrag = false; cursor.classList.remove('is-down'); cursor.classList.toggle('is-away', onBar(e)); });
       // Izlaz iz prozora ili ulaz u mapu (iframe ima svoj kursor): meta se sakrije.
-      on(d, 'mouseout', (e) => { const to = e.relatedTarget; if (!to || to.tagName === 'IFRAME') { cursor.classList.remove('is-on'); root.classList.remove('has-cursor'); } });
+      on(d, 'mouseout', (e) => { const to = e.relatedTarget; if (!to || to.tagName === 'IFRAME') { cursor.classList.remove('is-on'); root.classList.remove('has-cursor'); placed = false; } });
     }
 
     root.classList.add('anim-ready');
